@@ -73,7 +73,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:800}
   <div class="stats" id="stats"></div>
   <div id="mapbox">
     <div id="map"></div>
-    <div class="msearch"><form id="sform"><input id="sq" type="search" placeholder="Ort weltweit suchen" aria-label="Ort weltweit suchen" autocomplete="off"><button type="submit">Suchen</button></form><div class="mres" id="sres"></div></div>
+    <div class="msearch"><form id="sform"><input id="sq" type="search" enterkeyhint="search" placeholder="Ort weltweit suchen" aria-label="Ort weltweit suchen" autocomplete="off"><button type="submit">Suchen</button></form><div class="mres" id="sres"></div></div>
   </div>
   <div class="mapbar"><span><i style="background:var(--co)"></i>Besucht</span><span id="lgWish"><i style="background:var(--ye)"></i>Wunschziel</span><span id="hint">Weit weg: Land antippen. Nah dran: Ort antippen.</span>
     <select id="routeSel" aria-label="Route auf der Karte zeigen"></select></div>
@@ -142,6 +142,9 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .sheet{background:var(--bg);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
 @media(min-width:601px){.ov{align-items:center}.sheet{border-radius:18px}}
 .sheet h3{margin:0 0 8px;font-size:22px}
+.sheet input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left}
+.sheet input[type=date]::-webkit-date-and-time-value{text-align:left}
+.hint2{padding:8px 12px;font-size:14px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:1100;font-size:15px;max-width:92vw}
 .toast.on{display:flex}.toast button{background:none;border:0;color:var(--ye);font-weight:800;min-height:36px}
 </style>
@@ -290,8 +293,9 @@ function localHits(text,n){const qq=nrm(text);if(!qq)return[];return[...S.my.fil
   ...COUNTRIES.filter(c=>nrm(c.de).includes(qq)||nrm(c.en).includes(qq)).map(c=>({id:'k:'+c.iso,name:c.de,sub:'Land',ll:centers[c.iso]})),
   ...PL.filter(p=>nrm(p.name).includes(qq)).map(p=>({id:p.id,name:p.name,sub:TYPE[p.t]+' · '+((CBY[p.iso]||{}).de||''),ll:p.ll}))].slice(0,n)}
 let found=[];
-$('sq').addEventListener('input',e=>{const h=localHits(e.target.value,5);found=h;$('sres').innerHTML=h.map((x,i)=>`<button data-sl="${i}">${esc(x.name)} <small>${esc(x.sub)}</small></button>`).join('')+(e.target.value.trim()?`<button data-act="online"><b>„${esc(e.target.value.trim())}“ weltweit suchen</b></button>`:'')});
-$('sform').addEventListener('submit',e=>{e.preventDefault();onlineSearch()});
+$('sq').addEventListener('input',e=>{const h=localHits(e.target.value,5);found=h;$('sres').innerHTML=h.map((x,i)=>`<button data-sl="${i}">${esc(x.name)} <small>${esc(x.sub)}</small></button>`).join('')+(e.target.value.trim()?'<div class="hint2">Bestätigen, um weltweit zu suchen</div>':'')});
+$('sform').addEventListener('submit',e=>{e.preventDefault();$('sq').blur();onlineSearch()});
+document.addEventListener('submit',e=>{if(e.target.id==='rform'){e.preventDefault();$('rq').blur();rOnline()}});
 async function onlineSearch(){const t=$('sq').value.trim();if(!t)return;$('sres').innerHTML='<button disabled>Suche läuft …</button>';
   try{const res=await geoSearch(t);found=res;$('sres').innerHTML=res.length?res.map((x,i)=>`<button data-so="${i}">${esc(x.name)} <small>${esc([TYPE[x.t],x.where].filter(Boolean).join(' · '))}</small></button>`).join(''):'<button disabled>Nichts gefunden</button>'}
   catch(err){$('sres').innerHTML='<button disabled>Keine Verbindung zur Ortssuche</button>'}}
@@ -383,7 +387,7 @@ function editRoute(r,firstStop){const isNew=!r;R=r?JSON.parse(JSON.stringify(r))
   <label for="rn">Name</label><input class="f" id="rn" value="${esc(R.name)}" placeholder="z. B. Patagonien im März">
   <div class="two"><div><label for="rs">Von</label><input class="f" id="rs" type="date" value="${esc(R.start)}"></div><div><label for="re">Bis</label><input class="f" id="re" type="date" value="${esc(R.end)}"></div></div>
   <label>Stopps</label><ol class="stops" id="stl"></ol><p class="note" id="stkm"></p>
-  <label for="rq">Stopp hinzufügen</label><input class="f" id="rq" type="search" placeholder="Beliebiger Ort, Flughafen, Park …" autocomplete="off"><div class="res" id="rres"></div>
+  <label for="rq">Stopp hinzufügen</label><form id="rform"><input class="f" id="rq" type="search" enterkeyhint="search" placeholder="Beliebiger Ort, Flughafen, Park …" autocomplete="off"></form><div class="res" id="rres"></div>
   <label for="rno">Notizen</label><textarea class="f" id="rno" rows="2">${esc(R.note)}</textarea>
   <div class="actions"><button class="btn pe" data-act="saveRoute">Speichern</button><button class="btn" data-act="closeSheet">Abbrechen</button>${isNew?'':`<button class="btn" data-act="markDone">Als bereist markieren</button><button class="btn red" data-act="delRoute">Löschen</button>`}</div>`;
   ov.classList.add('on');drawStops()}
@@ -393,7 +397,7 @@ function drawStops(){if(!R)return;const ls=legsOf(R);
     (l?`<li class="leg"><select data-mode="${i}" aria-label="Verkehrsmittel">${Object.entries(MODES).map(([k,v])=>`<option value="${k}"${l.mode===k?' selected':''}>${v}</option>`).join('')}</select>&nbsp;${!l.a.ll||!l.b.ll?'ohne Koordinaten':l.info?(l.info.err?(l.info.net?'Keine Verbindung':'Keine Straßenroute gefunden')+' · Luftlinie '+fkm(l.info.km):fkm(l.info.km)+' · '+fdur(l.info.min)):'wird berechnet …'}</li>`:'')}).join(''):'<li class="leg"><span>Noch keine Stopps</span></li>';
   const t=totals(R);$('stkm').textContent=t.km?'Gesamt '+fkm(t.km)+' · '+fdur(t.min)+' unterwegs':'';ensureLegs(R,()=>{clearTimeout(drawStops._t);drawStops._t=setTimeout(drawStops,200)})}
 let rFound=[];
-function searchStops(v){const h=localHits(v,7);rFound=h;$('rres').innerHTML=h.map((x,i)=>`<button data-rl="${i}">${esc(x.name)} <small>${esc(x.sub)}</small></button>`).join('')+(v.trim()?`<button data-act="rOnline"><b>„${esc(v.trim())}“ weltweit suchen</b></button>`:'')}
+function searchStops(v){const h=localHits(v,7);rFound=h;$('rres').innerHTML=h.map((x,i)=>`<button data-rl="${i}">${esc(x.name)} <small>${esc(x.sub)}</small></button>`).join('')+(v.trim()?'<div class="hint2">Bestätigen, um weltweit zu suchen</div>':'')}
 async function rOnline(){const t=$('rq').value.trim();if(!t)return;$('rres').innerHTML='<button disabled>Suche läuft …</button>';
   try{const res=await geoSearch(t);rFound=res;$('rres').innerHTML=res.length?res.map((x,i)=>`<button data-ro="${i}">${esc(x.name)} <small>${esc([TYPE[x.t],x.where].filter(Boolean).join(' · '))}</small></button>`).join(''):'<button disabled>Nichts gefunden</button>'}catch(e){$('rres').innerHTML='<button disabled>Keine Verbindung zur Ortssuche</button>'}}
 function addStop(id){R.stops.push(id);R.modes.push('car');$('rq').value='';$('rres').innerHTML='';drawStops()}
@@ -467,7 +471,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='optFlags'){S.opt.flags=t.checked;save()}
   if(t.id==='optWish'){S.opt.wish=t.checked;save()}
   if(t.id==='impFile'&&t.files[0]){t.files[0].text().then(importText)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('sres').innerHTML=''}if(e.key==='Enter'&&e.target.id==='rq'){e.preventDefault();rOnline()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('sres').innerHTML=''}});
 ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});
 map.on('movestart',()=>{$('sres').innerHTML=''});
 
