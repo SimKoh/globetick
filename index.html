@@ -234,6 +234,8 @@ function ensureLegs(r,cb){legsOf(r).forEach(l=>{if(l.a.ll&&l.b.ll&&!l.info)fetch
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const map=L.map('map',{worldCopyJump:true,zoomControl:false,minZoom:2}).setView([12,-20],2);
 L.control.zoom({position:'bottomright'}).addTo(map);
+/* Kurze Flug-Animation (Standard wäre je nach Entfernung mehrere Sekunden) */
+const _fly=map.flyTo.bind(map),_flyB=map.flyToBounds.bind(map);map.flyTo=(c,z,o)=>_fly(c,z,{duration:.6,...o});map.flyToBounds=(b,o)=>_flyB(b,{duration:.6,...o});
 let tiles=null;
 function setTiles(){if(tiles)return;tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)}
 setTiles();
