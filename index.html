@@ -23,7 +23,7 @@
    LAYOUT: Statistik, große Karte mit Suche, darunter Reiter */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1416);--ink:light-dark(#0d1f22,#e4efed);--mut:light-dark(#5a6b6d,#93aaa7);--pe:#0e7c86;--co:#ff6b4a;--ye:#ffc93c;--line:light-dark(#e2e8e7,#1f3134);--card:light-dark(#f3f6f5,#122023)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--pe);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
@@ -36,13 +36,14 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}button{cu
 
 <style>
 header{padding-top:max(14px,env(safe-area-inset-top))}
+#kartenTab[hidden]{display:none}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:800}
 .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin:12px 0}
 .stats div{padding:9px 12px;border-right:2px solid var(--ink)}.stats div:last-child{border:0}
 .stats b{display:block;font-size:24px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
 .stats small{font-size:13px;color:var(--mut)}
 .stats .hi{background:var(--co);color:#1a0a05}.stats .hi small{color:#3a1408}
-#mapbox{position:relative;height:min(62vh,600px);min-height:340px;border-radius:14px;overflow:hidden;background:light-dark(#e8eef0,#0f1d20)}
+#mapbox{position:relative;height:calc(100vh - 340px);height:calc(100dvh - 340px);min-height:320px;border-radius:14px;overflow:hidden;background:light-dark(#e8eef0,#0f1d20)}
 #map{position:absolute;inset:0}
 .msearch{position:absolute;top:10px;left:10px;right:10px;z-index:500;max-width:440px}
 .msearch form{display:flex;gap:6px}
@@ -54,7 +55,6 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:800}
 .mres small,.res small{color:var(--mut)}
 .mapbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 0;font-size:14px;color:var(--mut)}
 .mapbar i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;min-height:36px;font-size:14px;font-weight:600;color:var(--ink)}
 .mapbar select{min-height:40px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:4px 8px;font-size:15px;margin-left:auto;max-width:100%}
 .leaflet-container{font:inherit}
 @media (prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}}
@@ -68,21 +68,27 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:800}
 </style>
 <header class="wrap">
   <h1>Globetick</h1>
+</header>
+<section class="wrap" id="kartenTab">
   <div class="stats" id="stats"></div>
   <div id="mapbox">
     <div id="map"></div>
     <div class="msearch"><form id="sform"><input id="sq" type="search" placeholder="Ort weltweit suchen" aria-label="Ort weltweit suchen" autocomplete="off"><button type="submit">Suchen</button></form><div class="mres" id="sres"></div></div>
   </div>
-  <div class="mapbar"><span><i style="background:var(--co)"></i>Besucht</span><span><i style="background:var(--ye)"></i>Wunschziel</span><button class="chip" id="flagBtn" data-act="flags"></button><span id="hint">Weit weg: Land antippen. Nah dran: Ort antippen.</span>
+  <div class="mapbar"><span><i style="background:var(--co)"></i>Besucht</span><span id="lgWish"><i style="background:var(--ye)"></i>Wunschziel</span><span id="hint">Weit weg: Land antippen. Nah dran: Ort antippen.</span>
     <select id="routeSel" aria-label="Route auf der Karte zeigen"></select></div>
-</header>
+</section>
 
 <style>
-nav{position:sticky;top:0;z-index:600;background:var(--bg);border-bottom:1px solid var(--line);margin-top:12px}
-nav .wrap{display:flex;gap:2px;overflow-x:auto}
-nav button{flex:none;border:0;background:none;padding:12px;min-height:44px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:900;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:flex;gap:0}
+nav button{flex:1;border:0;background:none;padding:10px 2px;min-height:54px;font-weight:600;font-size:14px;color:var(--mut);border-top:3px solid transparent}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--co)}
-main{padding:16px 0 48px}
+main{padding:12px 0 24px}
+main:empty{display:none}
+.sw{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;font-size:16px;font-weight:600;cursor:pointer}
+.sw input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--pe)}
+.sw small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:2px}
 h2{font-size:24px;line-height:1.1;margin:6px 0 12px;text-wrap:balance}
 h3{font-size:17px;margin:20px 0 4px}
 .search,.f{width:100%;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px}
@@ -121,13 +127,14 @@ h3{font-size:17px;margin:20px 0 4px}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600;font-size:15px}.chk input{width:22px;height:22px}
 </style>
+<main><div class="wrap" id="view"></div></main>
 <nav><div class="wrap" role="tablist" id="tabs">
-  <button role="tab" data-t="land" aria-selected="true">Länder</button>
+  <button role="tab" data-t="karte" aria-selected="true">Karte</button>
+  <button role="tab" data-t="land" aria-selected="false">Länder</button>
   <button role="tab" data-t="orte" aria-selected="false">Orte</button>
   <button role="tab" data-t="routen" aria-selected="false">Routen</button>
-  <button role="tab" data-t="daten" aria-selected="false">Daten</button>
+  <button role="tab" data-t="optionen" aria-selected="false">Optionen</button>
 </div></nav>
-<main><div class="wrap" id="view"></div></main>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:1000}
@@ -135,7 +142,7 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .sheet{background:var(--bg);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
 @media(min-width:601px){.ov{align-items:center}.sheet{border-radius:18px}}
 .sheet h3{margin:0 0 8px;font-size:22px}
-.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:1100;font-size:15px;max-width:92vw}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:1100;font-size:15px;max-width:92vw}
 .toast.on{display:flex}.toast button{background:none;border:0;color:var(--ye);font-weight:800;min-height:36px}
 </style>
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -173,14 +180,14 @@ const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/
 const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 const flagUrl=(iso,w)=>`https://flagcdn.com/${w?'w'+w+'/':''}${iso.toLowerCase()}.${w?'png':'svg'}`;
 const okLL=ll=>Array.isArray(ll)&&ll.length===2&&isFinite(ll[0])&&isFinite(ll[1])&&Math.abs(ll[1])<=90&&Math.abs(ll[0])<=360;
-const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmu]:/.test(s);
-const blank=()=>({v:2,at:0,me:'',flags:true,c:{},p:{},my:[],routes:[]});
+const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuw]:/.test(s);
+const blank=()=>({v:2,at:0,me:'',opt:{flags:false,wish:false},c:{},p:{},my:[],routes:[]});
 function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car')}}
-function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,me:String(d.me||''),flags:d.flags!==false,c:d.c&&typeof d.c==='object'?d.c:{},p:d.p&&typeof d.p==='object'?d.p:{},my:Array.isArray(d.my)?d.my.map(normP).filter(Boolean):[],routes:Array.isArray(d.routes)?d.routes.map(normR).filter(Boolean):[]}}
+function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish)},c:d.c&&typeof d.c==='object'?d.c:{},p:d.p&&typeof d.p==='object'?d.p:{},my:Array.isArray(d.my)?d.my.map(normP).filter(Boolean):[],routes:Array.isArray(d.routes)?d.routes.map(normR).filter(Boolean):[]}}
 
-let S=blank(),tab='land',sub='my',q='',onlyV=false,showRoute='';
+let S=blank(),tab='karte',sub='my',q='',onlyV=false,showRoute='';
 try{const raw=localStorage.getItem('reiseblick');if(raw)S=normS(JSON.parse(raw))}catch(e){}
 function save(){S.at=Date.now();try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){toast('Speichern fehlgeschlagen: Speicher voll?')}render()}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -231,7 +238,7 @@ let countryLayer=null;const isoLayers={};const svgR=L.svg({padding:.5}).addTo(ma
 function pattern(iso){if(pats[iso])return true;const svg=svgR._container;if(!svg)return false;const NS='http://www.w3.org/2000/svg';let defs=svg.querySelector('defs');if(!defs){defs=document.createElementNS(NS,'defs');svg.insertBefore(defs,svg.firstChild)}
   const pt=document.createElementNS(NS,'pattern');pt.setAttribute('id','fl-'+iso);pt.setAttribute('patternUnits','objectBoundingBox');pt.setAttribute('patternContentUnits','objectBoundingBox');pt.setAttribute('width','1');pt.setAttribute('height','1');
   const im=document.createElementNS(NS,'image');im.setAttribute('href',flagUrl(iso));im.setAttribute('width','1');im.setAttribute('height','1');im.setAttribute('preserveAspectRatio','none');pt.appendChild(im);defs.appendChild(pt);pats[iso]=1;return true}
-function cStyle(f){const st=S.c[f.iso];const z=map.getZoom();const fl=st===1&&S.flags&&pattern(f.iso);return{color:dark()?'#0b1416':'#ffffff',weight:st?.8:0,fillColor:fl?'url(#fl-'+f.iso+')':st===1?'#ff6b4a':'#ffc93c',fillOpacity:st?(fl?(z<5?.95:z<8?.55:.2):(z<5?.6:z<8?.3:.12)):0}}
+function cStyle(f){const st=S.c[f.iso]===2&&!S.opt.wish?0:S.c[f.iso];const z=map.getZoom();const fl=st===1&&S.opt.flags&&pattern(f.iso);return{color:dark()?'#0b1416':'#ffffff',weight:st?.8:0,fillColor:fl?'url(#fl-'+f.iso+')':st===1?'#ff6b4a':'#ffc93c',fillOpacity:st?(fl?(z<5?.95:z<8?.55:.2):(z<5?.6:z<8?.3:.12)):0}}
 async function loadCountries(){try{const r=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json');const w=await r.json();
   const feats=topojson.feature(w,w.objects.countries).features;const byN={};feats.forEach(f=>{byN[nrm(f.properties.name)]=f});
   COUNTRIES.forEach(c=>{for(const cand of[...(ALIAS[c.iso]||[]),c.en,c.de]){const f=byN[nrm(cand)];if(f&&!f.iso){f.iso=c.iso;break}}});
@@ -276,7 +283,7 @@ function drawRoute(){routeLayer.clearLayers();const r=S.routes.find(x=>x.id===sh
 function arc(a,b){const r=Math.PI/180;const[l1,p1]=[a[0]*r,a[1]*r],[l2,p2]=[b[0]*r,b[1]*r];const d=2*Math.asin(Math.sqrt(Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin((l2-l1)/2)**2));if(d<1e-6)return[[a[1],a[0]],[b[1],b[0]]];
   const out=[];let prevLon=null;for(let i=0;i<=48;i++){const f=i/48,A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d);const x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);
     let lon=Math.atan2(y,x)/r;const lat=Math.atan2(z,Math.sqrt(x*x+y*y))/r;if(prevLon!==null){while(lon-prevLon>180)lon-=360;while(lon-prevLon<-180)lon+=360}prevLon=lon;out.push([lat,lon])}return out}
-function flyTo(ll,z){scrollTo({top:0,behavior:'smooth'});map.flyTo([ll[1],ll[0]],z||11)}
+function flyTo(ll,z){showMap();map.flyTo([ll[1],ll[0]],z||11)}
 
 /* ---------- Suche auf der Karte ---------- */
 function localHits(text,n){const qq=nrm(text);if(!qq)return[];return[...S.my.filter(p=>nrm(p.name).includes(qq)).map(p=>({id:'m:'+p.id,name:p.name,sub:'Mein Ort · '+TYPE[p.t],ll:p.ll})),
@@ -289,32 +296,51 @@ async function onlineSearch(){const t=$('sq').value.trim();if(!t)return;$('sres'
   try{const res=await geoSearch(t);found=res;$('sres').innerHTML=res.length?res.map((x,i)=>`<button data-so="${i}">${esc(x.name)} <small>${esc([TYPE[x.t],x.where].filter(Boolean).join(' · '))}</small></button>`).join(''):'<button disabled>Nichts gefunden</button>'}
   catch(err){$('sres').innerHTML='<button disabled>Keine Verbindung zur Ortssuche</button>'}}
 
+/* ---------- Welterbe: vollständige Liste von Wikidata (30 Tage zwischengespeichert) ---------- */
+const WHQ='SELECT ?id (SAMPLE(?lde) AS ?de) (SAMPLE(?len) AS ?en) (SAMPLE(?c) AS ?co) (SAMPLE(?iso) AS ?cc) WHERE { ?item wdt:P757 ?id. FILTER(!CONTAINS(?id,"-")) ?item p:P1435 ?st. ?st ps:P1435 wd:Q9259. FILTER NOT EXISTS { ?st pq:P582 ?e } ?item wdt:P625 ?c. OPTIONAL { ?item wdt:P17 ?k. ?k wdt:P297 ?iso } OPTIONAL { ?item rdfs:label ?lde. FILTER(LANG(?lde)="de") } OPTIONAL { ?item rdfs:label ?len. FILTER(LANG(?len)="en") } } GROUP BY ?id';
+let whN=0;
+async function loadWH(){let cache=null;try{cache=JSON.parse(localStorage.getItem('globetick_wh')||'null')}catch(e){}
+  if(cache&&Array.isArray(cache.list)&&Date.now()-cache.at<30*864e5)return applyWH(cache.list);
+  try{const r=await fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(WHQ),{headers:{Accept:'application/sparql-results+json'}});if(!r.ok)throw 0;const j=await r.json();
+    const list=[];for(const b of j.results.bindings){const m=/Point\(([-\d.eE]+) ([-\d.eE]+)\)/.exec((b.co&&b.co.value)||'');const name=((b.de||b.en)||{}).value;if(!m||!name||!b.id)continue;
+      list.push([String(b.id.value).slice(0,12),String(name).slice(0,120),((b.cc&&b.cc.value)||'').toUpperCase().slice(0,2),+(+m[2]).toFixed(3),+(+m[1]).toFixed(3)])}
+    if(list.length<500)throw 0;try{localStorage.setItem('globetick_wh',JSON.stringify({at:Date.now(),list}))}catch(e){}applyWH(list)}
+  catch(e){if(cache&&Array.isArray(cache.list))applyWH(cache.list)}}
+function applyWH(list){const old=PL.filter(p=>p.t==='u');const nu=[];
+  list.forEach(x=>{if(!Array.isArray(x)||x.length<5)return;const ll=[+x[4],+x[3]];if(!okLL(ll))return;nu.push({id:'w:'+x[0],t:'u',name:String(x[1]),iso:/^[A-Z]{2}$/.test(x[2])?x[2]:'',ll})});
+  if(nu.length<500)return;nu.forEach(p=>PI[p.id]=p);
+  /* Haken aus der kleinen Auswahl auf die vollständige Liste übertragen */
+  let ch=false;old.forEach(o=>{if(!S.p[o.id])return;let best=null,bd=40;nu.forEach(n=>{const d=hav(o.ll,n.ll);if(d<bd){bd=d;best=n}});if(best){S.p[best.id]=1;delete S.p[o.id];ch=true}});
+  const rest=PL.filter(p=>p.t!=='u');nu.sort((a,b)=>a.name.localeCompare(b.name,'de'));PL.splice(0,PL.length,...rest,...nu);whN=nu.length;
+  if(ch)save();else render(tab!=='karte')}
+
 /* ---------- Zustände ---------- */
-function cycle(iso){const st=S.c[iso]||0;const nx=st===0?1:st===1?2:0;if(nx)S.c[iso]=nx;else delete S.c[iso];save();toast((CBY[iso]||{de:iso}).de+': '+(nx===1?'besucht':nx===2?'Wunschziel':'Markierung entfernt'))}
+function cycle(iso){const st=S.c[iso]||0;const nx=S.opt.wish?(st===0?1:st===1?2:0):(st===1?0:1);if(nx)S.c[iso]=nx;else delete S.c[iso];save();toast((CBY[iso]||{de:iso}).de+': '+(nx===1?'besucht':nx===2?'Wunschziel':'Markierung entfernt'))}
 function setC(iso,v){if(S.c[iso]===v)delete S.c[iso];else S.c[iso]=v;save()}
 
 /* ---------- Ansichten ---------- */
 function renderStats(){const vis=COUNTRIES.filter(c=>S.c[c.iso]===1);const n=vis.filter(c=>!c.extra).length;const conts=new Set(vis.map(c=>c.cont)).size;
   const cnt=t=>PL.filter(p=>p.t===t&&S.p[p.id]).length+S.my.filter(p=>p.t===t&&p.v===1&&!(PL.find(x=>x.name===p.name&&S.p[x.id]))).length;
   $('stats').innerHTML=`<div class="hi"><b>${n}</b><small>von ${TOTAL} Ländern · ${Math.round(n/TOTAL*100)} %</small></div><div><b>${conts}<span style="font-size:15px;color:var(--mut)">/7</span></b><small>Kontinente</small></div><div><b>${cnt('c')}</b><small>Städte</small></div><div><b>${cnt('a')}</b><small>Flughäfen</small></div><div><b>${cnt('p')}</b><small>Nationalparks</small></div><div><b>${cnt('u')}</b><small>Welterbe</small></div>`;
-  $('flagBtn').textContent=S.flags?'Flaggen: an':'Flaggen: aus';
+  $('lgWish').hidden=!S.opt.wish;
   $('routeSel').innerHTML=`<option value="">Keine Route anzeigen</option>`+S.routes.map(r=>`<option value="${esc(r.id)}"${r.id===showRoute?' selected':''}>Route: ${esc(r.name)}</option>`).join('')}
-function vLand(){const qq=nrm(q);const list=COUNTRIES.filter(c=>!qq||nrm(c.de).includes(qq)||nrm(c.en).includes(qq)).filter(c=>!onlyV||S.c[c.iso]);
+function vLand(){const qq=nrm(q);const list=COUNTRIES.filter(c=>!qq||nrm(c.de).includes(qq)||nrm(c.en).includes(qq)).filter(c=>!onlyV||(S.opt.wish?S.c[c.iso]:S.c[c.iso]===1));
   const prog=Object.entries(CONT).map(([k,l])=>{const all=COUNTRIES.filter(c=>c.cont===k&&(!c.extra||k==='AN'));const v=all.filter(c=>S.c[c.iso]===1).length;return `<div class="prog"><span>${l}</span><div class="track"><div class="fill" style="width:${v/all.length*100}%"></div></div><span class="num">${v} / ${all.length}</span></div>`}).join('');
-  let h='';for(const[k,l]of Object.entries(CONT)){const g=list.filter(c=>c.cont===k);if(!g.length)continue;h+=`<h3>${l}</h3>`+g.map(c=>`<div class="row"><img class="fl" loading="lazy" alt="" src="${flagUrl(c.iso,80)}"><div class="t"><b>${esc(c.de)}</b>${c.extra?(c.iso==='AQ'?'<small>Zählt für den Kontinent, nicht zu den 195 Ländern</small>':'<small>Gebiet, zählt nicht zu den 195</small>'):''}</div><button class="lk" data-flyc="${c.iso}">Karte</button><button class="tg${S.c[c.iso]===1?' v':''}" data-cv="${c.iso}">Besucht</button><button class="tg${S.c[c.iso]===2?' w':''}" data-cw="${c.iso}">Wunsch</button></div>`).join('')}
+  let h='';for(const[k,l]of Object.entries(CONT)){const g=list.filter(c=>c.cont===k);if(!g.length)continue;h+=`<h3>${l}</h3>`+g.map(c=>`<div class="row"><img class="fl" loading="lazy" alt="" src="${flagUrl(c.iso,80)}"><div class="t"><b>${esc(c.de)}</b>${c.extra?(c.iso==='AQ'?'<small>Zählt für den Kontinent, nicht zu den 195 Ländern</small>':'<small>Gebiet, zählt nicht zu den 195</small>'):''}</div><button class="lk" data-flyc="${c.iso}">Karte</button><button class="tg${S.c[c.iso]===1?' v':''}" data-cv="${c.iso}">Besucht</button>${S.opt.wish?`<button class="tg${S.c[c.iso]===2?' w':''}" data-cw="${c.iso}">Wunsch</button>`:''}</div>`).join('')}
   const mine=COUNTRIES.filter(c=>S.c[c.iso]===1);const wish=COUNTRIES.filter(c=>S.c[c.iso]===2);
   const grid=arr=>`<div class="flags">${arr.map(c=>`<button data-flyc="${c.iso}"><img loading="lazy" alt="" src="${flagUrl(c.iso,160)}">${esc(c.de)}</button>`).join('')}</div>`;
   return `<h2>Länder</h2><div class="card">${prog}</div>
-  <div class="card"><b>Meine Flaggen · ${mine.length}</b>${mine.length?grid(mine):'<p class="note" style="margin:6px 0 0">Noch keine Länder besucht. Tippe auf der Karte ein Land an oder hake es unten ab.</p>'}${wish.length?`<p style="margin:14px 0 4px;font-weight:600">Wunschziele · ${wish.length}</p>`+grid(wish):''}</div><input class="search" id="q" type="search" placeholder="Land suchen" value="${esc(q)}" aria-label="Land suchen"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur markierte</button></div>${h||'<p class="note">Kein Land gefunden.</p>'}`}
+  <div class="card"><b>Meine Flaggen · ${mine.length}</b>${mine.length?grid(mine):'<p class="note" style="margin:6px 0 0">Noch keine Länder besucht. Tippe auf der Karte ein Land an oder hake es unten ab.</p>'}${S.opt.wish&&wish.length?`<p style="margin:14px 0 4px;font-weight:600">Wunschziele · ${wish.length}</p>`+grid(wish):''}</div><input class="search" id="q" type="search" placeholder="Land suchen" value="${esc(q)}" aria-label="Land suchen"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur markierte</button></div>${h||'<p class="note">Kein Land gefunden.</p>'}`}
 function vOrte(){const segs=`<div class="seg">${[['my','Meine Orte'],['c','Städte'],['a','Flughäfen'],['p','Nationalparks'],['u','Welterbe']].map(([k,l])=>`<button data-sub="${k}" aria-pressed="${sub===k}">${l}</button>`).join('')}</div>`;
   const qq=nrm(q);
   if(sub==='my'){const list=S.my.filter(p=>!qq||nrm(p.name).includes(qq));
     return `<h2>Orte</h2>${segs}<p class="note">Alles, was du über die Suche oder per Tippen auf die Karte gespeichert hast.</p>
     ${S.my.length?`<input class="search" id="q" type="search" placeholder="Meine Orte durchsuchen" value="${esc(q)}">`+list.map(p=>`<div class="row"><div class="t"><b>${esc(p.name)}</b><select class="ty" data-mt="${esc(p.id)}" aria-label="Kategorie">${['c','a','p','u','o'].map(k=>`<option value="${k}"${p.t===k?' selected':''}>${TYPE[k]}</option>`).join('')}</select>${CBY[p.iso]?'<small> · '+esc(CBY[p.iso].de)+'</small>':''}</div><button class="lk" data-fly="m:${esc(p.id)}">Karte</button><button class="tg${p.v===1?' v':''}" data-mv="${esc(p.id)}">Besucht</button><button class="tg${p.v===2?' w':''}" data-mw="${esc(p.id)}">Wunsch</button><button class="mini" data-mdel="${esc(p.id)}" aria-label="Löschen">×</button></div>`).join(''):`<div class="empty">Such oben in der Karte nach einem Ort oder zoom rein und tippe auf die Karte. So speicherst du jeden Ort der Welt.</div>`}`}
-  const all=PL.filter(p=>p.t===sub);const list=all.filter(p=>!qq||nrm(p.name).includes(qq)||nrm((CBY[p.iso]||{}).de).includes(qq)).filter(p=>!onlyV||S.p[p.id]);
-  return `<h2>Orte</h2>${segs}<p class="note">${all.filter(p=>S.p[p.id]).length} von ${all.length} besucht.${sub==='u'?' Das ist eine Auswahl bekannter Stätten, weltweit gibt es über 1.200. Fehlt eine, such sie oben in der Karte und stell sie unter „Meine Orte“ auf „UNESCO-Welterbe“.':' Fehlt ein Ort, findest du ihn über die Suche oben in der Karte.'}</p>
-  <input class="search" id="q" type="search" placeholder="Liste durchsuchen" value="${esc(q)}"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur besuchte</button></div>
-  ${list.map(p=>`<div class="row"><div class="t"><b>${esc(p.name)}</b><small>${esc((CBY[p.iso]||{}).de||p.iso)}</small></div><button class="lk" data-fly="${esc(p.id)}">Karte</button><button class="tg${S.p[p.id]?' v':''}" data-lv="${esc(p.id)}">${S.p[p.id]?'Besucht':'Abhaken'}</button></div>`).join('')||'<p class="note">Nichts gefunden.</p>'}`}
+  const all=PL.filter(p=>p.t===sub);const list=all.filter(p=>!qq||nrm(p.name).includes(qq)||nrm((CBY[p.iso]||{}).de).includes(qq)).filter(p=>!onlyV||S.p[p.id]);const v=all.filter(p=>S.p[p.id]).length;
+  const info=sub==='u'?(whN?`${v} von ${whN.toLocaleString('de-DE')} Welterbestätten besucht. Die vollständige Liste kommt von Wikidata.`:`${v} besucht. Weltweit gibt es über 1.200 Welterbestätten. Die vollständige Liste wird gerade geladen oder ist nicht erreichbar, bis dahin siehst du eine Auswahl.`):`${v} besucht. Die Liste ist eine Auswahl bekannter Orte. Fehlt einer, such ihn auf der Karte.`;
+  return `<h2>Orte</h2>${segs}<p class="note">${info}</p>
+  <input class="search" id="q" type="search" placeholder="Name oder Land suchen" value="${esc(q)}"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur besuchte</button></div>
+  ${list.slice(0,250).map(p=>`<div class="row"><div class="t"><b>${esc(p.name)}</b><small>${esc((CBY[p.iso]||{}).de||p.iso)}</small></div><button class="lk" data-fly="${esc(p.id)}">Karte</button><button class="tg${S.p[p.id]?' v':''}" data-lv="${esc(p.id)}">${S.p[p.id]?'Besucht':'Abhaken'}</button></div>`).join('')||'<p class="note">Nichts gefunden.</p>'}${list.length>250?`<p class="note">Die ersten 250 von ${list.length.toLocaleString('de-DE')} Einträgen. Nutze die Suche, z. B. nach einem Land.</p>`:''}`}
 function gq(id){const p=resolve(id);return p.ll?p.ll[1].toFixed(5)+','+p.ll[0].toFixed(5):p.name}
 function gLegs(r){const st=r.stops;if(st.length<2)return[];const out=[];for(let i=0;i<st.length-1;i+=4){const part=st.slice(i,i+5);
   out.push({u:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(gq(part[0]))+'&destination='+encodeURIComponent(gq(part[part.length-1]))+(part.length>2?'&waypoints='+part.slice(1,-1).map(x=>encodeURIComponent(gq(x))).join('%7C'):''),from:i+1,to:i+part.length})}return out}
@@ -325,16 +351,22 @@ function routeCard(r){const t=totals(r);const L2=gLegs(r);
   ${L2.map(l=>`<a class="btn" href="${esc(l.u)}" target="_blank" rel="noopener">${L2.length>1?'Google Maps '+l.from+'–'+l.to:'In Google Maps'}</a>`).join('')}</div></div>`}
 function vRouten(){return `<h2>Routen</h2>${S.routes.length?S.routes.map(routeCard).join(''):`<div class="empty">Plane deine nächste Reise: Stopps hinzufügen, pro Abschnitt Auto, Fahrrad, zu Fuß oder Flug wählen und die echte Strecke auf der Karte sehen.</div>`}
   <div class="actions"><button class="btn pe" data-act="newRoute">+ Neue Route</button></div>`}
-function vDaten(){const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  return `<h2>Daten</h2>${standalone?'':`<div class="card"><b>Als App installieren</b><p class="note" style="margin:6px 0 0">Am iPhone in Safari: Teilen-Symbol, dann „Zum Home-Bildschirm“. Danach startet Globetick wie eine normale App.</p></div>`}
+function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  return `<h2>Optionen</h2>
+  <div class="card"><b>Anzeige</b>
+  <label class="sw"><input type="checkbox" id="optFlags"${S.opt.flags?' checked':''}><span>Länder als Flaggen anzeigen<small>Besuchte Länder auf der Karte mit ihrer Flagge füllen statt einfarbig.</small></span></label>
+  <label class="sw"><input type="checkbox" id="optWish"${S.opt.wish?' checked':''}><span>Wunschländer per Klick auswählen<small>Antippen eines Landes wechselt dann zwischen besucht, Wunschziel und nicht markiert. Wunschländer erscheinen gelb auf der Karte und in der Länderübersicht.</small></span></label></div>
+  <div class="card"><b>Daten</b>${standalone?'':`<p class="note" style="margin:6px 0 0"><b style="font-size:inherit;color:var(--ink)">Als App installieren:</b> Am iPhone in Safari das Teilen-Symbol, dann „Zum Home-Bildschirm“.</p>`}
   <p class="note">Deine Daten liegen nur auf diesem Gerät. Sichere sie ab und zu als Datei oder kopiere sie, z. B. in eine Notiz.</p>
   <div class="actions"><button class="btn solid" data-act="exportFile">Als Datei sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><p class="note" style="margin:0 0 6px">Auch die Daten aus der Claude-Version (dort unter „Daten kopieren“) funktionieren hier.</p><textarea id="impAll" class="search" rows="3"></textarea>
-  <div class="actions"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth.</p>`}
+  <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Flaggen: flagcdn.com.</p>`}
+function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
   const a=document.activeElement&&document.activeElement.id==='q';const pos=a?document.activeElement.selectionStart:0;
-  $('view').innerHTML={land:vLand,orte:vOrte,routen:vRouten,daten:vDaten}[tab]();
+  $('view').innerHTML={karte:()=>'',land:vLand,orte:vOrte,routen:vRouten,optionen:vOpt}[tab]();
   if(a&&$('q')){$('q').focus();try{$('q').setSelectionRange(pos,pos)}catch(e){}}
   if(!noMap){countryLayer&&countryLayer.setStyle(cStyle);drawPlaces()}}
 
@@ -381,10 +413,10 @@ function copy(text,msg){navigator.clipboard.writeText(text).then(()=>toast(msg),
 /* ---------- Aktionen ---------- */
 function addToRoute(stopId,rid){if(!stopId)return;if(rid==='new'){map.closePopup();save();editRoute(null,stopId);return}const r=S.routes.find(x=>x.id===rid);if(!r)return;r.stops.push(stopId);r.modes.push('car');map.closePopup();save();toast('Zu „'+r.name+'“ hinzugefügt');if(showRoute===r.id)drawRoute()}
 function act(b){const d=b.dataset;
-  if(d.t){tab=d.t;q='';onlyV=false;render(true);return}
+  if(d.t){tab=d.t;q='';onlyV=false;render(true);scrollTo({top:0});return}
   if(d.cv)return setC(d.cv,1);if(d.cw)return setC(d.cw,2);
-  if(d.flyc){const c=centers[d.flyc];if(c){scrollTo({top:0,behavior:'smooth'});const l=isoLayers[d.flyc];l?map.flyToBounds(l.getBounds(),{maxZoom:6}):map.flyTo([c[1],c[0]],5)}return}
-  if(d.fly){const p=resolve(d.fly);if(p.ll)flyTo(p.ll,d.fly[0]==='p'?9:d.fly[0]==='a'||d.fly[0]==='u'?13:11);return}
+  if(d.flyc){const c=centers[d.flyc];if(c){showMap();const l=isoLayers[d.flyc];l?map.flyToBounds(l.getBounds(),{maxZoom:6}):map.flyTo([c[1],c[0]],5)}return}
+  if(d.fly){const p=resolve(d.fly);if(p.ll)flyTo(p.ll,d.fly[0]==='p'?9:'auw'.includes(d.fly[0])?13:11);return}
   if(d.lv){keyPlace(d.lv,1);return save()}
   if(d.mv||d.mw){const p=S.my.find(x=>x.id===(d.mv||d.mw));if(p){const v=d.mv?1:2;p.v=p.v===v?0:v;if(p.v===1&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}return save()}
   if(d.mdel){const prev=JSON.stringify(S);const used=S.routes.some(r=>r.stops.includes('m:'+d.mdel));if(used)return toast('Dieser Ort ist Teil einer Route. Entferne ihn zuerst dort.');S.my=S.my.filter(x=>x.id!==d.mdel);save();return toast('Ort gelöscht',prev)}
@@ -397,7 +429,7 @@ function act(b){const d=b.dataset;
       map.once('moveend',()=>L.popup().setLatLng([x.ll[1],x.ll[0]]).setContent(popHtml({key:x.id,name:x.name,sub:x.sub,v:x.id[0]==='m'?p.v:(S.p[x.id]?1:0)})).openOn(map))}return}
   if(d.sub){sub=d.sub;q='';render(true);return}if(d.only){onlyV=!onlyV;render(true);return}
   if(d.redit)return editRoute(S.routes.find(r=>r.id===d.redit));
-  if(d.rshow){showRoute=d.rshow;renderStats();drawRoute();scrollTo({top:0,behavior:'smooth'});return}
+  if(d.rshow){showRoute=d.rshow;showMap();renderStats();drawRoute();return}
   if(d.rshare)return shareRoute(S.routes.find(x=>x.id===d.rshare));
   if(d.rl!==undefined&&R){const x=rFound[+d.rl];if(x)addStop(x.id);return}
   if(d.ro!==undefined&&R){const x=rFound[+d.ro];if(!x)return;let p=S.my.find(y=>y.name===x.name&&hav(y.ll,x.ll)<0.3);if(!p){p=normP({...x,id:uid(),v:0});S.my.push(p)}addStop('m:'+p.id);return}
@@ -405,7 +437,6 @@ function act(b){const d=b.dataset;
   if(d.dn&&R){const i=+d.dn;[R.stops[i+1],R.stops[i]]=[R.stops[i],R.stops[i+1]];return drawStops()}
   if(d.rm&&R){const i=+d.rm;R.stops.splice(i,1);R.modes.splice(Math.min(i,R.modes.length-1),1);return drawStops()}
   const a=d.act;if(!a)return;
-  if(a==='flags'){S.flags=!S.flags;save()}
   if(a==='online')onlineSearch();
   if(a==='rOnline')rOnline();
   if(a==='closeSheet')closeSheet();
@@ -428,12 +459,14 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='routeSel'){showRoute=t.value;drawRoute()}
   if(t.dataset&&t.dataset.mode!==undefined&&R){R.modes[+t.dataset.mode]=t.value;drawStops()}
   if(t.dataset&&t.dataset.mt){const p=S.my.find(x=>x.id===t.dataset.mt);if(p){p.t=t.value;save()}}
+  if(t.id==='optFlags'){S.opt.flags=t.checked;save()}
+  if(t.id==='optWish'){S.opt.wish=t.checked;save()}
   if(t.id==='impFile'&&t.files[0]){t.files[0].text().then(importText)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('sres').innerHTML=''}if(e.key==='Enter'&&e.target.id==='rq'){e.preventDefault();rOnline()}});
 ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});
 map.on('movestart',()=>{$('sres').innerHTML=''});
 
-render();loadCountries();checkHash();
+render();loadCountries();checkHash();loadWH();
 window.addEventListener('hashchange',checkHash);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
