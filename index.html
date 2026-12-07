@@ -56,6 +56,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:800}
 .mapbar i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .mapbar select{min-height:40px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:4px 8px;font-size:15px;margin-left:auto;max-width:100%}
 .leaflet-container{font:inherit}
+@media (prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}}
 .leaflet-popup-content{margin:12px 14px;font-size:15px;line-height:1.4}
 .pop b{display:block;font-size:16px}.pop small{color:#5a6b6d}
 .pop .pb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -226,7 +227,7 @@ const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const map=L.map('map',{worldCopyJump:true,zoomControl:false,minZoom:2}).setView([12,-20],2);
 L.control.zoom({position:'bottomright'}).addTo(map);
 let tiles=null;
-function setTiles(){if(tiles)map.removeLayer(tiles);tiles=L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark()?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{subdomains:'abcd',maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map)}
+function setTiles(){if(tiles)return;tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)}
 setTiles();
 let countryLayer=null;const isoLayers={};
 function cStyle(f){const st=S.c[f.iso];const z=map.getZoom();return{color:dark()?'#0b1416':'#ffffff',weight:st?.8:0,fillColor:st===1?'#ff6b4a':'#ffc93c',fillOpacity:st?(z<5?.6:z<8?.3:.12):0}}
@@ -325,7 +326,7 @@ function vDaten(){const standalone=matchMedia('(display-mode: standalone)').matc
   <div class="actions"><button class="btn solid" data-act="exportFile">Als Datei sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><p class="note" style="margin:0 0 6px">Auch die Daten aus der Claude-Version (dort unter „Daten kopieren“) funktionieren hier.</p><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, CARTO. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth.</p>`}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const a=document.activeElement&&document.activeElement.id==='q';const pos=a?document.activeElement.selectionStart:0;
   $('view').innerHTML={land:vLand,orte:vOrte,routen:vRouten,daten:vDaten}[tab]();
