@@ -97,7 +97,7 @@ h3{font-size:17px;margin:20px 0 4px}
 .seg button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;min-height:40px;font-size:15px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-.row .t{flex:1}.row .t b{display:block;font-weight:600}.row .t small{color:var(--mut);font-size:14px}
+.row .t{flex:1}.row.mine{flex-wrap:wrap}.row.mine .t{flex:1 1 100%}.row.mine .lk{margin-right:auto}.row .t b{display:block;font-weight:600}.row .t small{color:var(--mut);font-size:14px}
 .tg{border:2px solid var(--line);background:none;border-radius:99px;padding:4px 12px;min-height:40px;font-size:14px;font-weight:600;color:var(--mut)}
 .tg.v{background:var(--co);border-color:var(--co);color:#1a0a05}.tg.w{background:var(--ye);border-color:var(--ye);color:#2a1d00}
 .ty{border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:13px;padding:2px 4px;min-height:32px;margin-top:2px}
@@ -306,11 +306,16 @@ async function loadWH(){let cache=null;try{cache=JSON.parse(localStorage.getItem
       list.push([String(b.id.value).slice(0,12),String(name).slice(0,120),((b.cc&&b.cc.value)||'').toUpperCase().slice(0,2),+(+m[2]).toFixed(3),+(+m[1]).toFixed(3)])}
     if(list.length<500)throw 0;try{localStorage.setItem('globetick_wh',JSON.stringify({at:Date.now(),list}))}catch(e){}applyWH(list)}
   catch(e){if(cache&&Array.isArray(cache.list))applyWH(cache.list)}}
-function applyWH(list){const old=PL.filter(p=>p.t==='u');const nu=[];
-  list.forEach(x=>{if(!Array.isArray(x)||x.length<5)return;const ll=[+x[4],+x[3]];if(!okLL(ll))return;nu.push({id:'w:'+x[0],t:'u',name:String(x[1]),iso:/^[A-Z]{2}$/.test(x[2])?x[2]:'',ll})});
-  if(nu.length<500)return;nu.forEach(p=>PI[p.id]=p);
+function applyWH(list){const old=PL.filter(p=>p.t==='u');const all=[],seen={};
+  list.forEach(x=>{if(!Array.isArray(x)||x.length<5)return;const ll=[+x[4],+x[3]];if(!okLL(ll))return;
+    /* Erweiterungen wie 3bis gehören zur Stätte 3 */const base=String(x[0]).replace(/^(\d+).*$/,'$1');if(seen[base])return;seen[base]=1;
+    all.push({id:'w:'+x[0],t:'u',name:String(x[1]),iso:/^[A-Z]{2}$/.test(x[2])?x[2]:'',ll})});
+  if(all.length<500)return;all.forEach(p=>PI[p.id]=p);
+  /* Duplikate nach Koordinaten: gleicher Punkt (unter 0,5 km) oder gleicher Name in der Nähe (unter 50 km) */
+  const nu=[],dup={};all.forEach(p=>{const k=nrm(p.name);const o=nu.find(o=>{const d=hav(o.ll,p.ll);return d<0.5||(d<50&&nrm(o.name)===k)});if(o)dup[p.id]=o.id;else nu.push(p)});
   /* Haken aus der kleinen Auswahl auf die vollständige Liste übertragen */
-  let ch=false;old.forEach(o=>{if(!S.p[o.id])return;let best=null,bd=40;nu.forEach(n=>{const d=hav(o.ll,n.ll);if(d<bd){bd=d;best=n}});if(best){S.p[best.id]=1;delete S.p[o.id];ch=true}});
+  let ch=false;Object.entries(dup).forEach(([a,b])=>{if(S.p[a]){S.p[b]=1;delete S.p[a];ch=true}});
+  old.forEach(o=>{if(!S.p[o.id])return;let best=null,bd=40;nu.forEach(n=>{const d=hav(o.ll,n.ll);if(d<bd){bd=d;best=n}});if(best){S.p[best.id]=1;delete S.p[o.id];ch=true}});
   const rest=PL.filter(p=>p.t!=='u');nu.sort((a,b)=>a.name.localeCompare(b.name,'de'));PL.splice(0,PL.length,...rest,...nu);whN=nu.length;
   if(ch)save();else render(tab!=='karte')}
 
@@ -335,7 +340,7 @@ function vOrte(){const segs=`<div class="seg">${[['my','Meine Orte'],['c','Städ
   const qq=nrm(q);
   if(sub==='my'){const list=S.my.filter(p=>!qq||nrm(p.name).includes(qq));
     return `<h2>Orte</h2>${segs}<p class="note">Alles, was du über die Suche oder per Tippen auf die Karte gespeichert hast.</p>
-    ${S.my.length?`<input class="search" id="q" type="search" placeholder="Meine Orte durchsuchen" value="${esc(q)}">`+list.map(p=>`<div class="row"><div class="t"><b>${esc(p.name)}</b><select class="ty" data-mt="${esc(p.id)}" aria-label="Kategorie">${['c','a','p','u','o'].map(k=>`<option value="${k}"${p.t===k?' selected':''}>${TYPE[k]}</option>`).join('')}</select>${CBY[p.iso]?'<small> · '+esc(CBY[p.iso].de)+'</small>':''}</div><button class="lk" data-fly="m:${esc(p.id)}">Karte</button><button class="tg${p.v===1?' v':''}" data-mv="${esc(p.id)}">Besucht</button><button class="tg${p.v===2?' w':''}" data-mw="${esc(p.id)}">Wunsch</button><button class="mini" data-mdel="${esc(p.id)}" aria-label="Löschen">×</button></div>`).join(''):`<div class="empty">Such oben in der Karte nach einem Ort oder zoom rein und tippe auf die Karte. So speicherst du jeden Ort der Welt.</div>`}`}
+    ${S.my.length?`<input class="search" id="q" type="search" placeholder="Meine Orte durchsuchen" value="${esc(q)}">`+list.map(p=>`<div class="row mine"><div class="t"><b>${esc(p.name)}</b><select class="ty" data-mt="${esc(p.id)}" aria-label="Kategorie">${['c','a','p','u','o'].map(k=>`<option value="${k}"${p.t===k?' selected':''}>${TYPE[k]}</option>`).join('')}</select>${CBY[p.iso]?'<small> · '+esc(CBY[p.iso].de)+'</small>':''}</div><button class="lk" data-fly="m:${esc(p.id)}">Karte</button><button class="tg${p.v===1?' v':''}" data-mv="${esc(p.id)}">Besucht</button><button class="tg${p.v===2?' w':''}" data-mw="${esc(p.id)}">Wunsch</button><button class="mini" data-mdel="${esc(p.id)}" aria-label="Löschen">×</button></div>`).join(''):`<div class="empty">Such oben in der Karte nach einem Ort oder zoom rein und tippe auf die Karte. So speicherst du jeden Ort der Welt.</div>`}`}
   const all=PL.filter(p=>p.t===sub);const list=all.filter(p=>!qq||nrm(p.name).includes(qq)||nrm((CBY[p.iso]||{}).de).includes(qq)).filter(p=>!onlyV||S.p[p.id]);const v=all.filter(p=>S.p[p.id]).length;
   const info=sub==='u'?(whN?`${v} von ${whN.toLocaleString('de-DE')} Welterbestätten besucht. Die vollständige Liste kommt von Wikidata.`:`${v} besucht. Weltweit gibt es über 1.200 Welterbestätten. Die vollständige Liste wird gerade geladen oder ist nicht erreichbar, bis dahin siehst du eine Auswahl.`):`${v} besucht. Die Liste ist eine Auswahl bekannter Orte. Fehlt einer, such ihn auf der Karte.`;
   return `<h2>Orte</h2>${segs}<p class="note">${info}</p>
