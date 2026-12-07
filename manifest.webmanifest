@@ -1,0 +1,19 @@
+{
+ "name": "Globetick",
+ "short_name": "Globetick",
+ "description": "Länder, Orte und Routen abhaken",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0e7c86",
+ "lang": "de",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
