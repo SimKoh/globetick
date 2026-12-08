@@ -209,7 +209,7 @@ function ptype(pr){const k=pr.osm_key,v=pr.osm_value;if(k==='aeroway'&&v==='aero
 function fromPhoton(f){const pr=f.properties||{};const c=f.geometry&&f.geometry.coordinates;if(!c)return null;
   const name=pr.name||pr.city||pr.town||pr.village||pr.county||pr.state||'Ort';const iso=(pr.countrycode||'').toUpperCase();
   const where=[pr.city&&pr.city!==name?pr.city:'',pr.state&&pr.state!==name?pr.state:'',CBY[iso]?CBY[iso].de:pr.country||''].filter(Boolean).join(', ');
-  return{name,t:ptype(pr),iso,ll:[c[0],c[1]],where,adm:pr.osm_key==='boundary'}}
+  return{name,t:ptype(pr),iso,ll:[c[0],c[1]],where,adm:pr.osm_key==='boundary'||(pr.osm_key==='place'&&['municipality','county','district','state','region','province'].includes(pr.osm_value))}}
 /* Doppelte zusammenfassen: gleicher Name und bis 2 km, oder bis 25 km wenn einer davon eine Verwaltungsgrenze ist. Der Ortspunkt wird behalten. */
 function dedupGeo(list){const out=[];list.forEach(x=>{const k=nrm(x.name);const i=out.findIndex(o=>{if(nrm(o.name)!==k)return false;const d=hav(o.ll,x.ll);return d<2||((o.adm||x.adm)&&d<25)});
   if(i<0)out.push(x);else if(out[i].adm&&!x.adm)out[i]=x});return out}
