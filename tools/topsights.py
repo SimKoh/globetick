@@ -1,8 +1,9 @@
 """Erzeugt eine Rangliste bekannter Sehenswürdigkeiten.
 
 Kandidaten kommen aus Wikidata (pro Kategorie einzeln abgefragt).
-Rangfolge: Zahl der Fotos auf Wikimedia Commons (Kategorie des Ortes plus
-direkte Unterkategorien), ergänzt um Besucherzahlen pro Jahr aus Wikidata.
+Rangfolge: Zahl der Fotos auf Wikimedia Commons, die in der Nähe des Ortes
+aufgenommen wurden (Aufnahmeort, höchstens 500 je Ort). Bei Gleichstand
+entscheiden die Zahl der Wikipedia-Sprachversionen und Besucherzahlen.
 Ausgeschlossen: Orte ohne Koordinaten, nicht mehr existierende Orte (P576)
 und eine kleine Sperrliste.
 """
@@ -11,10 +12,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 WD = 'https://query.wikidata.org/sparql'
 CM = 'https://commons.wikimedia.org/w/api.php'
-UA = 'GlobetickBot/1.1 (https://simkoh.github.io/globetick; github.com/SimKoh/globetick)'
+UA = 'GlobetickBot/1.2 (https://simkoh.github.io/globetick; github.com/SimKoh/globetick)'
 TOP = 5000
-EXPAND = 9000          # so viele Kandidaten bekommen auch ihre Unterkategorien gezählt
-MIN_LINKS = 8          # nur Einstiegsfilter, nicht mehr für die Rangfolge
+MIN_LINKS = 12         # nur Einstiegsfilter, nicht mehr für die Rangfolge
 CLASSES = {  # qid: (Bezeichnung, Mindestzahl Sprachversionen)
     'Q570116': ('Sehenswürdigkeit', 0), 'Q2319498': ('Wahrzeichen', 0), 'Q4989906': ('Denkmal', 0),
     'Q5003624': ('Gedenkstätte', 0), 'Q179700': ('Statue', 0), 'Q1779653': ('Kolossalstatue', 0),
@@ -23,12 +23,12 @@ CLASSES = {  # qid: (Bezeichnung, Mindestzahl Sprachversionen)
     'Q16560': ('Palast', 0), 'Q57821': ('Festung', 0), 'Q1785071': ('Fort', 0), 'Q12518': ('Turm', 0),
     'Q1440300': ('Aussichtsturm', 0), 'Q11303': ('Wolkenkratzer', 0), 'Q44539': ('Tempel', 0),
     'Q842402': ('Hindu-Tempel', 0), 'Q2977': ('Kathedrale', 0), 'Q163687': ('Basilika', 0),
-    'Q16970': ('Kirche', 15), 'Q32815': ('Moschee', 0), 'Q44613': ('Kloster', 0), 'Q12280': ('Brücke', 0),
+    'Q16970': ('Kirche', 20), 'Q32815': ('Moschee', 0), 'Q44613': ('Kloster', 0), 'Q12280': ('Brücke', 0),
     'Q12323': ('Staudamm', 0), 'Q153562': ('Opernhaus', 0), 'Q483453': ('Brunnen', 0),
     'Q1107656': ('Garten', 0), 'Q22698': ('Park', 0), 'Q174782': ('Platz', 0),
     'Q15243209': ('Altstadtviertel', 0), 'Q8502': ('Berg', 25), 'Q8072': ('Vulkan', 0),
     'Q34038': ('Wasserfall', 0), 'Q150784': ('Schlucht', 0), 'Q35509': ('Höhle', 0),
-    'Q35666': ('Gletscher', 0), 'Q40080': ('Strand', 0), 'Q1497375': ('Basar', 0), 'Q37654': ('Markt', 0),
+    'Q35666': ('Gletscher', 0), 'Q40080': ('Strand', 0), 'Q37654': ('Markt', 0),
     'Q194195': ('Freizeitpark', 0), 'Q43501': ('Zoo', 0), 'Q2281788': ('Aquarium', 0),
 }
 BLOCK = set()  # Q-IDs, die von Hand ausgeschlossen werden
@@ -85,74 +85,49 @@ for cls, (label, minl) in CLASSES.items():
     time.sleep(1)
 print('Kandidaten:', len(cand))
 
-# 2) Fotos auf Commons: direkte Dateien und Zahl der Unterkategorien
-def catinfo(titles):
-    out = {}
-    for k in range(0, len(titles), 50):
-        r = post(CM, {'action': 'query', 'prop': 'categoryinfo', 'format': 'json', 'formatversion': 2,
-                      'titles': '|'.join('Category:' + t for t in titles[k:k + 50])})
-        for p in ((r or {}).get('query') or {}).get('pages', []):
-            ci = p.get('categoryinfo') or {}
-            out[p['title'][9:]] = (ci.get('files', 0), ci.get('subcats', 0))
-    return out
+# 2) Fotos mit Aufnahmeort in der Nähe zählen (Commons-Geosuche)
+WIDE = {'Park', 'Ausgrabungsstätte', 'Berg', 'Vulkan', 'Wasserfall', 'Schlucht', 'Gletscher', 'Höhle', 'Strand',
+        'Garten', 'Freizeitpark', 'Zoo', 'Staudamm', 'Altstadtviertel', 'Historische Stätte'}
 
 
-cats = sorted({c['cat'] for c in cand.values() if c['cat']})
-chunks = [cats[k:k + 500] for k in range(0, len(cats), 500)]
-info = {}
-with ThreadPoolExecutor(4) as ex:
-    for part in ex.map(catinfo, chunks):
-        info.update(part)
-# Normalisierte Titel (Leerzeichen statt Unterstrich) abgleichen
-norm = lambda t: t.replace('_', ' ').strip()
-for c in cand.values():
-    f, s = info.get(norm(c['cat']), (0, 0)) if c['cat'] else (0, 0)
-    c['files0'], c['subs'] = f, s
-print('Kategorien gezählt:', len(info))
-
-# 3) Für die aussichtsreichsten Kandidaten auch die direkten Unterkategorien zählen
-pre = sorted((i for i in cand if cand[i]['cat']), key=lambda i: -(cand[i]['files0'] + 40 * cand[i]['subs']))[:EXPAND]
+def lonlat(co):
+    a = co.replace('Point(', '').replace(')', '').split()
+    return float(a[0]), float(a[1])
 
 
-def subcats(cat):
-    names, cont = [], {}
-    for _ in range(4):
-        r = post(CM, {'action': 'query', 'list': 'categorymembers', 'cmtype': 'subcat', 'cmlimit': 500,
-                      'cmtitle': 'Category:' + cat, 'format': 'json', 'formatversion': 2, **cont})
-        if not r:
-            break
-        names += [m['title'][9:] for m in r.get('query', {}).get('categorymembers', [])]
-        if 'continue' not in r:
-            break
-        cont = r['continue']
-    return cat, names
-
-
-todo = [norm(cand[i]['cat']) for i in pre if cand[i]['subs']]
-subs = {}
-with ThreadPoolExecutor(4) as ex:
-    for cat, names in ex.map(subcats, todo):
-        subs[cat] = names
-allsub = sorted({n for v in subs.values() for n in v} - set(info))
-print('Unterkategorien:', len(allsub))
-with ThreadPoolExecutor(4) as ex:
-    for part in ex.map(catinfo, [allsub[k:k + 500] for k in range(0, len(allsub), 500)]):
-        info.update(part)
-for i in pre:
+def geocount(i):
     c = cand[i]
-    c['files'] = c['files0'] + sum(info.get(n, (0, 0))[0] for n in subs.get(norm(c['cat']), []))
+    try:
+        lon, lat = lonlat(c['co'])
+    except Exception:
+        return i, -1
+    r = 600 if c['types'] & WIDE else 150
+    res = post(CM, {'action': 'query', 'list': 'geosearch', 'gscoord': f'{lat}|{lon}', 'gsradius': r,
+                    'gsnamespace': 6, 'gslimit': 500, 'format': 'json', 'formatversion': 2}, tries=3, timeout=40)
+    if res is None:
+        return i, -1
+    return i, len(res.get('query', {}).get('geosearch', []))
+
+
+t = time.time()
+done = 0
+with ThreadPoolExecutor(4) as ex:
+    for i, n in ex.map(geocount, list(cand)):
+        cand[i]['files'] = max(n, 0)
+        done += 1
+        if done % 2000 == 0:
+            print('Geosuche', done, '/', len(cand), f'{time.time() - t:.0f} s')
+log.append(f'Geosuche: {len(cand)} Orte in {time.time() - t:.0f} s')
+print(log[-1])
+
+# 3) Rangfolge: Fotos (gedeckelt bei 500), dann Sprachversionen und Besucher
 for c in cand.values():
-    c.setdefault('files', c['files0'])
+    c['score'] = (min(c['files'], 500), c['links'] + (math.log10(c['vis']) * 10 if c['vis'] > 0 else 0))
 
-# 4) Punktzahl: Fotos, dazu ein Bonus für hohe Besucherzahlen
-for c in cand.values():
-    bonus = max(0.0, math.log10(c['vis']) - 5) * 0.6 if c['vis'] >= 100000 else 0.0
-    c['score'] = math.log10(c['files'] + 10) + bonus
-
-ranked = sorted(cand, key=lambda i: -cand[i]['score'])
+ranked = sorted(cand, key=lambda i: cand[i]['score'], reverse=True)
 
 
-# 5) Doppelte zusammenfassen: unter 1 km Abstand
+# 4) Doppelte zusammenfassen: unter 300 m Abstand (gleiche Fotos)
 def ll(co):
     a = co.replace('Point(', '').replace(')', '').split()
     return float(a[0]), float(a[1])
@@ -172,7 +147,7 @@ for i in ranked:
         continue
     key = (round(p[0] * 50), round(p[1] * 50))
     near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((key[0] + dx, key[1] + dy), [])]
-    if any(dist(p, cand[j]['p']) < 1 for j in near):
+    if any(dist(p, cand[j]['p']) < 0.3 for j in near):
         continue
     cand[i]['p'] = p
     grid.setdefault(key, []).append(i)
@@ -180,7 +155,7 @@ for i in ranked:
     if len(keep) >= TOP:
         break
 
-# 6) Namen, Land, Welterbe für die Endliste
+# 5) Namen, Land, Welterbe für die Endliste
 details = {}
 for k in range(0, len(keep), 150):
     chunk = ' '.join('wd:' + i for i in keep[k:k + 150])
@@ -203,6 +178,6 @@ for rank, i in enumerate(keep, 1):
                 'photos': c['files'], 'visitors': c['vis'], 'links': c['links'],
                 'whs': d.get('w', False), 'types': sorted(c['types'])})
 
-json.dump({'generated': time.strftime('%Y-%m-%d'), 'method': 'commons-photos+visitors', 'log': log, 'items': out},
+json.dump({'generated': time.strftime('%Y-%m-%d'), 'method': 'commons-geosearch', 'log': log, 'items': out},
           open('topsights.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('fertig:', len(out))
