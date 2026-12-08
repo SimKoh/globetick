@@ -416,13 +416,16 @@ function vOrte(){const segs=`<div class="seg">${[['my','Meine Orte'],['c','Städ
   <input class="search" id="q" type="search" placeholder="Name oder Land suchen" value="${esc(q)}"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur besuchte</button></div>
   ${list.slice(0,250).map(p=>`<div class="row"><div class="t"><b>${esc(p.name)}</b><small>${esc((CBY[p.iso]||{}).de||p.iso)}</small></div><button class="lk" data-fly="${esc(p.id)}">Karte</button><button class="tg${S.p[p.id]?' v':''}" data-lv="${esc(p.id)}">${S.p[p.id]?'Besucht':'Abhaken'}</button></div>`).join('')||'<p class="note">Nichts gefunden.</p>'}${list.length>250?`<p class="note">Die ersten 250 von ${list.length.toLocaleString('de-DE')} Einträgen. Nutze die Suche, z. B. nach einem Land.</p>`:''}`}
 function gq(id){const p=resolve(id);return p.ll?p.ll[1].toFixed(5)+','+p.ll[0].toFixed(5):p.name}
-function gLegs(r){const st=r.stops;if(st.length<2)return[];const out=[];for(let i=0;i<st.length-1;i+=4){const part=st.slice(i,i+5);
-  out.push({u:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(gq(part[0]))+'&destination='+encodeURIComponent(gq(part[part.length-1]))+(part.length>2?'&waypoints='+part.slice(1,-1).map(x=>encodeURIComponent(gq(x))).join('%7C'):''),from:i+1,to:i+part.length})}return out}
+/* Google-Maps-Links: einer pro Abschnitt mit gleichem Verkehrsmittel, höchstens 5 Stopps je Link, Flüge ohne Link */
+const TMODE={car:'driving',bike:'bicycling',foot:'walking'};
+function gLegs(r){const st=r.stops,out=[];let i=0;while(i<st.length-1){const m=r.modes[i]||'car';if(!TMODE[m]){i++;continue}
+  let j=i;while(j<st.length-1&&(r.modes[j]||'car')===m&&j-i<4)j++;const part=st.slice(i,j+1);
+  out.push({u:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(gq(part[0]))+'&destination='+encodeURIComponent(gq(part[part.length-1]))+(part.length>2?'&waypoints='+part.slice(1,-1).map(x=>encodeURIComponent(gq(x))).join('%7C'):'')+'&travelmode='+TMODE[m],from:i+1,to:j+1,m});i=j}return out}
 function routeCard(r){const t=totals(r);const L2=gLegs(r);
   return `<div class="card"><b>${esc(r.name)}</b><div class="note">${r.start?fmtD(r.start)+(r.end?' – '+fmtD(r.end):''):'Ohne Datum'} · ${r.stops.length} Stopps${t.km?' · '+fkm(t.km)+' · '+fdur(t.min)+' unterwegs':''}${t.miss?' · '+t.miss+' Abschnitt'+(t.miss>1?'e':'')+' noch nicht berechnet':''}</div>
   <ol class="stops">${r.stops.slice(0,8).map(s=>`<li><span>${esc(resolve(s).name)}</span></li>`).join('')}${r.stops.length>8?`<li class="leg"><span>und ${r.stops.length-8} weitere</span></li>`:''}</ol>
   ${r.note?`<p class="note">${esc(r.note)}</p>`:''}<div class="actions" style="margin-bottom:0"><button class="btn solid" data-redit="${esc(r.id)}">Bearbeiten</button><button class="btn" data-rshow="${esc(r.id)}">Auf Karte</button><button class="btn" data-rshare="${esc(r.id)}">Teilen</button>
-  ${L2.map(l=>`<a class="btn" href="${esc(l.u)}" target="_blank" rel="noopener">${L2.length>1?'Google Maps '+l.from+'–'+l.to:'In Google Maps'}</a>`).join('')}</div></div>`}
+  ${L2.map(l=>`<a class="btn" href="${esc(l.u)}" target="_blank" rel="noopener">${L2.length>1?'Maps '+l.from+'–'+l.to+' · '+MODES[l.m]:'In Google Maps · '+MODES[l.m]}</a>`).join('')}</div></div>`}
 function vRouten(){return `<h2>Routen</h2>${S.routes.length?S.routes.map(routeCard).join(''):`<div class="empty">Plane deine nächste Reise: Stopps hinzufügen, pro Abschnitt Auto, Fahrrad, zu Fuß oder Flug wählen und die echte Strecke auf der Karte sehen.</div>`}
   <div class="actions"><button class="btn pe" data-act="newRoute">+ Neue Route</button></div>`}
 function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -441,7 +444,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Als Datei sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-07c.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-08a.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
