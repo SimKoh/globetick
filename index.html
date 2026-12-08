@@ -434,7 +434,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="card"><b>Daten</b>${standalone?'':`<p class="note" style="margin:6px 0 0"><b style="font-size:inherit;color:var(--ink)">Als App installieren:</b> Am iPhone in Safari das Teilen-Symbol, dann „Zum Home-Bildschirm“.</p>`}
   <p class="note">Deine Daten liegen nur auf diesem Gerät. Sichere sie ab und zu als Datei oder kopiere sie, z. B. in eine Notiz.</p>
   <div class="actions"><button class="btn solid" data-act="exportFile">Als Datei sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
-  <label for="impAll">Gesicherte Daten einfügen</label><p class="note" style="margin:0 0 6px">Auch die Daten aus der Claude-Version (dort unter „Daten kopieren“) funktionieren hier.</p><textarea id="impAll" class="search" rows="3"></textarea>
+  <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
   <p class="note">Karten: © OpenStreetMap-Mitwirkende. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Flaggen: flagcdn.com. Fotos lesen: exifr.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
