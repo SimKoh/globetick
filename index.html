@@ -194,13 +194,13 @@ const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').repl
 const flagUrl=(iso,w)=>`https://flagcdn.com/${w?'w'+w+'/':''}${iso.toLowerCase()}.${w?'png':'svg'}`;
 const okLL=ll=>Array.isArray(ll)&&ll.length===2&&isFinite(ll[0])&&isFinite(ll[1])&&Math.abs(ll[1])<=90&&Math.abs(ll[0])<=360;
 const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuw]:/.test(s);
-const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false},c:{},p:{},r:{},my:[],routes:[]});
+const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true},c:{},p:{},r:{},my:[],routes:[]});
 const okReg=k=>/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(k);
 function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car'),
     nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300))}}
-function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions)},
+function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false)},
   r:d.r&&typeof d.r==='object'?Object.fromEntries(Object.entries(d.r).filter(([k,v])=>okReg(k)&&v===1)):{},c:d.c&&typeof d.c==='object'?d.c:{},p:d.p&&typeof d.p==='object'?d.p:{},my:Array.isArray(d.my)?d.my.map(normP).filter(Boolean):[],routes:Array.isArray(d.routes)?d.routes.map(normR).filter(Boolean):[]}}
 
 let S=blank(),tab='karte',sub='my',q='',onlyV=false,showRoute='';
@@ -255,7 +255,7 @@ L.control.zoom({position:'bottomright'}).addTo(map);
 /* Kurze Flug-Animation (Standard wäre je nach Entfernung mehrere Sekunden) */
 const _fly=map.flyTo.bind(map),_flyB=map.flyToBounds.bind(map);map.flyTo=(c,z,o)=>_fly(c,z,{duration:.6,...o});map.flyToBounds=(b,o)=>_flyB(b,{duration:.6,...o});
 let tiles=null;
-function setTiles(){if(tiles)return;tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)}
+function setTiles(){const url=S.opt.de?'https://tile.openstreetmap.de/{z}/{x}/{y}.png':'https://tile.openstreetmap.org/{z}/{x}/{y}.png';if(tiles){if(tiles._url!==url)tiles.setUrl(url);return}tiles=L.tileLayer(url,{maxZoom:19,maxNativeZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)}
 setTiles();
 let countryLayer=null;const isoLayers={};const countryFeats=[];const svgR=L.svg({padding:.5}).addTo(map);const pats={};
 function pattern(iso){if(pats[iso])return true;const svg=svgR._container;if(!svg)return false;const NS='http://www.w3.org/2000/svg';let defs=svg.querySelector('defs');if(!defs){defs=document.createElementNS(NS,'defs');svg.insertBefore(defs,svg.firstChild)}
@@ -516,7 +516,8 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="card"><b>Anzeige</b>
   <label class="sw"><input type="checkbox" id="optFlags"${S.opt.flags?' checked':''}><span>Länder als Flaggen anzeigen<small>Besuchte Länder auf der Karte mit ihrer Flagge füllen statt einfarbig.</small></span></label>
   <label class="sw"><input type="checkbox" id="optWish"${S.opt.wish?' checked':''}><span>Wunschländer per Klick auswählen<small>Antippen eines Landes wechselt dann zwischen besucht, Wunschziel und nicht markiert. Wunschländer erscheinen gelb auf der Karte und in der Länderübersicht.</small></span></label>
-  <label class="sw"><input type="checkbox" id="optReg"${S.opt.regions?' checked':''}><span>Bundesstaaten und Regionen<small>Für USA, Kanada, Australien, Brasilien, Indien und Deutschland. Weit herausgezoomt hakt Antippen dann die Region ab statt des Landes. Die Übersicht steht unter Länder. Lädt einmalig etwa 2,5 MB.</small></span></label></div>
+  <label class="sw"><input type="checkbox" id="optReg"${S.opt.regions?' checked':''}><span>Bundesstaaten und Regionen<small>Für USA, Kanada, Australien, Brasilien, Indien und Deutschland. Weit herausgezoomt hakt Antippen dann die Region ab statt des Landes. Die Übersicht steht unter Länder. Lädt einmalig etwa 2,5 MB.</small></span></label>
+  <label class="sw"><input type="checkbox" id="optDe"${S.opt.de?' checked':''}><span>Kartenbeschriftung auf Deutsch<small>Orte stehen auf der Karte mit deutschem Namen, zum Beispiel Kairo, darunter der Name in Landessprache. Kartenstil von openstreetmap.de.</small></span></label></div>
   <div class="card"><b>Import</b>
   <p class="note" style="margin:6px 0 10px"><b style="font-size:inherit;color:var(--ink)">Aus Fotos:</b> Wähle Reisefotos aus deiner Mediathek, gern viele auf einmal. Wichtig: Tippe in der Fotoauswahl oben auf „Optionen“ und schalte den Standort ein, sonst entfernt das iPhone die Koordinaten. Die Fotos werden nur auf deinem Handy gelesen und nirgends hochgeladen.</p>
   <label class="btn solid" style="margin:0">Fotos auswählen<input type="file" id="impPhotos" accept="image/*" multiple hidden></label>
@@ -529,7 +530,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-08b. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-08c. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -711,6 +712,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset&&t.dataset.mt){const p=S.my.find(x=>x.id===t.dataset.mt);if(p){p.t=t.value;save()}}
   if(t.id==='optFlags'){S.opt.flags=t.checked;save()}
   if(t.id==='optWish'){S.opt.wish=t.checked;save()}
+  if(t.id==='optDe'){S.opt.de=t.checked;save();setTiles()}
   if(t.id==='optReg'){S.opt.regions=t.checked;save();showRegions(t.checked)}
   if(t.id==='impPhotos'&&t.files.length){importPhotos([...t.files]);t.value=''}
   if(t.id==='impTimeline'&&t.files[0]){importTimeline(t.files[0]);t.value=''}
