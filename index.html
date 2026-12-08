@@ -209,8 +209,12 @@ function ptype(pr){const k=pr.osm_key,v=pr.osm_value;if(k==='aeroway'&&v==='aero
 function fromPhoton(f){const pr=f.properties||{};const c=f.geometry&&f.geometry.coordinates;if(!c)return null;
   const name=pr.name||pr.city||pr.town||pr.village||pr.county||pr.state||'Ort';const iso=(pr.countrycode||'').toUpperCase();
   const where=[pr.city&&pr.city!==name?pr.city:'',pr.state&&pr.state!==name?pr.state:'',CBY[iso]?CBY[iso].de:pr.country||''].filter(Boolean).join(', ');
-  return{name,t:ptype(pr),iso,ll:[c[0],c[1]],where}}
-async function geoSearch(text){const r=await fetch('https://photon.komoot.io/api/?lang=de&limit=8&q='+encodeURIComponent(text));if(!r.ok)throw 0;const j=await r.json();return(j.features||[]).map(fromPhoton).filter(Boolean)}
+  return{name,t:ptype(pr),iso,ll:[c[0],c[1]],where,adm:pr.osm_key==='boundary'}}
+/* Doppelte zusammenfassen: gleicher Name und bis 2 km, oder bis 25 km wenn einer davon eine Verwaltungsgrenze ist. Der Ortspunkt wird behalten. */
+function dedupGeo(list){const out=[];list.forEach(x=>{const k=nrm(x.name);const i=out.findIndex(o=>{if(nrm(o.name)!==k)return false;const d=hav(o.ll,x.ll);return d<2||((o.adm||x.adm)&&d<25)});
+  if(i<0)out.push(x);else if(out[i].adm&&!x.adm)out[i]=x});return out}
+async function geoSearch(text){let bias='';if(map.getZoom()>=4){const c=map.getCenter();bias=`&lat=${c.lat.toFixed(3)}&lon=${c.lng.toFixed(3)}`}
+  const r=await fetch('https://photon.komoot.io/api/?lang=de&limit=10&q='+encodeURIComponent(text)+bias);if(!r.ok)throw 0;const j=await r.json();return dedupGeo((j.features||[]).map(fromPhoton).filter(Boolean)).slice(0,8)}
 async function geoReverse(ll){const r=await fetch(`https://photon.komoot.io/reverse?lang=de&lat=${ll[1]}&lon=${ll[0]}`);if(!r.ok)throw 0;const j=await r.json();const f=(j.features||[])[0];return f?fromPhoton(f):null}
 
 /* Routing: FOSSGIS-OSRM, höchstens eine Anfrage pro Sekunde, Ergebnisse werden gemerkt */
@@ -292,9 +296,9 @@ function arc(a,b){const r=Math.PI/180;const[l1,p1]=[a[0]*r,a[1]*r],[l2,p2]=[b[0]
 function flyTo(ll,z){showMap();map.flyTo([ll[1],ll[0]],z||11)}
 
 /* ---------- Suche auf der Karte ---------- */
-function localHits(text,n){const qq=nrm(text);if(!qq)return[];return[...S.my.filter(p=>nrm(p.name).includes(qq)).map(p=>({id:'m:'+p.id,name:p.name,sub:'Mein Ort · '+TYPE[p.t],ll:p.ll})),
-  ...COUNTRIES.filter(c=>nrm(c.de).includes(qq)||nrm(c.en).includes(qq)).map(c=>({id:'k:'+c.iso,name:c.de,sub:'Land',ll:centers[c.iso]})),
-  ...PL.filter(p=>nrm(p.name).includes(qq)).map(p=>({id:p.id,name:p.name,sub:TYPE[p.t]+' · '+((CBY[p.iso]||{}).de||''),ll:p.ll}))].slice(0,n)}
+function localHits(text,n){const qq=nrm(text);if(!qq)return[];const rk=(...ns)=>Math.min(...ns.map(x=>{const v=nrm(x);return v===qq?0:v.startsWith(qq)?1:v.includes(qq)?2:9}));return[...S.my.filter(p=>nrm(p.name).includes(qq)).map(p=>({id:'m:'+p.id,name:p.name,sub:'Mein Ort · '+TYPE[p.t],ll:p.ll,r:rk(p.name)})),
+  ...COUNTRIES.filter(c=>nrm(c.de).includes(qq)||nrm(c.en).includes(qq)).map(c=>({id:'k:'+c.iso,name:c.de,sub:'Land',ll:centers[c.iso],r:rk(c.de,c.en)})),
+  ...PL.filter(p=>nrm(p.name).includes(qq)).map(p=>({id:p.id,name:p.name,sub:TYPE[p.t]+' · '+((CBY[p.iso]||{}).de||''),ll:p.ll,r:rk(p.name)}))].sort((a,b)=>a.r-b.r).slice(0,n)}
 let found=[];
 $('sq').addEventListener('input',e=>{const h=localHits(e.target.value,5);found=h;$('sres').innerHTML=h.map((x,i)=>`<button data-sl="${i}">${esc(x.name)} <small>${esc(x.sub)}</small></button>`).join('')+(e.target.value.trim()?'<div class="hint2">Bestätigen, um weltweit zu suchen</div>':'')});
 $('sform').addEventListener('submit',e=>{e.preventDefault();$('sq').blur();onlineSearch()});
