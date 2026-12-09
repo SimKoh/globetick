@@ -136,6 +136,9 @@ details.rg{border-bottom:1px solid var(--line)}details.rg summary{padding:10px 0
 .stops li.sx textarea{width:100%}
 .mb{border:2px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:4px 10px;font-size:15px;font-weight:600}
 .info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}.info dt{color:var(--mut);font-size:14px}.info dd{margin:0}
+details.rt{border:2px solid var(--line);border-radius:14px;margin-bottom:12px}details.rt>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;gap:10px;align-items:center}details.rt>summary::-webkit-details-marker{display:none}
+details.rt>summary::after{content:'›';margin-left:auto;font-size:22px;line-height:1;color:var(--mut);transform:rotate(90deg);transition:transform .15s}details.rt:not([open])>summary::after{transform:none}
+details.rt>summary b{font-size:18px;display:block}details.rt>summary small{color:var(--mut);font-size:14px;display:block}details.rt>.in{padding:0 16px 14px}details.rt.done{opacity:.92}
 .info img.big{width:120px;aspect-ratio:3/2;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
 </style>
 <main><div class="wrap" id="view"></div></main>
@@ -200,7 +203,7 @@ const okReg=k=>/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(k);
 function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car'),
-    nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300))}}
+    nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300)),done:+r.done>0?+r.done:0}}
 function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false),mus:!(d.opt&&d.opt.mus===false)},
   r:d.r&&typeof d.r==='object'?Object.fromEntries(Object.entries(d.r).filter(([k,v])=>okReg(k)&&v===1)):{},c:d.c&&typeof d.c==='object'?d.c:{},p:d.p&&typeof d.p==='object'?d.p:{},my:Array.isArray(d.my)?d.my.map(normP).filter(Boolean):[],routes:Array.isArray(d.routes)?d.routes.map(normR).filter(Boolean):[]}}
 
@@ -517,13 +520,20 @@ const TMODE={car:'driving',bike:'bicycling',foot:'walking'};
 function gLegs(r){const st=r.stops,out=[];let i=0;while(i<st.length-1){const m=r.modes[i]||'car';if(!TMODE[m]){i++;continue}
   let j=i;while(j<st.length-1&&(r.modes[j]||'car')===m&&j-i<4)j++;const part=st.slice(i,j+1);
   out.push({u:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(gq(part[0]))+'&destination='+encodeURIComponent(gq(part[part.length-1]))+(part.length>2?'&waypoints='+part.slice(1,-1).map(x=>encodeURIComponent(gq(x))).join('%7C'):'')+'&travelmode='+TMODE[m],from:i+1,to:j+1,m});i=j}return out}
+/* Routen einklappbar; offene/geschlossene Karten merken, gefahrene Routen starten eingeklappt */
+const rtOpen=new Map();const isOpen=r=>rtOpen.has(r.id)?rtOpen.get(r.id):!r.done;
 function routeCard(r){const t=totals(r);const L2=gLegs(r);
-  return `<div class="card"><b>${esc(r.name)}</b><div class="note">${r.start?fmtD(r.start)+(r.end?' – '+fmtD(r.end):''):'Ohne Datum'} · ${r.stops.length} Stopps${t.km?' · '+fkm(t.km)+' · '+fdur(t.min)+' unterwegs':''}${t.miss?' · '+t.miss+' Abschnitt'+(t.miss>1?'e':'')+' noch nicht berechnet':''}</div>
+  return `<details class="rt${r.done?' done':''}" data-rt="${esc(r.id)}"${isOpen(r)?' open':''}><summary><span><b>${r.done?'✓ ':''}${esc(r.name)}</b><small>${r.start?fmtD(r.start)+(r.end?' – '+fmtD(r.end):''):'Ohne Datum'} · ${r.stops.length} ${r.stops.length===1?'Stopp':'Stopps'}${t.km?' · '+fkm(t.km):''}</small></span></summary><div class="in"><div class="note">${t.km?fkm(t.km)+' · '+fdur(t.min)+' unterwegs':''}${t.miss?(t.km?' · ':'')+t.miss+' Abschnitt'+(t.miss>1?'e':'')+' noch nicht berechnet':''}${r.done?(t.km||t.miss?' · ':'')+'Gefahren, abgehakt am '+new Date(r.done).toLocaleDateString('de-DE'):''}</div>
   <ol class="stops">${r.stops.slice(0,8).map((s,i)=>{const ar=arrIso(r.start,r.nights,i);return `<li><span>${esc(resolve(s).name)}${ar||r.nights[i]?` <small class="note">${ar?fdShort(ar):''}${ar&&r.nights[i]?' · ':''}${r.nights[i]?r.nights[i]+(r.nights[i]>1?' Nächte':' Nacht'):''}</small>`:''}</span></li>`+(r.sn[i]?`<li class="leg"><span>${linkify(r.sn[i])}</span></li>`:'')}).join('')}${r.stops.length>8?`<li class="leg"><span>und ${r.stops.length-8} weitere</span></li>`:''}</ol>
   ${r.note?`<p class="note">${esc(r.note)}</p>`:''}<div class="actions" style="margin-bottom:0"><button class="btn solid" data-redit="${esc(r.id)}">Bearbeiten</button><button class="btn" data-rshow="${esc(r.id)}">Auf Karte</button><button class="btn" data-rshare="${esc(r.id)}">Teilen</button><button class="btn" data-ics="${esc(r.id)}">Kalender</button><button class="btn" data-gpx="${esc(r.id)}">GPX</button>
-  ${L2.map(l=>`<a class="btn" href="${esc(l.u)}" target="_blank" rel="noopener">${L2.length>1?'Maps '+l.from+'–'+l.to+' · '+MODES[l.m]:'In Google Maps · '+MODES[l.m]}</a>`).join('')}</div></div>`}
-function vRouten(){return `<h2>Routen</h2>${S.routes.length?S.routes.map(routeCard).join(''):`<div class="empty">Plane deine nächste Reise: Stopps hinzufügen, pro Abschnitt Auto, Fahrrad, zu Fuß oder Flug wählen und die echte Strecke auf der Karte sehen.</div>`}
-  <div class="actions"><button class="btn pe" data-act="newRoute">+ Neue Route</button></div>`}
+  ${L2.map(l=>`<a class="btn" href="${esc(l.u)}" target="_blank" rel="noopener">${L2.length>1?'Maps '+l.from+'–'+l.to+' · '+MODES[l.m]:'In Google Maps · '+MODES[l.m]}</a>`).join('')}
+  ${r.done?`<button class="btn" data-rundone="${esc(r.id)}">Zurück zu geplanten Routen</button>`:`<button class="btn pe" data-rdone="${esc(r.id)}">Als gefahren markieren</button>`}</div></div></details>`}
+function vRouten(){const plan=S.routes.filter(r=>!r.done),done=S.routes.filter(r=>r.done).sort((a,b)=>(b.start||'').localeCompare(a.start||'')||b.done-a.done);
+  return `<h2>Routen</h2>${plan.length?plan.map(routeCard).join(''):`<div class="empty">${done.length?'Keine geplanten Routen. ':''}Plane deine nächste Reise: Stopps hinzufügen, pro Abschnitt Auto, Fahrrad, zu Fuß oder Flug wählen und die echte Strecke auf der Karte sehen.</div>`}
+  <div class="actions"><button class="btn pe" data-act="newRoute">+ Neue Route</button></div>
+  ${done.length?`<h2 style="margin-top:26px">Gefahrene Routen · ${done.length}</h2>`+done.map(routeCard).join(''):''}`}
+/* Route als gefahren markieren: alle Stopps abhaken (Orte, Länder), Route wandert in „Gefahrene Routen“ */
+function markRouteDone(r){r.stops.forEach(s=>{const p=resolve(s);if(s[0]==='m'){if(p.my)p.my.v=1}else if(s[0]!=='t'&&s[0]!=='k')S.p[s]=1;if(p.iso&&CBY[p.iso])S.c[p.iso]=1});r.done=Date.now();rtOpen.delete(r.id)}
 function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   return `<h2>Optionen</h2>
   <div class="card"><b>Anzeige</b>
@@ -544,7 +554,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-09a. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-09b. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -563,7 +573,7 @@ function editRoute(r,firstStop){const isNew=!r;R=r?JSON.parse(JSON.stringify(r))
   <label>Stopps</label><ol class="stops" id="stl"></ol><p class="note" id="stkm"></p><div id="stopt"></div>
   <label for="rq">Stopp hinzufügen</label><form id="rform"><input class="f" id="rq" type="search" enterkeyhint="search" placeholder="Beliebiger Ort, Flughafen, Park …" autocomplete="off"></form><div class="res" id="rres"></div><div id="near"></div>
   <label for="rno">Notizen</label><textarea class="f" id="rno" rows="2">${esc(R.note)}</textarea>
-  <div class="actions"><button class="btn pe" data-act="saveRoute">Speichern</button><button class="btn" data-act="closeSheet">Abbrechen</button>${isNew?'':`<button class="btn" data-act="markDone">Als bereist markieren</button><button class="btn red" data-act="delRoute">Löschen</button>`}</div>`;
+  <div class="actions"><button class="btn pe" data-act="saveRoute">Speichern</button><button class="btn" data-act="closeSheet">Abbrechen</button>${isNew?'':`<button class="btn" data-act="markDone">${R.done?'Zurück zu geplanten Routen':'Als gefahren markieren'}</button><button class="btn red" data-act="delRoute">Löschen</button>`}</div>`;
   ov.classList.add('on');drawStops()}
 const openN=new Set();
 const addDays=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
@@ -681,6 +691,8 @@ function act(b){const d=b.dataset;
       map.once('moveend',()=>L.popup().setLatLng([x.ll[1],x.ll[0]]).setContent(popHtml({key:x.id,name:x.name,sub:x.sub,v:x.id[0]==='m'?p.v:(S.p[x.id]?1:0)})).openOn(map))}return}
   if(d.sub){sub=d.sub;q='';render(true);return}if(d.only){onlyV=!onlyV;render(true);return}
   if(d.redit)return editRoute(S.routes.find(r=>r.id===d.redit));
+  if(d.rdone){const r=S.routes.find(x=>x.id===d.rdone);if(!r)return;const prev=JSON.stringify(S);markRouteDone(r);save();return toast('„'+r.name+'“ gefahren, alle Stopps abgehakt',prev)}
+  if(d.rundone){const r=S.routes.find(x=>x.id===d.rundone);if(!r)return;const prev=JSON.stringify(S);r.done=0;rtOpen.delete(r.id);save();return toast('Zurück bei den geplanten Routen',prev)}
   if(d.rshow){showRoute=d.rshow;showMap();renderStats();drawRoute();return}
   if(d.rshare)return shareRoute(S.routes.find(x=>x.id===d.rshare));
   if(d.rl!==undefined&&R){const x=rFound[+d.rl];if(x)addStop(x.id);return}
@@ -700,7 +712,8 @@ function act(b){const d=b.dataset;
   if(a==='newRoute')editRoute();
   if(a==='saveRoute'){readForm();const isNew=R._new;delete R._new;const r=normR(R);if(isNew)S.routes.push(r);else S.routes=S.routes.map(x=>x.id===r.id?r:x);showRoute=r.id;closeSheet();save();drawRoute();toast('Route gespeichert')}
   if(a==='delRoute'){const id=R.id,prev=JSON.stringify(S);closeSheet();S.routes=S.routes.filter(r=>r.id!==id);if(showRoute===id){showRoute='';drawRoute()}save();toast('Route gelöscht',prev)}
-  if(a==='markDone'){readForm();const prev=JSON.stringify(S);R.stops.forEach(s=>{const p=resolve(s);if(s[0]==='m'){if(p.my)p.my.v=1}else if(s[0]!=='t'&&s[0]!=='k')S.p[s]=1;if(p.iso&&CBY[p.iso])S.c[p.iso]=1});closeSheet();save();toast('Alle Stopps als besucht markiert',prev)}
+  if(a==='markDone'){readForm();const prev=JSON.stringify(S);delete R._new;const r=normR(R);S.routes=S.routes.map(x=>x.id===r.id?r:x);closeSheet();
+    if(r.done){r.done=0;rtOpen.delete(r.id);save();toast('Zurück bei den geplanten Routen',prev)}else{markRouteDone(r);save();toast('Als gefahren markiert, alle Stopps abgehakt',prev)}}
   if(a==='copyAll'){S.bak=Date.now();save();copy(JSON.stringify(S),'Daten kopiert')}
   if(a==='shareImg')shareImage();
   if(a==='exportFile')doExport();
@@ -732,7 +745,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='impPhotos'&&t.files.length){importPhotos([...t.files]);t.value=''}
   if(t.id==='impTimeline'&&t.files[0]){importTimeline(t.files[0]);t.value=''}
   if(t.id==='impFile'&&t.files[0]){t.files[0].text().then(importText)}});
-document.addEventListener('toggle',e=>{const t=e.target;if(t.dataset&&t.dataset.rg){t.open?openReg.add(t.dataset.rg):openReg.delete(t.dataset.rg)}},true);
+document.addEventListener('toggle',e=>{const t=e.target;if(t.dataset&&t.dataset.rg){t.open?openReg.add(t.dataset.rg):openReg.delete(t.dataset.rg)}if(t.dataset&&t.dataset.rt)rtOpen.set(t.dataset.rt,t.open)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('sres').innerHTML=''}});
 ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});
 map.on('movestart',()=>{$('sres').innerHTML=''});
