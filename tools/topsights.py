@@ -15,7 +15,7 @@ Weil das Zählen der Fotos länger dauert als ein Durchlauf darf, merkt sich das
 Skript Kandidaten und Zählungen in topsights.json und macht beim nächsten
 Durchlauf dort weiter ("complete": false, solange noch Orte fehlen).
 """
-RUN = 1  # wird hochgezählt, um einen weiteren Durchlauf anzustoßen
+RUN = 2  # wird hochgezählt, um einen weiteren Durchlauf anzustoßen
 import json, math, os, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -171,6 +171,20 @@ else:
         cand.pop(i, None)
     say(f'Ausgeschlossen (Siedlung/Park/Zoo/Aquarium): {len(drop)}')
     say(f'Kandidaten: {len(cand)}')
+
+# Bekannte Orte, die über keine Kategorie gefunden werden, direkt dazunehmen
+extra = [i for i in CHECK if i not in cand and i not in BLOCK]
+if extra:
+    q = ('SELECT ?i ?s ?v ?co WHERE { VALUES ?i { %s } ?i wikibase:sitelinks ?s; wdt:P625 ?co. '
+         'OPTIONAL { ?i wdt:P1174 ?v } }') % ' '.join('wd:' + i for i in extra)
+    for b in sparql(q) or []:
+        i = qid(b['i']['value'])
+        c = cand.setdefault(i, {'links': int(b['s']['value']), 'vis': 0, 'co': b['co']['value'], 'types': {'Extra'}})
+        if 'v' in b:
+            try:
+                c['vis'] = max(c['vis'], int(float(b['v']['value'])))
+            except ValueError:
+                pass
 
 for i, name in CHECK.items():
     say(f'Prüfung {name}: ' + (', '.join(sorted(cand[i]['types'])) if i in cand else 'FEHLT'))
