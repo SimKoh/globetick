@@ -1,0 +1,2500 @@
+Q243|Eiffelturm|FR|48.858|2.295
+Q9141|Taj Mahal|IN|27.175|78.042
+Q160409|Central Park|US|40.782|-73.966
+Q12512|Petersdom|VA|41.902|12.453
+Q2981|Notre-Dame de Paris|FR|48.853|2.35
+Q99309|Pantheon|IT|41.899|12.477
+Q10285|Kolosseum|IT|41.89|12.492
+Q9202|Freiheitsstatue|US|40.689|-74.044
+Q19675|Louvre|FR|48.861|2.336|m
+Q2946|Schloss Versailles|FR|48.805|2.12
+Q80290|Verbotene Stadt|CN|39.916|116.391
+Q6373|British Museum|GB|51.519|-0.127|m
+Q48435|Sagrada Família|ES|41.404|2.174
+Q45178|Sydney Opera House|AU|-33.857|151.215
+Q39054|Schiefer Turm von Pisa|IT|43.723|10.397
+Q35525|Weißes Haus|US|38.898|-77.037
+Q131013|Akropolis|GR|37.972|23.726
+Q4176|Kölner Dom|DE|50.941|6.958
+Q873769|Großer Palast|TH|13.75|100.492
+Q676203|Machu Picchu|PE|-13.163|-72.546
+Q39671|Stonehenge|GB|51.179|-1.826
+Q28785|Sacré-Cœur de Montmartre|FR|48.887|2.343
+Q43473|Angkor Wat|KH|13.412|103.867
+Q47476|Alhambra|ES|37.176|-3.588
+Q34221|Niagarafälle|CA|43.08|-79.071
+Q62378|Tower of London|GB|51.508|-0.076
+Q9188|Empire State Building|US|40.748|-73.986
+Q23402|Musée d’Orsay|FR|48.86|2.326|m
+Q5788|Petra|JO|30.329|35.44
+Q160236|Metropolitan Museum of Art|US|40.779|-73.963|m
+Q187635|Qutb Minar|IN|28.524|77.185
+Q42798|Borobudur|ID|-7.608|110.204
+Q217717|American Museum of Natural History|US|40.781|-73.974|m
+Q64436|Triumphbogen|FR|48.874|2.295
+Q132783|Eremitage|RU|59.941|30.314|m
+Q213559|Lincoln Memorial|US|38.889|-77.05
+Q18068|Mailänder Dom|IT|45.464|9.191
+Q1074318|Chinesisches Nationalmuseum|CN|39.904|116.395|m
+Q41116|Roter Platz|RU|55.754|37.62
+Q213322|Victoria and Albert Museum|GB|51.497|-0.172|m
+Q170495|Topkapı-Palast|TR|41.013|28.984
+Q133274|Kreml|RU|55.752|37.618
+Q36332|Iguazú-Wasserfälle|BR|-25.695|-54.437
+Q47611|Ephesos|TR|37.941|27.339
+Q190804|Rijksmuseum|NL|52.36|4.885|m
+Q44440|Golden Gate Bridge|US|37.82|-122.479
+Q171857|Rotes Fort|IN|27.18|78.021
+Q42182|Buckingham Palace|GB|51.501|-0.142
+Q29294|Sears-Tower|US|41.879|-87.636
+Q134140|Tempel von Abu Simbel|EG|22.337|31.626
+Q189616|Ellora|IN|20.026|75.179
+Q193369|Prager Burg|CZ|50.09|14.4
+Q134883|CN Tower|CA|43.643|-79.387
+Q47672|Terrakotta-Armee|CN|34.385|109.273
+Q12508|Pyramiden von Gizeh|EG|29.976|31.133
+Q752091|Sonnentempel von Konark|IN|19.887|86.095
+Q12192963|Al-Aqsa-Moschee|PS|31.776|35.236
+Q79961|Cristo Redentor|BR|-22.952|-43.211
+Q5933|Westminsterabtei|GB|51.499|-0.127
+Q38888|Olympia|GR|37.638|21.63
+Q41225|Big Ben|GB|51.5007|-0.1246
+Q540668|Nationales Palastmuseum|TW|25.102|121.549|m
+Q133423|Tal der Könige|EG|25.74|32.602
+Q80541|Sultan-Ahmed-Moschee|TR|41.005|28.977
+Q75459|Delphi|GR|38.482|22.502
+Q180422|Goldener Tempel|IN|31.62|74.877
+Q160112|Museo del Prado|ES|40.414|-3.692|m
+Q82425|Brandenburger Tor|DE|52.516|13.378
+Q83125|Tower Bridge|GB|51.506|-0.075
+Q188754|Himeji-jō|JP|34.839|134.694
+Q184427|Ajanta-Höhlen|IN|20.553|75.701
+Q178114|Washington Monument|US|38.889|-77.035
+Q179900|David|IT|43.777|11.259
+Q224124|Van Gogh Museum|NL|52.358|4.881|m
+Q3046409|Botanische Gärten von Singapur|SG|1.315|103.816
+Q33200|Mezquita-Catedral|ES|37.879|-4.78
+Q752669|Nationales Luft- und Raumfahrtmuseum|US|38.888|-77.02|m
+Q160659|London Eye|GB|51.503|-0.12
+Q130206|London Bridge|GB|51.508|-0.088
+Q182955|Vatikanische Museen|VA|41.906|12.454|m
+Q221716|Kiyomizu-dera|JP|34.995|135.785
+Q187702|Grabeskirche|IL|31.778|35.23
+Q3375|Zugspitze|AT|47.421|10.985
+Q106187|Giant’s Causeway|GB|55.241|-6.512
+Q189648|Humayun-Mausoleum|IN|28.593|77.251
+Q51252|Uffizien|IT|43.768|11.255
+Q11245|One World Trade Center|US|40.713|-74.013
+Q173882|St Paul’s Cathedral|GB|51.514|-0.098
+Q180274|Kathedrale von Chartres|FR|48.448|1.488
+Q172822|Hoover Dam|US|36.016|-114.738
+Q129143|Trafalgar Square|GB|51.508|-0.128
+Q11259|Times Square|US|40.758|-73.986
+Q181172|Tikal|GT|17.222|-89.624
+Q180212|Forum Romanum|IT|41.892|12.485
+Q390028|Independence Hall|US|39.949|-75.15
+Q191739|Kathedrale von Florenz|IT|43.773|11.257
+Q26732|Hampi|IN|15.335|76.462
+Q191763|Itsukushima-Schrein|JP|34.296|132.32
+Q188740|Museum of Modern Art|US|40.761|-73.978|m
+Q11274|Chrysler Building|US|40.751|-73.976
+Q83101|Taipei 101|TW|25.034|121.565
+Q173527|Knossos|GR|35.298|25.163
+Q157298|Pergamonmuseum|DE|52.521|13.396|m
+Q186309|Madame Tussauds|GB|51.523|-0.155|m
+Q178643|Süleymaniye-Moschee|TR|41.016|28.964
+Q185382|Trevi-Brunnen|IT|41.901|12.483
+Q179199|Guggenheim-Museum Bilbao|ES|43.269|-2.934|m
+Q242711|Kiewer Höhlenkloster|UA|50.434|30.558
+Q970717|Kathmandutal|NP|27.704|85.309
+Q305419|Basilika Unserer Lieben Frau von Guadalupe|MX|19.484|-99.117
+Q181427|Palenque|MX|17.484|-92.046
+Q205976|Ölberg|IL|31.778|35.246
+Q131617|Deutsches Museum|DE|48.13|11.583|m
+Q309388|Natural History Museum|GB|51.496|-0.176|m
+Q205136|Kathedrale von Santiago de Compostela|ES|42.881|-8.544
+Q522862|Karnak-Tempel|EG|25.718|32.658
+Q131330|Schloss Schönbrunn|AT|48.185|16.312
+Q29265|Kathedrale von Canterbury|GB|51.28|1.083
+Q83425|Petersplatz|VA|41.902|12.457
+Q506234|Monumento a Vittorio Emanuele II|IT|41.895|12.483|m
+Q172988|Markusdom|IT|45.434|12.34
+Q193375|Tate Gallery of Modern Art|GB|51.508|-0.099|m
+Q4152|Schloss Neuschwanstein|DE|47.557|10.749
+Q201219|Ägyptisches Museum|EG|30.048|31.233|m
+Q213232|Uxmal|MX|20.359|-89.771
+Q5908|Aachener Dom|DE|50.775|6.084
+Q132564|Mykene|GR|37.731|22.756
+Q179191|Rock and Roll Hall of Fame|US|41.509|-81.696|m
+Q84090|Lateranbasilika|IT|41.886|12.506
+Q231606|Iglesia Catedral de Santa María|ES|37.386|-5.993
+Q187840|Opéra Garnier|FR|48.872|2.332
+Q123738|Hyde Park|GB|51.509|-0.164
+Q204871|Karlsbrücke|CZ|50.086|14.412
+Q205333|Getsemani||31.779|35.239
+Q189503|Place de la Concorde|FR|48.866|2.321
+Q4519|Naqsch-e Dschahan|IR|32.658|51.677
+Q494407|Koreanisches Nationalmuseum|KR|37.524|126.98|m
+Q188856|Panthéon|FR|48.846|2.346
+Q192988|Royal Greenwich Observatory|GB|51.478|-0.001|m
+Q18536|The Shard|GB|51.504|-0.087
+Q610961|Kathedrale von Mexiko-Stadt|MX|19.434|-99.133
+Q13217298|Nekropole von Gizeh|EG|29.983|31.133
+Q231140|Friedensdenkmal in Hiroshima|JP|34.396|132.454
+Q1177750|Davidsstadt|IL|31.773|35.235
+Q459629|Timgad|DZ|35.484|6.469
+Q210610|Golestanpalast|IR|35.68|51.42
+Q206823|Kathedrale von Reims|FR|49.254|4.034
+Q5943|Stephansdom|AT|48.208|16.373
+Q29286|Palazzo Pitti|IT|43.765|11.25|m
+Q91274|Galataturm|TR|41.026|28.974
+Q319841|Luxor-Tempel|EG|25.7|32.639
+Q151356|Berliner Fernsehturm|DE|52.521|13.409
+Q71279|Marienburg|PL|54.04|19.028
+Q486382|Engelsburg|IT|41.903|12.466
+Q212065|Edinburgh Castle|GB|55.949|-3.201
+Q193193|Sainte-Chapelle|FR|48.855|2.345
+Q212214|Amalfiküste|IT|40.633|14.6
+Q12495|Burj Khalifa|AE|25.197|55.274
+Q215003|Torre de Belém|PT|38.691|-9.216
+Q215423|Isaakskathedrale|RU|59.934|30.306
+Q329967|Paestum|IT|40.42|15.006
+Q2854543|Katharinenpalast|RU|59.716|30.396
+Q106934|Kathedrale von Amiens|FR|49.895|2.302
+Q217925|Champ de Mars|FR|48.856|2.298
+Q210722|Zuckerhut|BR|-22.949|-43.157
+Q916943|Rajarajeswaram-Tempel|IN|10.783|79.132
+Q55018|Royal Opera House|GB|51.513|-0.123
+Q215429|Großer Markt|BE|50.847|4.353
+Q235884|Chhatrapati Shivaji Maharaj Terminus|IN|18.94|72.835
+Q183334|Tretjakow-Galerie|RU|55.741|37.621
+Q460889|Museo Reina Sofía|ES|40.409|-3.694
+Q46815|Israel-Museum|IL|31.773|35.204|m
+Q744420|Kathedrale von Burgos|ES|42.341|-3.704
+Q212867|Park Güell|ES|41.414|2.153
+Q46242|Hofburg|AT|48.206|16.365
+Q844930|Antikes Athen|GR|37.972|23.722
+Q223665|Angkor Thom|KH|13.443|103.86
+Q648902|Bleder See|SI|46.364|14.095
+Q500983|Faisal-Moschee|PK|33.73|73.037
+Q209937|Wiener Staatsoper|AT|48.203|16.369
+Q272781|Mosteiro dos Jerónimos|PT|38.698|-9.206
+Q843869|High Line|US|40.748|-74.005
+Q192418|Djoser-Pyramide|EG|29.871|31.217
+Q499285|Kloster Geghard|AM|40.141|44.819
+Q863759|Majdan Nesaleschnosti|UA|50.45|30.524
+Q183536|Tokio-Turm|JP|35.659|139.746
+Q524249|Nationalmuseum für Anthropologie|MX|19.426|-99.186|m
+Q205666|Hampton Court Palace|GB|51.403|-0.338
+Q208181|Blenheim Palace|GB|51.841|-1.361
+Q214867|National Gallery of Art|US|38.891|-77.02|m
+Q186312|Masada|IL|31.316|35.354
+Q95569|Kunsthistorisches Museum Wien|AT|48.204|16.362|m
+Q207808|Circus Maximus|IT|41.886|12.486
+Q476516|Kathedrale von Rouen|FR|49.44|1.095
+Q52505|Rialtobrücke|IT|45.438|12.336
+Q188617|Royal Botanic Gardens, Kew|GB|51.479|-0.294
+Q18769666|Keukenhof|NL|52.269|4.547
+Q535577|Ichan-Qal’a|UZ|41.378|60.359
+Q1094338|Cité des sciences et de l’industrie|FR|48.896|2.388|m
+Q167566|Kulturpalast|PL|52.232|21.006
+Q272162|St. James’s Palace|GB|51.505|-0.138
+Q721817|San Vitale|IT|44.421|12.196
+Q738015|Dom von Helsinki|FI|60.17|24.952
+Q154563|Berliner Dom|DE|52.519|13.401
+Q745460|Straßburger Münster|FR|48.582|7.751
+Q220301|Abtei Cluny|FR|46.434|4.659
+Q309458|Jardin du Luxembourg|FR|48.847|2.337
+Q183562|Umayyaden-Moschee|SY|33.511|36.307
+Q29238|Sonnenpyramide von Teotihuacán|MX|19.692|-98.844
+Q390150|Kathedrale von Salisbury|GB|51.065|-1.798
+Q152252|Potsdamer Platz|DE|52.509|13.376
+Q217142|Snowdon|GB|53.069|-4.076
+Q1538826|Musée des Arts et Métiers|FR|48.866|2.355|m
+Q4523|Tschoga Zanbil|IR|32.008|48.521
+Q211962|Dreifaltigkeitskloster von Sergijew Possad|RU|56.31|38.131
+Q221092|Mauritshuis|NL|52.08|4.314|m
+Q1012797|Ostia Antica|IT|41.754|12.287
+Q216862|Ġgantija|MT|36.047|14.269
+Q817250|Pattadakal|IN|15.951|75.815
+Q191161|30 St Mary Axe|GB|51.514|-0.08
+Q390169|Kathedrale von Lincoln|GB|53.234|-0.536
+Q456960|Westminster Bridge|GB|51.501|-0.122
+Q270920|Royal Academy of Arts|GB|51.509|-0.139|m
+Q5471|Teatro alla Scala|IT|45.467|9.189
+Q1199924|National Maritime Museum|GB|51.481|-0.006|m
+Q19908995|Sarjadje-Park|RU|55.751|37.629
+Q505617|Villa Romana del Casale|IT|37.365|14.335
+Q820892|Petit Palais|FR|48.866|2.315|m
+Q1322278|Matenadaran|AM|40.192|44.521|m
+Q927198|Londinium|GB|51.514|-0.088
+Q46313|Budaer Burg|HU|47.496|19.04
+Q323767|Tour Montparnasse|FR|48.842|2.322
+Q818517|Jardin des Tuileries|FR|48.864|2.326
+Q4168|Loreley|DE|50.139|7.729
+Q214924|Rheinfall|CH|47.677|8.616
+Q508634|Jantar Mantar|IN|26.925|75.825
+Q192268|Abydos|EG|26.185|31.919
+Q643098|Shah Mosque|IR|32.655|51.678
+Q42646|Windsor Castle|GB|51.484|-0.604
+Q322287|Diokletianspalast|HR|43.508|16.438
+Q244947|Aquädukt von Segovia|ES|40.948|-4.118
+Q583|Mont Blanc|IT|45.833|6.865
+Q270725|Nowodewitschi-Kloster|RU|55.726|37.557
+Q729370|Prager Rathausuhr|CZ|50.087|14.421
+Q613037|Tempel von Edfu|EG|24.978|32.873
+Q868772|Trump Tower|US|40.763|-73.974
+Q317034|International Commerce Centre|CN|22.303|114.16
+Q215208|Auferstehungskirche|RU|59.94|30.329
+Q330564|La Madeleine|FR|48.87|2.324
+Q463400|Piazza Navona|IT|41.899|12.473
+Q153430|Bryggen|NO|60.398|5.323
+Q838691|Muséum national d’histoire naturelle|FR|48.842|2.356
+Q5317|Space Needle|US|47.62|-122.349
+Q752266|Durham Castle|GB|54.775|-1.576
+Q143463|Papstpalast|FR|43.951|4.808
+Q636400|Ashmolean Museum|GB|51.756|-1.261|m
+Q373909|Deir el-Bahari|EG|25.738|32.608
+Q209349|Nikomedien|TR|40.763|29.918
+Q32378|Dougga|TN|36.423|9.22
+Q725883|Tulum|MX|20.215|-87.429
+Q456817|Fort Amber|IN|26.986|75.851
+Q52531|Santa Maria della Salute|IT|45.431|12.335
+Q476529|Kathedrale von Winchester|GB|51.061|-1.313
+Q299973|Heldenplatz|HU|47.515|19.078
+Q28924|Katakomben von Paris|FR|48.834|2.333
+Q421084|Akropolismuseum|GR|37.968|23.729|m
+Q83497|Mount Rushmore|US|43.879|-103.459
+Q186282|Santa Maria Maggiore|IT|41.898|12.499
+Q169986|Makalu|CN|27.889|87.089
+Q638519|Wawel-Kathedrale|PL|50.055|19.935
+Q1440653|Haus mit den Chimären|UA|50.445|30.529
+Q154987|Berliner Siegessäule|DE|52.514|13.35
+Q171517|Königspalast Madrid|ES|40.418|-3.714
+Q750444|Stockholmer Schloss|SE|59.327|18.072
+Q4141623|Golkonda|IN|17.383|78.404
+Q211053|Schloss Amalienborg|DK|55.684|12.593
+Q192680|New York Times Tower|US|40.756|-73.99
+Q214855|Bank of China Tower|CN|22.279|114.161
+Q217652|Woolworth Building|US|40.712|-74.008
+Q380384|Pashupatinath|NP|27.71|85.349
+Q282554|Dom von Siena|IT|43.318|11.329
+Q1255269|Große Moschee von Kairouan|TN|35.681|10.104
+Q724970|Wat Arun|TH|13.744|100.489
+Q335277|Pont Neuf|FR|48.858|2.342
+Q156308|Fürst-Pückler-Park Bad Muskau|PL|51.548|14.723
+Q1025100|Geschichtspark Ayutthaya|TH|14.352|100.558
+Q38646|Peter-und-Paul-Festung|RU|59.95|30.317
+Q44562|Ulmer Münster|DE|48.399|9.992
+Q490497|Jongmyo|KR|37.575|126.994
+Q272153|Sigiriya|LK|7.957|80.76
+Q1895953|Musée national d’Art moderne|FR|48.861|2.352|m
+Q57965|Tokyo Skytree|JP|35.71|139.811
+Q107370|Þingvellir|IS|64.258|-21.125
+Q652464|Kolomenskoje|RU|55.668|37.667
+Q687629|Batu-Höhlen|MY|3.237|101.684
+Q641556|Arena von Verona|IT|45.439|10.994
+Q141012|Festung Chotyn|UA|48.522|26.498
+Q23354|Castello Sforzesco|IT|45.471|9.18
+Q505950|Holyrood Palace|GB|55.953|-3.172
+Q17155|Kathedrale von Barcelona|ES|41.384|2.176
+Q260223|Englischer Garten|DE|48.153|11.592
+Q216914|St. James’s Park|GB|51.502|-0.135
+Q125006|Brooklyn Bridge|US|40.706|-73.996
+Q202163|Olympiastadion Luschniki|RU|55.716|37.554
+Q188112|Tschechisches Nationalmuseum|CZ|50.08|14.43|m
+Q901371|Vasa-Museum|SE|59.328|18.091|m
+Q573656|Schweriner Schloss|DE|53.624|11.419
+Q756098|Königliches Schloss Warschau|PL|52.248|21.014
+Q206219|Kaiserliche Zitadelle von Thang Long|VN|21.032|105.84
+Q723887|Titusbogen|IT|41.891|12.489
+Q213958|HMS Victory|GB|50.802|-1.11|m
+Q171255|Cutty Sark|GB|51.483|-0.01|m
+Q756268|Stirling Castle|GB|56.124|-3.948
+Q1133059|Dom zu Riga|LV|56.949|24.104
+Q174779|Mosteiro da Batalha|PT|39.659|-8.826
+Q2592613|Historisches Zentrum von Lwiw|UA|49.842|24.032
+Q223942|Teatro La Fenice|IT|45.434|12.334
+Q125445|Himmelstempel|CN|39.882|116.407
+Q164055|Tian’anmen-Platz|CN|39.905|116.391
+Q1100964|Historisches Kairo|EG|30.046|31.263
+Q101583|Theben|EG|25.721|32.61
+Q719422|Schloss Njaswisch|BY|53.223|26.692
+Q648166|Dänisches Nationalmuseum|DK|55.675|12.575|m
+Q649250|Royal Ontario Museum|CA|43.668|-79.395|m
+Q743881|Khanpalast von Bachtschyssaraj|UA|44.749|33.882
+Q338330|Gallerie dell'Accademia|IT|45.431|12.328|m
+Q677659|Maison carrée|FR|43.838|4.356
+Q155107|Zwinger|DE|51.053|13.734
+Q338665|St.-Stephans-Basilika|HU|47.501|19.054
+Q252575|York Minster|GB|53.962|-1.082
+Q624556|St. Patrick’s Cathedral|US|40.759|-73.976
+Q240960|Abschlussdeich|NL|53.0|5.167
+Q739341|Regent’s Park|GB|51.532|-0.157
+Q778784|Place de la Bastille|FR|48.853|2.369
+Q155721|Brocken|DE|51.799|10.616
+Q877626|Historische Dörfer von Shirakawa-gō und Gokayama|JP|36.257|136.906
+Q457362|Djémila|DZ|36.321|5.737
+Q51177|Santa Croce|IT|43.769|11.263
+Q618495|Aphrodisias|TR|37.708|28.724
+Q754322|Museum für anatolische Zivilisationen|TR|39.938|32.862|m
+Q637187|Archäologisches Nationalmuseum|GR|37.989|23.732|m
+Q623612|Ara Pacis|IT|41.906|12.476
+Q216511|Cisterna Basilica|TR|41.008|28.978
+Q2914326|Amphitheater von El Djem|TN|35.296|10.707
+Q69513|Palácio Nacional da Pena|PT|38.788|-9.391
+Q236201|Shun Hing Square|CN|22.545|114.106
+Q408847|Wiener Karlskirche|AT|48.198|16.372
+Q568214|Alexander-Newski-Kathedrale|EE|59.436|24.739
+Q911720|Neue Moschee|TR|41.017|28.972
+Q847613|Wenzelsplatz|CZ|50.082|14.426
+Q254861|Waikīkī|US|21.277|-157.829
+Q837627|Burgen und Stadtbefestigungen König Edwards I. in Gwynedd|GB|53.14|-4.277
+Q4513|Mahabodhi-Tempel|IN|24.696|84.991
+Q156316|Würzburger Residenz|DE|49.793|9.939
+Q2027162|Gateway Arch|US|38.625|-90.185
+Q646334|Lubjanka|RU|55.76|37.629
+Q162077|Glyptothek|DE|48.147|11.566
+Q167321|St.-Andreas-Kirche|UA|50.459|30.518
+Q742362|Dreifaltigkeitssäule|CZ|49.594|17.25
+Q756830|Conwy Castle|GB|53.28|-3.826
+Q616334|Vyšehrad|CZ|50.064|14.418
+Q217727|875 North Michigan Avenue|US|41.899|-87.623
+Q598892|Botanischer Garten Padua|IT|45.4|11.881
+Q119892|Green Park|GB|51.504|-0.144
+Q252648|Marienplatz|DE|48.137|11.575
+Q15124814|Piazza di Spagna|IT|41.906|12.482
+Q1123180|Kathedrale von Toledo|ES|39.857|-4.024
+Q524|Vesuv|IT|40.823|14.429
+Q428858|Heilige Moschee|SA|21.422|39.826
+Q1048694|Russische Staatsbibliothek|RU|55.752|37.609
+Q643520|Place Vendôme|FR|48.867|2.329
+Q1140026|Freiheitsturm|IR|35.7|51.338
+Q327265|Heidelberger Schloss|DE|49.411|8.716
+Q83063|Petronas Towers|MY|3.158|101.712
+Q4872|Puschkin-Museum|RU|55.747|37.606
+Q855493|Ausstellung der Errungenschaften der Volkswirtschaft|RU|55.83|37.632
+Q1427503|Goldenes Tor (Kiew)|UA|50.448|30.513
+Q637248|Archäologisches Nationalmuseum Neapel|IT|40.854|14.251|m
+Q942713|Schottische Nationalgalerie|GB|55.951|-3.196|m
+Q5901|Liebfrauenkathedrale|BE|51.22|4.4
+Q750212|Deir el-Medina|EG|25.728|32.601
+Q742767|Dublin Castle|IE|53.343|-6.267
+Q2375603|Festung Kamjanez-Podilska|UA|48.673|26.562
+Q855003|Stellung von Amsterdam|NL|52.374|4.893
+Q218305|40 Wall Street|US|40.707|-74.01
+Q493133|Matthiaskirche|HU|47.502|19.034
+Q736692|Convento de Cristo|PT|39.604|-8.419
+Q630135|Gardens by the Bay|SG|1.283|103.865
+Q824997|Piazza del Popolo|IT|41.911|12.476
+Q2584192|Platz der Republik|AM|40.178|44.513
+Q156067|Residenz der orthodoxen Metropoliten der Bukowina und Dalmatiens|UA|48.297|25.925
+Q653433|Nationalmuseum Tokio|JP|35.719|139.776|m
+Q206161|Herzlberg|IL|31.774|35.181
+Q233678|Jama Masjid|IN|28.651|77.233
+Q4132|Neuer Sommerpalast|CN|39.998|116.269
+Q684072|Tempel von Garni|AM|40.112|44.729
+Q193215|Schloss Chenonceau|FR|47.325|1.071
+Q22720|Speyerer Dom|DE|49.317|8.443
+Q164150|Parlamentspalast|RO|44.428|26.087
+Q1771696|Charminar|IN|17.362|78.475
+Q1143171|Marienkirche|PL|50.062|19.939
+Q963954|Cappella degli Scrovegni|IT|45.412|11.88
+Q19877|Museo Egizio|IT|45.068|7.684|m
+Q828336|Sacsayhuamán|PE|-13.508|-71.982
+Q1866166|Liubartas-Burg|UA|50.739|25.323
+Q389269|Cité von Carcassonne|FR|43.206|2.364
+Q753721|Kathedrale von Modena|IT|44.646|10.925
+Q5920|Trierer Dom|DE|49.756|6.643
+Q579004|Kathedrale von Ely|GB|52.399|0.264
+Q334186|Abtei Saint-Germain-des-Prés|FR|48.854|2.334
+Q771935|Kloster Montserrat|ES|41.593|1.837
+Q1414059|Parc Monceau|FR|48.879|2.309
+Q1357713|Lykavittós|GR|37.983|23.747
+Q19479|Bremer Rathaus|DE|53.076|8.808
+Q272560|USS Missouri|US|21.362|-157.953|m
+Q8012|Derby Museum and Art Gallery|GB|52.923|-1.48|m
+Q749808|Imperial War Museum|GB|51.496|-0.109|m
+Q176251|Museo Thyssen-Bornemisza|ES|40.416|-3.695|m
+Q598646|Olympisches Museum|CH|46.509|6.634|m
+Q573881|Basilika San Lorenzo|IT|43.775|11.254
+Q746102|Cloaca Maxima|IT|41.889|12.48
+Q474998|Amphitheater Pula|HR|44.873|13.85
+Q1017178|Çufut Qale|RU|44.741|33.925
+Q112640|Central Plaza|CN|22.28|114.174
+Q312576|Staatsoper Unter den Linden|DE|52.517|13.395
+Q753064|Mill Ends Park|US|45.516|-122.673
+Q829338|Carlton Gardens|AU|-37.806|144.97
+Q822881|Plaça de Catalunya|ES|41.387|2.17
+Q1123493|Plaza Major|ES|40.416|-3.707
+Q838920|Saltaire|GB|53.837|-1.79
+Q461272|Residenzen des Hauses Savoyen|IT|45.072|7.686
+Q208559|Schloss Drottningholm|SE|59.322|17.886
+Q151330|Schloss Sanssouci|DE|52.403|13.039
+Q130958|Große Sphinx von Gizeh|EG|29.975|31.138
+Q239303|Art Institute of Chicago|US|41.879|-87.624|m
+Q45957|Rotes Fort|IN|28.656|77.24
+Q501003|Waterloo Bridge|GB|51.509|-0.117
+Q1292442|Suomenlinna|FI|60.144|24.984
+Q1123019|Olympieion|GR|37.969|23.733
+Q82941|Museu de Arte de São Paulo|BR|-23.561|-46.656|m
+Q1044613|Helsinki Hauptbahnhof|FI|60.171|24.941
+Q258908|Salzburger Dom|AT|47.798|13.047
+Q195436|Tate Britain|GB|51.491|-0.128|m
+Q860994|Museum Guimet|FR|48.865|2.294|m
+Q950970|Dover Castle|GB|51.128|1.323
+Q653858|Barbican Centre|GB|51.52|-0.095|m
+Q62364|Royal Pavilion|GB|50.822|-0.138
+Q659138|Marcellustheater|IT|41.892|12.479
+Q573920|Jasna Góra Monastery|PL|50.812|19.097
+Q519614|Kathedrale von Wells|GB|51.21|-2.644
+Q1774485|Sankt-Georgs-Kathedrale|UA|49.839|24.013
+Q1423005|Kathedrale von Nantes|FR|47.218|-1.55
+Q678313|Villa Borghese|IT|41.914|12.485
+Q746216|Ueno-Park|JP|35.712|139.771
+Q822607|Kensington Gardens|GB|51.507|-0.18
+Q264752|Prater|AT|48.216|16.396
+Q212248|Parque do Ibirapuera|BR|-23.588|-46.659
+Q694020|Großer Tiergarten|DE|52.517|13.367
+Q1069129|Chelsea|US|40.746|-74.001
+Q159070|Weiße Stadt|IL|32.078|34.774
+Q445649|Altstadt Vilnius|LT|54.683|25.283
+Q756815|Beaumaris Castle|GB|53.265|-4.09
+Q998239|Kenroku-en|JP|36.562|136.662
+Q756824|Tempel des Hephaistos|GR|37.976|23.721
+Q165366|Anne-Frank-Haus|NL|52.375|4.884
+Q1256501|Freitagsmoschee von Isfahan|IR|32.67|51.685
+Q845529|Marble Arch|GB|51.513|-0.159
+Q861608|National Museum of Women in the Arts|US|38.9|-77.029|m
+Q820872|Ca’ d’Oro|IT|45.441|12.334
+Q1051293|Shanghai-Museum|CN|31.23|121.471|m
+Q719815|Perge|TR|36.96|30.854
+Q944814|Theater des Pompeius|IT|41.895|12.474
+Q741051|Katakomben in Rom|IT|41.894|12.498
+Q652452|Metropolitan Life Tower|US|40.741|-73.987
+Q613619|St. John’s Co-Cathedral|MT|35.898|14.513
+Q246448|Parc de la Villette|FR|48.893|2.391
+Q730948|Jardin des Plantes|FR|48.844|2.36
+Q745296|Flushing-Meadows-Park|US|40.744|-73.845
+Q32797097|Venezianisches Verteidigungssystem des 16. bis 17. Jahrhunderts: Stato da Terra – westlicher Stato da Mar|IT|45.703|9.664
+Q546221|Trump International Hotel and Tower|US|41.889|-87.627
+Q43280|Opernhaus Oslo|NO|59.907|10.754
+Q148584|National Museum of American History|US|38.891|-77.03|m
+Q757178|HMS Belfast|GB|51.507|-0.081|m
+Q169542|Hamburger Kunsthalle|DE|53.555|10.003|m
+Q1177765|Davidszitadelle|IL|31.776|35.228
+Q544894|Mary Rose|GB|50.8|-1.107
+Q1250874|Aelia Capitolina|IL|31.776|35.231
+Q831297|Bethesda|IL|31.781|35.236
+Q13360213|Palais de Chaillot|FR|48.862|2.288
+Q60308|London Wall|GB|51.517|-0.097
+Q1338207|St-Eustache|FR|48.863|2.345
+Q12946982|Swayambhunath|NP|27.715|85.29
+Q1139081|Palacio de Bellas Artes|MX|19.435|-99.141
+Q427163|Puerta del Sol|ES|40.417|-3.704
+Q1137997|Syntagma-Platz|GR|37.976|23.735
+Q726803|Altstadt von Tallinn|EE|59.437|24.745
+Q852427|Schlösser und Parks von Potsdam und Berlin|DE|52.4|13.033
+Q457453|Villa Tugendhat|CZ|49.207|16.616
+Q152339|Porta Nigra|DE|49.76|6.644
+Q941276|Warwick Castle|GB|52.28|-1.586
+Q25225|Kappelbrücke|CH|47.052|8.307
+Q567833|Brügger Madonna|BE|51.205|3.224
+Q1633842|National Museum of Scotland|GB|55.947|-3.19|m
+Q871525|Vindobona|AT|48.211|16.37
+Q665|Lugdunum|FR|45.76|4.819
+Q1422235|Pembroke Castle|GB|51.677|-4.921
+Q707396|Nürnberger Burg|DE|49.458|11.076
+Q597051|Palau Güell|ES|41.379|2.174
+Q1298819|Kathedrale von Palma|ES|39.568|2.648
+Q569253|Santa Maria degli Angeli e dei Martiri|IT|41.903|12.497
+Q262500|Kathedrale von Gloucester|GB|51.867|-2.247
+Q99200|The Iron Bridge|GB|52.627|-2.485
+Q1324578|Southwark Bridge|GB|51.509|-0.094
+Q495437|Cheonggyecheon|KR|37.569|126.978
+Q426064|Place Stanislas|FR|48.694|6.183
+Q646076|Die Spinnereien in Derwent Valley|GB|53.108|-1.556
+Q194504|Geburtskirche|PS|31.704|35.208
+Q468540|Ipanema|BR|-22.984|-43.205
+Q270983|Kinkaku-ji|JP|35.039|135.728
+Q834511|Olaikirche|EE|59.441|24.748
+Q245151|Herkulesturm|ES|43.386|-8.406
+Q239560|Martinsdom|SK|48.142|17.105
+Q639208|Bodiam Castle|GB|51.002|0.543
+Q753895|El Tajín|MX|20.448|-97.378
+Q666960|Mainzer Dom|DE|49.999|8.274
+Q281465|Albert Memorial|GB|51.502|-0.178
+Q1352282|Museo Arqueológico Nacional de España|ES|40.424|-3.689
+Q1133712|Denkmal der Entdeckungen|PT|38.694|-9.206
+Q657415|Cleveland Museum of Art|US|41.509|-81.612|m
+Q2628708|Woronzow-Palast|RU|44.42|34.056
+Q735254|Tempel von Dendera|EG|26.142|32.67
+Q790118|Baphuon|KH|13.444|103.856
+Q2075156|Laibacher Schloss|SI|46.049|14.509
+Q521619|Palazzo Strozzi|IT|43.771|11.252
+Q1801226|Lalbag-Fort|BD|23.719|90.388
+Q521935|Sieben Schwestern|RU|55.703|37.53
+Q130478|The Center|CN|22.285|114.154
+Q224961|Santa Maria Gloriosa dei Frari|IT|45.437|12.326
+Q170402|Thomaskirche|DE|51.339|12.373
+Q432290|Kathedrale von Lissabon|PT|38.71|-9.133
+Q1131208|Kathedrale St. Peter|GB|50.722|-3.53
+Q5419362|Iglesia Catedral de la Anunciación|ES|37.176|-3.599
+Q1255835|Gazi-Husrev-Beg-Moschee|BA|43.859|18.429
+Q596642|Eden Project|GB|50.362|-4.745
+Q13689|Battery Park|US|40.704|-74.016
+Q175055|Place de la République|FR|48.867|2.364
+Q999002|Praça do Comércio|PT|38.708|-9.136
+Q15041608|Historisches Zentrum von Odessa|UA|46.485|30.741
+Q661855|Avebury|GB|51.429|-1.854
+Q1470020|Second World War Memorial|US|38.889|-77.041
+Q153306|Nationalmuseum Warschau|PL|52.232|21.025|m
+Q59174|Kafarnaum|IL|32.881|35.575
+Q201428|Schloss Fontainebleau|FR|48.402|2.701
+Q593311|Bratislavaer Burg|SK|48.142|17.1
+Q295844|St-Sulpice de Paris|FR|48.851|2.335
+Q501851|Bibliotheca Alexandrina|EG|31.209|29.909|m
+Q404571|Kasaner Kathedrale|RU|59.934|30.325
+Q798610|Et’hem-Bey-Moschee|AL|41.328|19.819
+Q1322447|Luis I Brücke|PT|41.14|-8.609
+Q198106|Frankfurter Paulskirche|DE|50.111|8.681
+Q1534288|Kathedrale von Oviedo|ES|43.363|-5.843
+Q1124095|Musée national du Moyen Âge|FR|48.851|2.343|m
+Q1421440|Fitzwilliam-Museum|GB|52.2|0.119|m
+Q1140507|Ny Carlsberg Glyptotek|DK|55.672|12.572|m
+Q1127343|Offa’s Dyke|GB|52.344|-3.049
+Q636780|Castelo de São Jorge|PT|38.714|-9.133
+Q1033099|Grand Lisboa|CN|22.191|113.543
+Q1351208|Four World Trade Center|US|40.71|-74.012
+Q503477|One Canada Square|GB|51.505|-0.02
+Q1306513|San Agustín|PH|14.589|120.975
+Q1551411|Pauluskirche|CN|22.198|113.541
+Q133650|Nördlicher-See-Garten|CN|39.924|116.383
+Q1130516|Millennium-Park|US|41.883|-87.623
+Q1049632|Prospect Park|US|40.661|-73.97
+Q734499|Jingshan-Park|CN|39.924|116.391
+Q1294648|Kathedrale von Etschmiadsin|AM|40.162|44.291
+Q1130266|Lambeth Palace|GB|51.496|-0.12
+Q615183|Sensō-ji|JP|35.715|139.797
+Q736072|Taksim-Platz|TR|41.037|28.986
+Q1128327|Pyramide des Kukulcán|MX|20.683|-88.569
+Q842822|Qız Qalası|AZ|40.366|49.837
+Q158822|Pontcysyllte-Aquädukt|GB|52.97|-3.088
+Q1214318|Die Langobarden in Italien, Orte der Macht (568 bis 774 n. Chr.)|IT|46.094|13.433
+Q188528|Stari most|BA|43.337|17.815
+Q167863|Musée du quai Branly|FR|48.861|2.297|m
+Q917820|Museum of London|GB|51.518|-0.105|m
+Q1478801|Unas-Pyramide|EG|29.868|31.215
+Q649384|Elephanta-Höhlen|IN|18.963|72.931
+Q220289|Grand-Canyon-Nationalpark|US|36.055|-112.122
+Q170103|Gendarmenmarkt|DE|52.514|13.393
+Q794349|Beylerbeyi-Palast|TR|41.043|29.04
+Q184407|Kathedrale von Saint-Denis|FR|48.936|2.36
+Q1051683|Spodek|PL|50.266|19.025
+Q1255597|Rock of Cashel|IE|52.52|-7.89
+Q1450630|Czartoryski-Museum|PL|50.065|19.94
+Q933903|Marienkirche zu Danzig|PL|54.35|18.654
+Q511|Musée des Beaux-Arts de Lyon|FR|45.767|4.834|m
+Q540964|Harlech Castle|GB|52.86|-4.109
+Q686548|Residenz München|DE|48.141|11.579
+Q766938|Schloss Chantilly|FR|49.194|2.486
+Q908703|Columbia Center|US|47.605|-122.331
+Q908802|Santa Maria del Mar|ES|41.384|2.182
+Q1466926|Kathedrale von Valencia|ES|39.476|-0.375
+Q684948|Grossmünster|CH|47.37|8.544
+Q880843|Blackfriars Bridge|GB|51.51|-0.104
+Q1328025|Yu Yuan|CN|31.229|121.487
+Q1122701|Montjuïc|ES|41.364|2.158
+Q712311|Arthur’s Seat|GB|55.944|-3.162
+Q732708|Frühchristliche und byzantinische Bauten in Thessaloniki|GR|40.639|22.948
+Q2601433|Altstadt von Macau|CN|22.191|113.536
+Q2114279|Altstadt von Québec|CA|46.809|-71.211
+Q592880|Sperlingsberge|RU|55.71|37.545
+Q1152972|Swetizchoweli-Kathedrale|GE|41.842|44.721
+Q372647|Schloss Chillon|CH|46.414|6.928
+Q165631|Gemäldegalerie Berlin|DE|52.509|13.365|m
+Q663673|Schloss Vincennes|FR|48.843|2.436
+Q311581|Ramesseum|EG|25.728|32.611
+Q520839|Nina Towers|CN|22.369|114.113
+Q1303856|Kathedrale von Monreale|IT|38.082|13.292
+Q38954|Teide|ES|28.273|-16.644
+Q1277393|Serbisches Nationalmuseum|RS|44.817|20.46|m
+Q628491|Teatro San Carlo|IT|40.837|14.25
+Q249707|Phaistos|GR|35.051|24.811
+Q177549|Krak des Chevaliers|SY|34.757|36.295
+Q1414079|Museum of Science and Industry|US|41.791|-87.583|m
+Q1122595|Field Museum of Natural History|US|41.866|-87.617|m
+Q1140534|Rundetaarn|DK|55.681|12.576
+Q1049514|Castle Howard|GB|54.121|-0.906
+Q630974|Kerameikos|GR|37.978|23.719
+Q1347586|Villa dei Papiri|IT|40.807|14.346
+Q830805|Bet Sche’arim|IL|32.704|35.128
+Q1243401|Doppeltempel von Kom Ombo|EG|24.452|32.928
+Q1455447|Hadriansbibliothek|GR|37.976|23.726
+Q943794|Burg Pidhirzi|UA|49.943|24.983
+Q2164919|Schloss Český Krumlov|CZ|48.812|14.315
+Q2631701|Central Park Tower|US|40.766|-73.981
+Q10924|Dom von Orvieto|IT|42.717|12.113
+Q166667|Dom zu Tartu|EE|58.38|26.715
+Q259173|Studley Royal Water Garden|GB|54.116|-1.573
+Q599868|Kalemegdan|RS|44.824|20.451
+Q1570958|Hampstead Heath|GB|51.561|-0.161
+Q864862|Gateway of India|IN|18.922|72.835
+Q189358|Schloss Kronborg|DK|56.039|12.622
+Q202730|Copacabana|BR|-22.967|-43.181
+Q716667|Arundel Castle|GB|50.856|-0.554
+Q233098|Museum für Naturkunde - Leibniz Institute for Evolution and Biodiversity Science|DE|52.53|13.379|m
+Q736676|Hagia Irene|TR|41.01|28.981
+Q1520841|Schloss Saint-Germain-en-Laye|FR|48.898|2.096
+Q861252|Museu Nacional d’Art de Catalunya|ES|41.368|2.153|m
+Q739364|Westminster Cathedral|GB|51.496|-0.14
+Q201469|Solomon R. Guggenheim Museum|US|40.783|-73.959|m
+Q464904|Yinxu|CN|36.123|114.319
+Q388448|Bargello|IT|43.77|11.258|m
+Q337179|Freiheitsdenkmal|LV|56.952|24.113
+Q306201|Devils Tower|US|44.59|-104.715
+Q732489|Marienpalast|UA|50.448|30.538
+Q378143|Hearst Castle|US|35.685|-121.168
+Q1434444|Teatro Amazonas|BR|-3.13|-60.023
+Q523268|Havis Amanda|FI|60.168|24.951
+Q706530|Deutsches Technikmuseum|DE|52.499|13.377|m
+Q964035|Computer History Museum|US|37.414|-122.077|m
+Q576369|Ludlow Castle|GB|52.367|-2.723
+Q1035742|Cardiff Castle|GB|51.482|-3.181
+Q1488700|Prager Pulverturm|CZ|50.087|14.428
+Q641548|Arena von Lutetia|FR|48.845|2.353
+Q1262367|Festung Kale|MK|42.0|21.434
+Q1431547|Turm Saint-Jacques|FR|48.858|2.349
+Q550514|Basilika San Nicola|IT|41.13|16.87
+Q2707216|Bom Jesus do Monte|PT|41.555|-8.377
+Q679052|Nikolaikirche (Berlin)|DE|52.517|13.408
+Q250212|Freiburger Münster|DE|47.996|7.852
+Q1473348|St. Mungo’s Cathedral|GB|55.863|-4.235
+Q2635720|Kathedrale von Rochester|GB|51.389|0.503
+Q1636244|Kathedrale von Bayeux|FR|49.276|-0.703
+Q1059910|Wat Pho|TH|13.746|100.494
+Q1474586|Norawank|AM|39.685|45.233
+Q670406|Opernhaus Zürich|CH|47.365|8.547
+Q110007|Union Square|US|40.736|-73.991
+Q427016|Stadtwäldchen|HU|47.514|19.085
+Q909592|Washington Square Park|US|40.731|-73.998
+Q1432605|St. Stephen’s Green|IE|53.338|-6.259
+Q345279|Łazienki-Park|PL|52.213|21.033
+Q1126357|Plaza de Mayo|AR|-34.608|-58.372
+Q427604|Petřín|CZ|50.082|14.394
+Q16942531|Viktorianische Gotik- und Art-Déco-Ensembles in Mumbai|IN|18.93|72.83
+Q513300|Kathedrale von Beauvais|FR|49.432|2.081
+Q1996069|Museum der Armee|FR|48.857|2.313|m
+Q43278|Victoriafälle|ZM|-17.925|25.858
+Q1134365|The Spire|IE|53.35|-6.26
+Q1417441|Wladimirkathedrale|UA|50.445|30.509
+Q207385|Kensington Palace|GB|51.505|-0.188
+Q1975614|Kloster Sanahin|AM|41.087|44.666
+Q155225|Santi Giovanni e Paolo|IT|45.439|12.342
+Q247595|Leinster House|IE|53.341|-6.254
+Q57341|Kaiserdom St. Bartholomäus|DE|50.111|8.685
+Q635559|Golden Gate Park|US|37.77|-122.477
+Q215023|Nidarosdom|NO|63.427|10.397
+Q3695640|Pakistan Monument|PK|33.693|73.068
+Q816669|Benaki-Museum|GR|37.976|23.74|m
+Q328623|Porsche-Museum|DE|48.834|9.152|m
+Q1351288|USS Intrepid|US|40.765|-74.001|m
+Q4135567|Festung Sudak|RU|44.842|34.958
+Q2497590|Rektorenpalast|HR|42.64|18.111|m
+Q599035|Trajansthermen|IT|41.892|12.496
+Q404851|Aihole|IN|16.019|75.882
+Q913981|Urquhart Castle|GB|57.324|-4.442
+Q932622|Medinet Habu|EG|25.72|32.601
+Q2350404|Sassi von Matera|IT|40.667|16.608
+Q2272243|Burg Wyborg|RU|60.716|28.729
+Q1049209|Venetian Resort Hotel|US|36.121|-115.17
+Q1907145|St.-Nikolaus-Kathedrale|UA|50.427|30.518
+Q701996|Wormser Dom|DE|49.63|8.36
+Q981372|Kathedrale Mariä Verkündigung|GR|37.975|23.73
+Q1521|Kathedrale von Lyon|FR|45.761|4.827
+Q766455|Sewanawank|AM|40.564|45.011
+Q1595364|Mariä-Entschlafens-Kloster (Potschajiw)|UA|50.005|25.508
+Q162170|Clifton Suspension Bridge|GB|51.455|-2.628
+Q1436185|Hungerford Bridge|GB|51.506|-0.12
+Q130025|Universitätscampus der Universidad Nacional Autónoma de México|MX|19.332|-99.188
+Q822842|Umm er-Rasas|JO|31.5|35.92
+Q668341|Magdeburger Dom|DE|52.125|11.634
+Q184534|Selimiye Moschee|TR|41.678|26.559
+Q1780883|Steinbrücke in Skopje|MK|41.997|21.433
+Q1067140|Museu d’Art Contemporani de Barcelona|ES|41.383|2.167|m
+Q217452|Ste-Marie-Madeleine de Vézelay|FR|47.466|3.748
+Q1061094|Kelvingrove Art Gallery and Museum|GB|55.869|-4.291|m
+Q737484|Seagram Building|US|40.758|-73.972
+Q17541|Victoria Peak|CN|22.276|114.144
+Q1369676|Maly-Theater|RU|55.76|37.621
+Q43282|Alexander-Newski-Kathedrale|BG|42.696|23.333
+Q1189955|Musée de l’air et de l’espace|FR|48.947|2.435|m
+Q127754|Völklinger Hütte|DE|49.249|6.844
+Q2631268|111 West 57th Street|US|40.765|-73.978
+Q1424358|Minakshi-Tempel|IN|9.92|78.119
+Q671935|Shohizinda|UZ|39.663|66.988
+Q2177261|Nationaldenkmal Tausend Jahre Russland|RU|58.521|31.275
+Q910124|Schwarze Kirche|RO|45.641|25.588
+Q1582758|Iglesia Catedral de la Encarnación|ES|36.72|-4.42
+Q1621256|Pont de l’Alma|FR|48.863|2.302
+Q147994|Zarizyno-Park|RU|55.617|37.683
+Q926536|Löwe von Belfort|FR|47.637|6.865
+Q2462558|Neue Kathedrale von Salamanca|ES|40.961|-5.666
+Q744086|Great Britain|GB|51.449|-2.608|m
+Q691896|Landesmuseum Zürich|CH|47.379|8.54|m
+Q2584571|Nationales Kunstmuseum der Republik Belarus|BY|53.898|27.561|m
+Q211262|Museum Calouste Gulbenkian|PT|38.737|-9.154|m
+Q19881|Sacra di San Michele|IT|45.098|7.343
+Q763100|Via Labicana|IT|41.89|12.499
+Q1481525|Kydonia|GR|35.517|24.02
+Q97625652|Puente romano|ES|37.877|-4.778
+Q781595|Monte Testaccio|IT|41.876|12.476
+Q682601|Caerphilly Castle|GB|51.576|-3.22
+Q785544|Burg Olesko|UA|49.968|24.901
+Q423525|ʻIolani-Palast|US|21.307|-157.859
+Q532399|Palácio Nacional de Sintra|PT|38.798|-9.391
+Q205416|Zionstor|IL|31.773|35.23
+Q887686|Notre-Dame de Montréal|CA|45.504|-73.556
+Q1282278|Kathedrale von Lucca|IT|43.841|10.506
+Q1644597|Martorana|IT|38.115|13.363
+Q2420392|St. Nikolaus auf der Kleinseite|CZ|50.088|14.404
+Q2261322|Kathedrale von Girona|ES|41.987|2.826
+Q1630367|Kathedrale von Worcester|GB|52.189|-2.221
+Q532113|Parc des Buttes-Chaumont|FR|48.88|2.383
+Q1204253|Yoyogi-Park|JP|35.672|139.698
+Q149942|Primrose Hill|GB|51.54|-0.161
+Q1419691|Vondelpark|NL|52.357|4.866
+Q687973|Berner Altstadt|CH|46.948|7.45
+Q1073173|Palácio Nacional de Queluz|PT|38.75|-9.258
+Q29240|Mondpyramide|MX|19.7|-98.844
+Q209643|Schloss Mir|BY|53.451|26.473
+Q338889|Palast der Schirwanschahs|AZ|40.366|49.833
+Q856259|Bibi-Ka-Maqbara Mausoleum|IN|19.901|75.321
+Q207985|Kathedrale von Bourges|FR|47.082|2.399
+Q201902|Mole Antonelliana|IT|45.069|7.693
+Q1281237|Kathedrale St. Stanislaus|LT|54.686|25.288
+Q1267958|Tel Aviv Museum für Kunst|IL|32.078|34.787|m
+Q20048515|Valongo-Kai|BR|-22.897|-43.187
+Q1142072|Richmond Park|GB|51.443|-0.275
+Q157886|Zisterzienserabtei Maulbronn|DE|49.001|8.813
+Q1979112|Blaue Moschee|AM|40.178|44.506
+Q3511938|Natur- und Kulturerbe Region Kotor|ME|42.43|18.77
+Q391973|Kathedrale des Heiligen Jakob|HR|43.736|15.889
+Q898629|Place des Vosges|FR|48.856|2.366
+Q852429|Mukden Palace|CN|41.796|123.45
+Q592846|Ta Prohm|KH|13.435|103.889
+Q54495|Sydney Harbour Bridge|AU|-33.852|151.211
+Q666516|Kathedrale Sankt Peter|CH|46.201|6.149
+Q1190902|Ochotny Rjad|RU|55.757|37.616
+Q608932|Präsidentenpalast|PL|52.243|21.016
+Q2441211|Belfried von Brügge|BE|51.208|3.225
+Q526804|Wellington Arch|GB|51.502|-0.151
+Q928541|El Ángel de la Independencia|MX|19.427|-99.168
+Q839047|Derby Industrial Museum|GB|52.926|-1.476|m
+Q908216|Hong Kong Museum of Art|CN|22.294|114.172|m
+Q559807|Panzermuseum Kubinka|RU|55.565|36.715|m
+Q700959|Wallraf-Richartz-Museum & Fondation Corboud|DE|50.938|6.959|m
+Q1013472|Burg Palanok|UA|48.431|22.688
+Q50712|Festung Ehrenbreitstein|DE|50.365|7.615
+Q1010268|St-Sernin|FR|43.608|1.442
+Q1263246|King's College Chapel|GB|52.205|0.116
+Q678611|Nieuwe Kerk|NL|52.012|4.36
+Q776727|St. Prokop Basilika|CZ|49.217|15.874
+Q510389|Kathedrale von Lichfield|GB|52.685|-1.83
+Q1736182|Kathedrale von Chichester|GB|50.836|-0.781
+Q660029|Drachenbrücke|SI|46.052|14.51
+Q676315|Tromostovje|SI|46.051|14.506
+Q2450190|Pulteney Bridge|GB|51.383|-2.358
+Q1246092|Lemberger Oper|UA|49.844|24.026
+Q1254964|Horse Guards Parade|GB|51.505|-0.128
+Q1537446|Plaza de Cibeles|ES|40.419|-3.693
+Q2249113|Port de la Lune|FR|44.839|-0.572
+Q244952|Santa Maria delle Grazie|IT|45.466|9.171
+Q1362670|Place des Victoires|FR|48.866|2.341
+Q482485|Gyeongbokgung|KR|37.58|126.977
+Q1327919|Wallace Collection|GB|51.517|-0.153|m
+Q1516|Notre-Dame de Fourvière|FR|45.762|4.823
+Q205367|Schloss Chambord|FR|47.616|1.517
+Q430563|Pachacámac|PE|-12.252|-76.906
+Q104674|Ben Nevis|GB|56.797|-5.004
+Q679979|Kloster Gelati|GE|42.295|42.768
+Q1631008|Iranisches Nationalmuseum|IR|35.687|51.415|m
+Q603622|Kasaner Kreml|RU|55.797|49.107
+Q209705|Dom zu Roskilde|DK|55.643|12.08
+Q464535|Shwedagon|MM|16.798|96.149
+Q2164885|Schloss Leitomischl|CZ|49.873|16.313
+Q860812|Musée des beaux-arts de Montréal|CA|45.499|-73.58|m
+Q16318627|Abeno Harukas|JP|34.646|135.514
+Q326183|Jefferson Memorial|US|38.881|-77.037
+Q1794858|Real Jardín Botánico de Madrid|ES|40.411|-3.691
+Q1414600|Font Màgica|ES|41.371|2.152
+Q2288815|Columbus Monument|ES|41.376|2.178
+Q377904|Polnisches Luftfahrtmuseum|PL|50.078|19.992|m
+Q727760|Lincoln Castle|GB|53.235|-0.541
+Q1992413|Thorvaldsen Museum|DK|55.677|12.578|m
+Q2034331|Palazzo Rosso|IT|44.411|8.932
+Q729978|Mediolanum|IT|45.463|9.185
+Q1280770|Armazi|GE|41.838|44.722
+Q19861|Verulamium|GB|51.75|-0.355
+Q80637|York Castle|GB|53.956|-1.08
+Q2376970|Branicki-Palast (Białystok)|PL|53.131|23.165
+Q671933|Kathedrale von Ferrara|IT|44.836|11.62
+Q1268593|Tempio Malatestiano|IT|44.06|12.57
+Q427340|St-Gervais-St-Protais|FR|48.856|2.354
+Q1595417|Heiligtum Bom Jesus de Matosinhos (Congonhas)|BR|-20.508|-43.861
+Q1348719|Kathedrale unserer lieben Frau|LU|49.61|6.132
+Q2559480|Chester Cathedral|GB|53.192|-2.891
+Q1515798|Linné-Garten|SE|59.862|17.634
+Q1026860|California State Capitol|US|38.577|-121.493
+Q1412002|Kitai-Gorod|RU|55.756|37.624
+Q2305815|Capitol Hill|US|38.889|-77.0
+Q1939427|Ventas rumba|LV|56.968|21.979
+Q20963672|Arabisch-normannisches Palermo und die Kathedralen von Cefalù und Monreale|IT|38.111|13.353
+Q265453|Beginenhöfe von Flandern|BE|51.031|4.474
+Q370956|Altstadt von Vicenza und Villen Palladios in Venetien|IT|45.55|11.55
+Q64494878|Das Werk von Jože Plečnik in Ljubljana – am Menschen orientierte Stadtgestaltung|SI|46.043|14.502
+Q29223|Thebanische Nekropole|EG|25.733|32.6
+Q608198|Theater von Epidauros|GR|37.596|23.079
+Q902957|Mevlânâ-Museum|TR|37.871|32.505
+Q615404|Anıtkabir|TR|39.925|32.837
+Q790099|Banteay Srei|KH|13.599|103.963
+Q156198|Messeturm|DE|50.112|8.653
+Q660082|Benediktinerstift Melk|AT|48.228|15.331
+Q157003|Jüdisches Museum Berlin|DE|52.502|13.395|m
+Q1064331|Tempel von Tarxien|MT|35.869|14.512
+Q179656|Amphitheater von Nîmes|FR|43.835|4.36
+Q719794|Il Gesù|IT|41.896|12.48
+Q584366|Mnajdra|MT|35.827|14.436
+Q1160691|Lysikratesmonument|GR|37.971|23.73
+Q557337|Königlicher Alcázar von Segovia|ES|40.953|-4.133
+Q956018|Plaza de España|ES|37.377|-5.987
+Q2373326|Akademisches Opern- und Ballett-Theater „A. Spendiarjan“|AM|40.186|44.515
+Q82387|Nationalheiligtum Basilika der Unbefleckten Empfängnis|US|38.933|-77.001
+Q223207|Oriental Pearl Tower|CN|31.242|121.495
+Q1326261|Plaza de España|ES|40.423|-3.712
+Q1229234|Sommergarten|RU|59.945|30.336
+Q1550905|Nischni Nowgoroder Kreml|RU|56.329|44.003
+Q895368|Tank Museum|GB|50.695|-2.244|m
+Q579958|National Railway Museum|GB|53.96|-1.098|m
+Q1422977|National Museum of the United States Air Force|US|39.781|-84.111|m
+Q1276053|University of Chicago Oriental Institute|US|41.789|-87.597|m
+Q148327|Emona|SI|46.048|14.501
+Q2019115|Tyras|UA|46.201|30.351
+Q1241278|Horti Sallustiani|IT|41.908|12.497
+Q1309687|Singidunum|RS|44.82|20.46
+Q1055469|Cerne Abbas Giant|GB|50.814|-2.475
+Q1283801|Samuil-Festung|MK|41.115|20.791
+Q697693|Kaiserthermen|DE|49.75|6.642
+Q2728644|Philoxenos-Zisterne|TR|41.008|28.974
+Q525635|Monmouth Castle|GB|51.812|-2.717
+Q1142363|Schloss Valençay|FR|47.157|1.563
+Q684027|Key Tower|US|41.501|-81.694
+Q212834|20 Fenchurch Street|GB|51.511|-0.084
+Q228242|383 Madison Avenue|US|40.756|-73.977
+Q1138648|One Penn Plaza|US|40.751|-73.993
+Q810103|Basilika San Petronio|IT|44.493|11.343
+Q1441255|Kathedrale von Porto|PT|41.143|-8.611
+Q1137832|Kathedrale von Leicester|GB|52.635|-1.137
+Q429379|Hereford Cathedral|GB|52.054|-2.716
+Q1306549|Kathedrale von Genua|IT|44.408|8.931
+Q1736208|Kathedrale von Oxford|GB|51.75|-1.255
+Q3437182|Airavatesvara-Tempel|IN|10.948|79.357
+Q1451811|Frauenkirche|DK|55.679|12.572
+Q3536222|Chennakesava Temple|IN|13.163|75.861
+Q1291779|Ez-Zitouna-Moschee|TN|36.797|10.171
+Q1101790|Jubelpark|BE|50.841|4.393
+Q1538929|Parc Montsouris|FR|48.822|2.338
+Q1573359|Place de la Nation|FR|48.848|2.396
+Q2013874|Plaça d'Espanya|ES|41.375|2.149
+Q894072|Borough Market|GB|51.506|-0.091
+Q279968|Römische Baudenkmäler, Dom und Liebfrauenkirche in Trier|DE|49.75|6.633
+Q1075681|Altstadt von Schäßburg|RO|46.218|24.792
+Q1218832|Historic Monuments of Novgorod and Surroundings|RU|58.518|31.286
+Q19094|Siedlungen der Berliner Moderne|DE|52.448|13.45
+Q651388|Mont-Saint-Michel|FR|48.636|-1.511
+Q1192305|Smithsonian American Art Museum|US|38.898|-77.023|m
+Q167298|Tempelbezirk von Khajuraho|IN|24.852|79.922
+Q913185|Dom der heiligen Barbara|CZ|49.945|15.264
+Q206101|Schloss Rosenborg|DK|55.686|12.578
+Q223079|Quirinalspalast|IT|41.9|12.488
+Q51175|Santa Maria Novella|IT|43.774|11.249
+Q94744|Kathedrale von Albi|FR|43.928|2.143
+Q679292|Festung Hohensalzburg|AT|47.795|13.047
+Q1236511|Corfe Castle|GB|50.64|-2.059
+Q810684|Basílica del Pilar|ES|41.657|-0.878
+Q1930127|Gateshead Millennium Bridge|GB|54.969|-1.6
+Q1199713|Batavia|ID|-6.135|106.813
+Q688546|Schloss Mirabell|AT|47.806|13.042
+Q846365|St. Patrick’s Cathedral|IE|53.339|-6.271
+Q1047061|Große Wildganspagode|CN|34.22|108.959
+Q842858|Schwedisches Nationalmuseum|SE|59.329|18.078|m
+Q969482|Kloster Strahov|CZ|50.086|14.389
+Q390275|Schloss Bran|RO|45.515|25.367
+Q680685|Country Music Hall of Fame|US|36.158|-86.776|m
+Q460367|Tōdai-ji|JP|34.689|135.84
+Q1540683|Klarakirche|SE|59.331|18.062
+Q464899|Monte Albán|MX|17.044|-96.768
+Q1954595|Museum der zerbrochenen Beziehungen|HR|45.815|15.974|m
+Q155453|Nariqala|GE|41.688|44.809
+Q1323117|English Football Hall of Fame|GB|53.486|-2.242|m
+Q1189666|Hauptstadtmuseum|CN|39.905|116.336|m
+Q1799857|Birmingham Museum and Art Gallery|GB|52.48|-1.904|m
+Q623558|Oude Kerk|NL|52.374|4.898
+Q700208|Goldenes Dachl|AT|47.269|11.393|m
+Q702551|Schloss Schwetzingen|DE|49.384|8.571
+Q2266463|Nationalpark Chapada Diam|BR|-12.88|-41.372
+Q2630165|Quinta da Regaleira|PT|38.796|-9.396
+Q1434239|Watling Street|GB|51.276|1.081
+Q1363208|Theater von Philippopolis|BG|42.147|24.751
+Q212625|Alcázar Nuevo|ES|37.877|-4.781
+Q1640233|Tempel der Roma und des Augustus|TR|39.944|32.858
+Q384841|Altes Schloss|DE|48.777|9.18
+Q1049008|Castelo dos Mouros|PT|38.792|-9.39
+Q402937|Ahsan Manzil|BD|23.709|90.406
+Q1267721|Palazzo Ducale|IT|43.724|12.636
+Q15264266|30 Hudson Yards|US|40.754|-74.001
+Q773443|Kathedrale von Manila|PH|14.591|120.974
+Q621060|Dom von Trient|IT|46.067|11.121
+Q732112|St.-Magnus-Kathedrale|GB|58.981|-2.96
+Q252166|Würzburger Dom|DE|49.793|9.932
+Q708532|St.-Paulus-Dom|DE|51.963|7.626
+Q2326446|Kowloon Mosque|CN|22.299|114.172
+Q551479|Brüsseler Opernhaus La Monnaie/De Munt|BE|50.85|4.354
+Q607681|Det Kongelige Teater|DK|55.68|12.586
+Q995174|Bryant Park|US|40.754|-73.984
+Q1069148|Chelsea Physic Garden|GB|51.485|-0.163
+Q2060889|Coulée verte René-Dumont|FR|48.85|2.371
+Q264176|Grazer Schloßberg|AT|47.076|15.437
+Q2306339|Rizal-Park|PH|14.582|120.977
+Q698370|Breitscheidplatz|DE|52.505|13.336
+Q607810|Dundas Square|CA|43.656|-79.38
+Q608100|Medina von Sousse|TN|35.828|10.639
+Q9850285|Ensemble der Moderne in Pampulha|BR|-19.852|-43.974
+Q66023123|Heilige Ensembles der Hoysala|IN|13.213|75.994
+Q477157|Changdeokgung|KR|37.579|126.992
+Q238990|United States Holocaust Memorial Museum|US|38.887|-77.032
+Q331603|Bhimbetka|IN|22.939|77.614
+Q2149114|A-Ma Temple|CN|22.186|113.531
+Q1866506|Liverpool Cathedral|GB|53.398|-2.973
+Q744552|Sant’Apollinare in Classe|IT|44.38|12.232
+Q2044535|City Gate (Valletta)|MT|35.896|14.509
+Q15903|Höhlen von Postojna|SI|45.783|14.204
+Q38519|Gullfoss|IS|64.326|-20.121
+Q701567|Erfurter Dom|DE|50.976|11.023
+Q36833|Ungarische Staatsoper|HU|47.503|19.058
+Q722125|Sky Tower|NZ|-36.849|174.762
+Q1271286|Mariä-Geburt-Kathedrale|BA|43.858|18.425
+Q599223|Palácio Nacional de Mafra|PT|38.937|-9.326
+Q907964|Palazzo Grassi|IT|45.434|12.328
+Q1569783|Jodrell-Bank-Radioobservatorium|GB|53.236|-2.307
+Q731126|J. Paul Getty Museum|US|34.078|-118.475|m
+Q1055100|Steven F. Udvar-Hazy Center|US|38.911|-77.444|m
+Q657118|Riddarholmkirche|SE|59.325|18.065
+Q631075|Arc de Triomf|ES|41.391|2.181
+Q502098|Caracalla-Thermen|IT|41.88|12.493
+Q1585938|Rhuddlan Castle|GB|53.289|-3.464
+Q1140249|Tempel von Debod|ES|40.424|-3.718
+Q644464|Festung Akershus|NO|59.907|10.736
+Q173498|1251 Avenue of the Americas|US|40.76|-73.981
+Q189849|Nationalpark Plitvicer Seen|HR|44.88|15.616
+Q339503|Newgrange|IE|53.695|-6.476
+Q1627784|WDNCh|RU|55.822|37.642
+Q81523|Galatabrücke|TR|41.02|28.973
+Q797481|Baaltempel|SY|34.547|38.274
+Q910211|Breslauer Dom|PL|51.114|17.047
+Q1195738|Andreaskirche|PL|50.057|19.938
+Q600367|Manchester Piccadilly Station|GB|53.477|-2.23
+Q3157009|Zitadelle von Amman|JO|31.955|35.934
+Q180401|Getty Villa|US|34.045|-118.565|m
+Q1046446|Casa Loma|CA|43.678|-79.409|m
+Q686443|Esperantomuseum der Österreichischen Nationalbibliothek|AT|48.209|16.365|m
+Q636972|Archäologisches Museum Iraklio|GR|35.339|25.137|m
+Q1857990|Museum für Volksarchitektur und Brauchtum der Ukraine|UA|50.355|30.512|m
+Q515105|Dunstanburgh Castle|GB|55.489|-1.593
+Q536769|Aqua Alsietina|IT|41.887|12.469
+Q250115|Monnow Bridge|GB|51.809|-2.72
+Q527260|Potsdamer Stadtschloss|DE|52.395|13.061
+Q1371109|Palácio da Bolsa|PT|41.141|-8.616
+Q221812|Kastell von Kopenhagen|DK|55.692|12.594
+Q1474383|Stadtbefestigung Visby|SE|57.64|18.294
+Q1101730|Dom zu Como|IT|45.812|9.084
+Q694286|Nikolaikirche|DE|51.34|12.379
+Q666479|Basler Münster|CH|47.556|7.593
+Q825236|Höhle III von Badami|IN|15.918|75.685
+Q3509032|Franziskanerkloster Dubrovnik|HR|42.642|18.108
+Q637460|Kathedrale von Truro|GB|50.264|-5.051
+Q2855200|Dschezzar-Pascha-Moschee|IL|32.923|35.07
+Q1186358|Nara-Park|JP|34.685|135.843
+Q1360424|Botanischer Garten Brooklyn|US|40.668|-73.964
+Q1377689|Kōraku-en|JP|34.668|133.935
+Q926316|Kungsträdgården|SE|59.332|18.071
+Q977947|Vauxhall Gardens|GB|51.487|-0.122
+Q3107971|Odori-Park|JP|43.06|141.346
+Q54489|Königlicher Botanischer Garten Sydney|AU|-33.862|151.218
+Q383296|Olympiapark|DE|48.17|11.552
+Q648907|Nationalpark Sanjay Gandhi|IN|19.25|72.917
+Q1996213|Oxford Circus|GB|51.515|-0.142
+Q1650601|Rosch haNikra|IL|33.093|35.105
+Q2321997|Nikolai-Marinekathedrale|RU|59.992|29.778
+Q917702|Schloss Peleș|RO|45.36|25.543
+Q464936|Xanthos|TR|36.357|29.319
+Q7338547|Riverside Museum|GB|55.865|-4.306|m
+Q274141|Dolmabahçe-Palast|TR|41.039|29.002
+Q290355|Pont de Bir-Hakeim|FR|48.856|2.288
+Q28471|Real Sitio de San Lorenzo de El Escorial|ES|40.589|-4.148
+Q632682|Brooklyn Museum|US|40.671|-73.964|m
+Q1132683|Hever Castle|GB|51.187|0.114
+Q188190|Élysée-Palast|FR|48.87|2.316
+Q79217|Höhlenburg Predjama|SI|45.815|14.128
+Q958961|Theater von Orange|FR|44.136|4.809
+Q211818|Schloss Belvedere|AT|48.193|16.381
+Q6970475|National Gallery Singapore|SG|1.29|103.852|m
+Q1050082|Kew Palace|GB|51.484|-0.295
+Q38891|Assuan-Staudamm|EG|23.971|32.88
+Q280268|Regensburger Dom|DE|49.02|12.098
+Q1328958|Unterirdische Stadt|TR|38.373|34.735
+Q1864572|Salar Jung Museum|IN|17.371|78.48|m
+Q39231|Fuji|JP|35.361|138.727
+Q151545|Wartburg|DE|50.966|10.306
+Q1563071|Kathedrale von Le Mans|FR|48.009|0.199
+Q478455|MAK - Museum für angewandte Kunst|AT|48.208|16.381|m
+Q454019|Salzbergwerk Wieliczka|PL|49.983|20.056
+Q797120|Archäologische Denkmalzone von Xochicalco|MX|18.804|-99.297
+Q1499912|Kathedrale von Segovia|ES|40.95|-4.126
+Q37200|Cheops-Pyramide|EG|29.979|31.134
+Q321240|Walhalla|DE|49.032|12.224
+Q1402296|Kathedrale von Ávila|ES|40.656|-4.697
+Q645157|Monestir de Santa Maria de Poblet|ES|41.381|1.083
+Q175874|Kathedrale von León|ES|42.599|-5.567
+Q12501|Chinesische Mauer|CN|40.431|116.564
+Q776863|Shinjuku Gyoen|JP|35.687|139.711
+Q565155|Osborne House|GB|50.751|-1.27|m
+Q182708|Fontego dei Turchi|IT|45.442|12.329
+Q2479712|Zorakarer|AM|39.551|46.029
+Q695082|Oberbaumbrücke|DE|52.502|13.446
+Q210081|Walters Art Museum|US|39.296|-76.617|m
+Q684594|Porte Saint-Denis|FR|48.87|2.353
+Q189764|Pont du Gard|FR|43.947|4.535
+Q12907852|Festung von Kotor|ME|42.425|18.771
+Q2658285|Archäologisches Museum Thessaloniki|GR|40.625|22.954|m
+Q10904104|Jallianwala Bagh|IN|31.62|74.881
+Q728562|Eisenbahnmuseum Mulhouse|FR|47.751|7.294|m
+Q778412|Pro Football Hall of Fame|US|40.821|-81.398|m
+Q1156823|New Museum of Contemporary Art|US|40.722|-73.993|m
+Q1788831|Kriegsmuseum (Athen)|GR|37.975|23.745|m
+Q2453267|Kilkenny Castle|IE|52.65|-7.249
+Q2638817|Manchester Art Gallery|GB|53.479|-2.241|m
+Q422|Muséum de Toulouse|FR|43.593|1.449|m
+Q1165571|Verklärungskathedrale|UA|51.489|31.308|m
+Q32825652|Höhlen von Conventico|ES|35.294|-2.933
+Q13089982|Nova Roma|TR|41.014|28.956
+Q106427400|Aton|EG|25.723|32.602
+Q81593|Alanya Castle|TR|36.533|31.993
+Q1279597|Römische und romanische Denkmäler von Arles|FR|43.678|4.631
+Q1025398|Caerlaverock Castle|GB|54.976|-3.524
+Q677478|Orangerieschloss|DE|52.405|13.03
+Q632057|St. Ludmilla|CZ|50.075|14.437
+Q473121|St-Just-St-Pasteur|FR|43.185|3.004
+Q650037|Kathedrale von Évora|PT|38.572|-7.907
+Q2942872|Kathedrale der Unbefleckten Empfängnis (Bogotá)|CO|4.598|-74.075
+Q3434349|Kathedrale von Trogir|HR|43.517|16.251
+Q686664|Bonner Münster|DE|50.733|7.1
+Q1034624|Ha’penny Bridge|IE|53.346|-6.263
+Q1577048|Opéra de Monaco|MC|43.739|7.428
+Q159085|Grant Park|US|41.876|-87.619
+Q945251|Parc de Bercy|FR|48.835|2.383
+Q1076650|Garten des bescheidenen Beamten|CN|31.326|120.624
+Q1807521|Royal Botanic Garden Edinburgh|GB|55.965|-3.208
+Q1848855|United States Botanic Garden|US|38.888|-77.013
+Q1126911|Frognerpark|NO|59.927|10.701
+Q25711|Brühlsche Terrasse|DE|51.053|13.74
+Q7144236|Patan Durbar Square|NP|27.673|85.326
+Q15726428|Kirchen und Klöster von Goa|IN|15.502|73.912
+Q2470834|Kolonialstadt von Santo Domingo|DO|18.473|-69.883
+Q50711|Herzogin Anna Amalia Bibliothek|DE|50.979|11.332
+Q1417172|Royal Asiatic Society|GB|51.526|-0.135|m
+Q3380656|Ramappa-Tempel|IN|18.259|79.942
+Q155921|Bletchley Park|GB|51.998|-0.741|m
+Q513756|Große Moschee von Priština|XK|42.667|21.167
+Q738109|Schloss Fürstenstein|PL|50.842|16.292
+Q770030|Augustus-Tempel (Pula)|HR|44.87|13.842
+Q61535|Nationalpark Gunung Mulu|MY|4.043|114.812
+Q914141|Ungarisches Nationalmuseum|HU|47.491|19.063|m
+Q1478407|Kathedrale von Palermo|IT|38.114|13.356
+Q633757|Aspendos|TR|36.939|31.172
+Q1051217|Christ Cathedral|US|33.787|-117.899
+Q16831150|Rathaus von Sarajevo|BA|43.859|18.433
+Q817594|Coricancha|PE|-13.52|-71.976
+Q707377|Mercedes-Benz Museum|DE|48.789|9.234|m
+Q2942349|Sankt-Gregor-der-Erleuchter-Kathedrale|AM|40.172|44.517
+Q389210|Kathedrale von Pamplona|ES|42.82|-1.641
+Q118841|Grand Canyon|US|36.097|-112.095
+Q1048627|Castel Sant’Elmo (Neapel)|IT|40.844|14.239
+Q564868|Linlithgow Palace|GB|55.978|-3.601
+Q377500|Königliche Museen der Schönen Künste|BE|50.842|4.358|m
+Q330385|Dom des Heiligen Sava|RS|44.798|20.469
+Q570848|Vörösmarty tér|HU|47.497|19.051
+Q1164788|Fürstenpalast in Monaco|MC|43.731|7.42
+Q746876|Leeds Castle|GB|51.249|0.63
+Q627114|Arbeiter und Kolchosbäuerin|RU|55.828|37.647
+Q258348|Djemaa el Fna|MA|31.626|-7.989
+Q1346906|Russell Square|GB|51.522|-0.126
+Q915603|Museum of New Zealand Te Papa Tongarewa|NZ|-41.291|174.782|m
+Q163255|Botanischer Garten und Botanisches Museum Berlin|DE|52.455|13.304
+Q687694|Komische Oper Berlin|DE|52.516|13.387
+Q956677|Eyüp-Sultan-Moschee|TR|41.048|28.934
+Q776666|Leuchtturm von Genua|IT|44.404|8.905|m
+Q938154|St.-Bavo-Kathedrale|BE|51.053|3.727
+Q599148|Olympiaturm|DE|48.175|11.554
+Q428443|Bahnhof Wrocław Główny|PL|51.099|17.037
+Q2067390|Weltfriedensglocke|US|40.749|-73.968
+Q1851283|Unterlinden-Museum|FR|48.08|7.356|m
+Q1860378|Rijksmuseum van Oudheden|NL|52.158|4.486|m
+Q2358105|Petersen Automotive Museum|US|34.062|-118.361|m
+Q1646305|Museum aan de Stroom|BE|51.229|4.405|m
+Q1547308|Haus des Fauns|IT|40.751|14.485
+Q2566850|Massalia|FR|43.296|5.37
+Q1673689|Isa bey-Moschee|TR|37.952|27.366
+Q622909|Aqua Alexandrina|IT|41.908|12.505
+Q1013039|Burg Elbogen|CZ|50.187|12.754
+Q899545|Culzean Castle|GB|55.355|-4.789
+Q462239|Schloss Pillnitz|DE|51.009|13.87
+Q2381859|Dormition Cathedral|UA|49.99|36.231
+Q1156778|Municipal Building|US|40.713|-74.004
+Q695069|Frauenkirche|DE|49.454|11.078
+Q707357|St. Lorenz|DE|49.451|11.079
+Q748689|Santa Maria di Nazareth|IT|45.441|12.322
+Q2301992|St Mary-le-Bow|GB|51.514|-0.094
+Q2446793|Kathedrale von Lima|PE|-12.046|-77.03
+Q1300003|Kathedrale von St Davids|GB|51.882|-5.268
+Q751081|Kathedrale von Birmingham|GB|52.481|-1.899
+Q680752|Vydubychi Monastery|UA|50.417|30.568
+Q1146936|Teatro Nacional de São Carlos|PT|38.709|-9.142
+Q2051953|Parc André-Citroën|FR|48.841|2.275
+Q49132|Boston Common|US|42.355|-71.066
+Q810947|Battersea Park|GB|51.479|-0.157
+Q2304363|Sächsischer Garten|PL|52.241|21.009
+Q15216664|English Park|AM|40.174|44.508
+Q48463|Schlossplatz|DE|50.082|8.241
+Q832957|Neapel, das historische Zentrum|IT|40.851|14.263
+Q9390606|Mittelalterliche Altstadt von Toruń|PL|53.01|18.605
+Q1624932|Hollywood Forever Cemetery|US|34.089|-118.319
+Q3330879|National Museums of Kenya|KE|-1.274|36.815|m
+Q805446|Cristo-Rei|PT|38.679|-9.171
+Q617511|Schneekoppe|PL|50.736|15.74
+Q1379299|Smyrna|TR|38.419|27.143
+Q474982|Amphitheater|DE|49.748|6.649
+Q1136637|Kap Sounion|GR|37.649|24.03
+Q831389|Obelisk von Buenos Aires|AR|-34.604|-58.382
+Q2665945|Boulevard Baku|AZ|40.36|49.837
+Q1499188|Kathedrale von Catania|IT|37.502|15.088
+Q4055|Schloss Blois|FR|47.586|1.331
+Q847690|Nationalpark Gran Paradiso|IT|45.503|7.31
+Q687186|Schloss Wilhelmshöhe|DE|51.315|9.416
+Q550576|Weißer Turm|GR|40.626|22.948
+Q1257335|Oplontis|IT|40.758|14.452
+Q674472|Hauptkirche St. Michaelis|DE|53.548|9.979
+Q1056493|Uffington White Horse|GB|51.578|-1.567
+Q1055311|Liwadija-Palast|UA|44.468|34.144
+Q1436962|St-Roch|FR|48.865|2.333
+Q1241298|Mysterienvilla|IT|40.754|14.477
+Q1430119|Sultan-Hasan-Moschee|EG|30.032|31.257
+Q1130666|Lambeth Bridge|GB|51.495|-0.124
+Q2428845|Sri Mariamman Temple (Singapur)|SG|1.283|103.845
+Q1429748|Munttoren|NL|52.367|4.893
+Q1144626|Kloster Chor Wirap|AM|39.878|44.576
+Q2509421|Kathedrale von Vic|ES|41.928|2.256
+Q429012|Goschawank|AM|40.73|44.998
+Q2588857|Heiliggeist-Kathedrale|BY|53.905|27.556
+Q1355001|Uspenski-Kathedrale|FI|60.168|24.96
+Q215897|Castel del Monte|IT|41.085|16.271
+Q1050668|Catedral da Sé|BR|-23.551|-46.634
+Q703212|BMW-Museum|DE|48.177|11.559|m
+Q207917|Nemrut Dağı|TR|37.981|38.741
+Q155743|Jahrhunderthalle|PL|51.107|17.077
+Q1068289|Chatsworth House|GB|53.228|-1.61|m
+Q25007|Hotel Bellagio|US|36.112|-115.175
+Q2097655|Sinan-Pascha-Moschee|XK|42.209|20.741
+Q541846|Spinnaker Tower|GB|50.796|-1.109
+Q738950|London Stone|GB|51.511|-0.089
+Q1457419|Friedhof Rakowicki|PL|50.076|19.954
+Q1923610|Tuchhallen von Ypern|BE|50.851|2.886
+Q431458|Bahnhof Lissabon Rossio|PT|38.715|-9.142
+Q747484|Antikes Theater Taormina|IT|37.852|15.292
+Q179283|Nationales Museum der Rumänischen Geschichte|RO|44.431|26.097|m
+Q566661|Museum der bildenden Künste|DE|51.342|12.376|m
+Q689951|Museum Moderner Kunst Stiftung Ludwig Wien|AT|48.204|16.357|m
+Q2628361|Tattershall Castle|GB|53.101|-0.193
+Q1672292|Norwich Castle|GB|52.628|1.297
+Q286631|Al-Asasif|EG|25.736|32.612
+Q1470414|Karmeliterkloster|PT|38.712|-9.14
+Q2634316|Römisches Theater von Amman|JO|31.952|35.939
+Q319745|Aberystwyth Castle|GB|52.413|-4.09
+Q767080|Terrasse der Elefanten|KH|13.446|103.859
+Q1070187|Chepstow Castle|GB|51.644|-2.676
+Q732249|Portchester Castle|GB|50.837|-1.115
+Q2015116|Amphitheater von Pompeji|IT|40.751|14.495
+Q2971093|Festung Solotschiw|UA|49.802|24.906
+Q2111621|Herzogspalast Dijon|FR|47.322|5.041
+Q1717975|Michaelertor|SK|48.145|17.107
+Q1783427|Trump International Hotel and Tower|US|40.769|-73.982
+Q3533204|Tour Triangle|FR|48.832|2.286
+Q1628075|Kathedrale St. Dionysius Areopagita|GR|37.979|23.735
+Q2351947|Sé Velha|PT|40.209|-8.427
+Q2499524|Kloster Santa Cruz|PT|40.211|-8.429
+Q1132503|Dom von Perugia|IT|43.113|12.389
+Q1736200|Kathedrale von Newcastle upon Tyne (anglikanisch)|GB|54.97|-1.611
+Q700070|Dom zu Ribe|DK|55.328|8.761
+Q1049728|Kathedrale von Rennes|FR|48.112|-1.683
+Q436079|Alte Oper|DE|50.116|8.672
+Q200711|Lal Bagh Botanical Gardens|IN|12.95|77.59
+Q2735357|Bahá'í Terraces|IL|32.814|34.987
+Q2428528|Tivoli-Park|SI|46.054|14.497
+Q494440|Planten un Blomen|DE|53.561|9.983
+Q1144894|Hyde Park|AU|-33.873|151.211
+Q13054738|Lovers' Park|AM|40.191|44.506
+Q12096652|Nationalpark Holossijiw|UA|50.38|30.506
+Q8051|Hameau de la Reine|FR|48.819|2.113
+Q2340037|Buxa Tiger Reserve|IN|26.65|89.58
+Q4900869|Bhaktapur Durbar Square|NP|27.672|85.428
+Q131995|Platz der Republik|DE|52.519|13.373
+Q3320442|Altstadt von Lima|PE|-12.051|-77.043
+Q1373778|Horseshoe Falls|CA|43.077|-79.076
+Q66030932|Die persische Karawanserei|IR|35.058|51.42
+Q832278|Sant’Apollinare Nuovo|IT|44.417|12.205
+Q154775|Zizernakaberd|AM|40.186|44.488
+Q975250|Nationalpark Butrint|AL|39.746|20.02
+Q702661|Autostadt|DE|52.431|10.792|m
+Q1439379|Tintern Abbey|GB|51.697|-2.677
+Q1374|Matterhorn|IT|45.976|7.659
+Q790052|Banja-Baschi-Moschee|BG|42.7|23.323
+Q638445|Chersones|UA|44.612|33.493
+Q679527|Museum Boijmans Van Beuningen|NL|51.914|4.473|m
+Q328352|Festung Marienberg|DE|49.79|9.921
+Q2328849|Van-Nelle-Fabrik|NL|51.923|4.434
+Q136893|Burg Turku|FI|60.435|22.228
+Q217379|Tiryns|GR|37.597|22.8
+Q328595|Carisbrooke Castle|GB|50.688|-1.314
+Q1831907|Vakil Mosque|IR|29.614|52.545
+Q486080|Prophetenmoschee|SA|24.468|39.611
+Q1440735|Heilig-Kreuz Kirche|PL|52.239|21.017
+Q201720|Kathedrale von Brasília|BR|-15.798|-47.876
+Q1275686|Hillsborough Castle|GB|54.461|-6.086
+Q32339|Große Moschee von Bursa|TR|40.184|29.062
+Q829708|Kanonissenstift Quedlinburg|DE|51.786|11.137
+Q181132|Nollendorfplatz|DE|52.499|13.354
+Q578671|Annunciation Cathedral|UA|49.991|36.224
+Q235878|Keoladeo-Nationalpark|IN|27.167|77.517
+Q260386|Tal der Königinnen|EG|25.727|32.593
+Q1265070|Musée Grévin|FR|48.872|2.342|m
+Q1760005|Oxford University Museum of Natural History|GB|51.759|-1.256|m
+Q685524|Miniatur Wunderland|DE|53.544|9.989
+Q781417|Palazzo Montecitorio|IT|41.901|12.479
+Q1256487|Baptisterium der Kathedrale|IT|44.416|12.197
+Q915413|Ibn-Tulun-Moschee|EG|30.029|31.25
+Q3127243|Alcazaba|ES|36.721|-4.416
+Q3241847|Bolingbroke Castle|GB|53.165|0.017
+Q1878362|Luxor-Museum|EG|25.708|32.645|m
+Q530129|Palacio Real|ES|40.036|-3.608
+Q1236689|Dom zu Lund|SE|55.704|13.194
+Q936633|Palais Bourbon|FR|48.862|2.319
+Q169420|Edifício do Banespa|BR|-23.546|-46.634
+Q1734896|Kaschweti-Kirche|GE|41.698|44.799
+Q944686|Diamond Head|US|21.26|-157.812
+Q581526|Menai Suspension Bridge|GB|53.22|-4.163
+Q2084317|Fronleichnamsbasilika|PL|50.05|19.945
+Q919596|Collegium Maius|PL|50.062|19.934
+Q1108269|Barbakan (Warschau)|PL|52.251|21.01
+Q2470666|Kızıl Kule|TR|36.536|31.998
+Q405543|Louvre-Lens|FR|50.431|2.803|m
+Q699780|Albertinum|DE|51.052|13.744|m
+Q2095209|Pinacoteca do Estado de São Paulo|BR|-23.534|-46.634|m
+Q1789184|Militärmuseum Peking|CN|39.908|116.318|m
+Q2154176|Nationalmuseum der Mongolei|MN|47.921|106.915|m
+Q1186756|Den Gamle By|DK|56.159|10.192|m
+Q24521524|Jordanisches Museum|JO|31.946|35.926|m
+Q1590891|Haus des Augustus|IT|41.889|12.485
+Q1018764|Byzantinisches Bad|GR|40.64|22.953
+Q2736539|Hadrumetum|TN|35.824|10.639
+Q1503673|Tempel von Philae|EG|24.026|32.884
+Q2970215|Pevensey Castle|GB|50.819|0.333
+Q7361597|Caracalla-Thermen (Ankara)|TR|39.947|32.853
+Q6564498|Tatschara|IR|29.934|52.89
+Q701571|Park Inn by Radisson Berlin Alexanderplatz|DE|52.523|13.413
+Q814128|Beetham Tower|GB|53.475|-2.25
+Q2301069|1201 Third Avenue|US|47.607|-122.336
+Q2339039|Centre Point|GB|51.516|-0.13
+Q253935|Servaasbasiliek|NL|50.849|5.687
+Q262769|Freisinger Dom|DE|48.399|11.746
+Q1004331|Sé Kathedrale von Funchal|PT|32.648|-16.908
+Q4130614|St. Dominic's Church|CN|22.195|113.54
+Q18642|Igreja dos Clérigos|PT|41.146|-8.614
+Q2942292|Kathedrale von Rodez|FR|44.351|2.574
+Q1989407|Kathedrale von St Edmundsbury|GB|52.244|0.717
+Q2502131|Kathedrale von Kamjanez-Podilskyj|UA|48.677|26.572
+Q1144643|Edinburgh Central Mosque|GB|55.945|-3.186
+Q1775328|Kloster Hayrawank|AM|40.433|45.108
+Q2166761|Wat Suthat|TH|13.751|100.501
+Q2465052|Houtribdijk|NL|52.635|5.414
+Q2299021|Teatro Carlo Felice|IT|44.408|8.935
+Q289277|Kirstenbosch|ZA|-33.987|18.433
+Q604550|Jardin des Serres d’Auteuil|FR|48.847|2.252
+Q950446|Parc de Belleville|FR|48.871|2.385
+Q2062450|Tašmajdan|RS|44.809|20.471
+Q2985076|Lodi-Gärten|IN|28.594|77.22
+Q3364237|Victory Park|AM|40.196|44.522
+Q2302764|Window of the World|CN|22.538|113.97
+Q923304|Federation Square|AU|-37.818|144.969
+Q606406|Náměstí Jana Palacha|CZ|50.089|14.415
+Q13222773|Podil|UA|50.467|30.514
+Q1752963|Saint-Anthony-Fälle|US|44.982|-93.259
+Q895056|Boulders Beach|ZA|-34.197|18.451
+Q1028420|Camden Market|GB|51.541|-0.146
+Q6112171|Central Axis of Beijing|CN|39.9|116.392
+Q865097|Historische Stadt Sukhothai und zugehörige historische Städte|TH|17.021|99.704
+Q478707|Amsterdamer Grachtengürtel|NL|52.366|4.886
+Q1637393|Kreuzerhöhungskathedrale|UA|48.623|22.302
+Q880905|Blackpool Tower|GB|53.816|-3.055
+Q1061531|University City of Caracas|VE|10.491|-66.891
+Q213679|Pella|GR|40.76|22.526
+Q686773|Konstantinbasilika|DE|49.753|6.643
+Q936545|Utrechter Dom|NL|52.091|5.122
+Q389908|Schloss Amboise|FR|47.414|0.986
+Q193785|Berg Tabor|IL|32.686|35.393
+Q1435791|Fontaine des Innocents|FR|48.861|2.348
+Q2720154|La Concha|ES|43.315|-1.992
+Q857276|Musée d’art moderne de Paris|FR|48.864|2.298|m
+Q2664428|Nationales Geschichtsmuseum von Aserbaidschan|AZ|40.37|49.84|m
+Q636275|New York Botanical Garden|US|40.864|-73.878
+Q301135|Parc de la Ciutadella|ES|41.388|2.188
+Q254476|Votivkirche|AT|48.215|16.359
+Q272777|Villa Adriana|IT|41.942|12.775
+Q1971996|Sissinghurst Castle|GB|51.116|0.582
+Q391406|Heiligtum von My Son|VN|15.763|108.124
+Q1820897|Amsterdam-Museum|NL|52.37|4.891|m
+Q1683532|Jarlshof|GB|59.869|-1.291
+Q713558|San Giorgio Maggiore|IT|45.429|12.343
+Q426935|Kirche St. Donatus|HR|44.116|15.225
+Q569877|Palais Waldstein|CZ|50.09|14.407
+Q2060860|Sir John Soane’s Museum|GB|51.517|-0.117|m
+Q3678597|Altstadt von Zamość|PL|50.721|23.259
+Q126576|Burg Hunedoara|RO|45.749|22.888
+Q57900|U.S. Bank Tower|US|34.051|-118.254
+Q850042|Dom zu Uppsala|SE|59.858|17.633
+Q334233|Basilika Saint-Remi|FR|49.243|4.042
+Q1543972|Gravensteen|BE|51.057|3.721
+Q2419290|Kathedrale von Murcia|ES|37.984|-1.129
+Q40729|Wadi Rum|JO|29.576|35.42
+Q1816328|Ospedale della Pietà|IT|45.434|12.345
+Q1339602|Riverside Park|US|40.804|-73.97
+Q610371|Augusta Raurica|CH|47.533|7.722
+Q1201304|Kyōto Tower|JP|34.987|135.759
+Q1334966|Herz des neolitischen Orkney|GB|58.998|-3.215
+Q198046|Eurotower|DE|50.11|8.674
+Q200693|Schloss Kremsier|CZ|49.3|17.393
+Q632689|National Museum of Singapore|SG|1.297|103.849|m
+Q345276|Łazienki-Palast|PL|52.215|21.036
+Q700562|Festung Königstein|DE|50.919|14.058
+Q154568|Alte Pinakothek|DE|48.148|11.57|m
+Q284444|Pont Saint-Bénézet|FR|43.953|4.805
+Q49131|Freedom Trail|US|42.36|-71.057
+Q118121947|Pavlovsk Palace|RU|59.686|30.453
+Q633737|Hotel Ukrajina|UA|50.449|30.527
+Q1420580|Paulinerkloster auf dem Skałkahügel|PL|50.048|19.938
+Q1328725|Krakauer Franziskanerkirche|PL|50.059|19.936
+Q857933|Canada’s Walk of Fame|CA|43.647|-79.387
+Q2063546|Statue of Freedom|US|38.89|-77.009
+Q517612|Tate Liverpool|GB|53.401|-2.994|m
+Q1103550|Pinacoteca Nazionale di Bologna|IT|44.498|11.354|m
+Q633033|Asian Civilisations Museum|SG|1.288|103.851|m
+Q1952944|Musée de Grenoble|FR|45.194|5.732|m
+Q12110695|Courtauld Gallery|GB|51.512|-0.118|m
+Q5894671|Hong Kong Heritage Museum|CN|22.377|114.185|m
+Q12292389|Römische Thermen von Warna|BG|43.2|27.918
+Q241042|asch-Schaich Abd al-Qurna|EG|25.733|32.608
+Q940907|Kynosarges|GR|37.967|23.733
+Q475012|Amphitheatrum Castrense|IT|41.888|12.515
+Q505175|Swartnoz|AM|40.159|44.295
+Q1323768|El-Chocha|EG|25.733|32.613
+Q622956|Aqua Traiana|IT|41.889|12.464
+Q1049016|Castelvecchio|IT|45.44|10.988
+Q2658050|Dubno Castle|UA|50.419|25.748
+Q598604|Terminal Tower|US|41.498|-81.694
+Q14226100|Two International Finance Centre|CN|22.285|114.159
+Q1350750|Nikolaikirche|NL|52.377|4.901
+Q317346|Dom St. Petri|DE|51.182|14.424
+Q321485|St. Lukas|DE|48.135|11.587
+Q427812|Konstanzer Münster|DE|47.663|9.176
+Q2038269|St Clement Danes|GB|51.513|-0.114
+Q5521034|Brihadishvara-Tempel|IN|11.206|79.448
+Q2465864|Tyne Bridge|GB|54.968|-1.606
+Q133963|Simplonpark|IT|45.473|9.175
+Q285616|West Potomac Park|US|38.885|-77.047
+Q301338|Stourhead House|GB|51.106|-2.318
+Q894652|Botanischer Garten Montreal|CA|45.56|-73.564
+Q894661|Botanischer Garten Zagreb|HR|45.805|15.972
+Q2115661|University of Oxford Botanic Garden|GB|51.751|-1.248
+Q3115229|Botanic Gardens|GB|54.582|-5.931
+Q970561|Zhongshan-Park (Peking)|CN|39.908|116.388
+Q3466525|Superkilen|DK|55.701|12.543
+Q15210687|Circular Park|AM|40.177|44.523
+Q1378533|Hibiya-Park|JP|35.672|139.755
+Q920826|Kossuth tér|HU|47.507|19.047
+Q2717102|Piazza delle Erbe|IT|45.443|10.997
+Q1548947|Rynek|PL|51.109|17.032
+Q3234894|Tartini Square|SI|45.529|13.568
+Q2178686|Rådhuspladsen|DK|55.676|12.569
+Q1320475|American Falls|US|43.085|-79.07
+Q876685|Mittelalterliche Stadt von Rhodos|GR|36.443|28.227
+Q80843|Schloss Troja|CZ|50.116|14.413
+Q82257|RRS Discovery|GB|56.457|-2.967|m
+Q658271|Tibidabo|ES|41.422|2.119
+Q2385597|Burg Sbarasch|UA|49.663|25.785
+Q666937|Treptower Park|DE|52.49|13.47
+Q1137391|Santa Maria in Trastevere|IT|41.889|12.47
+Q1483099|Meherangarh|IN|26.298|73.019
+Q1107297|Coit Tower|US|37.803|-122.406
+Q2991178|Nationale Kunstgalerie|BG|42.697|23.327|m
+Q1529544|HMY Britannia|GB|55.982|-3.177|m
+Q1138183|Philadelphia City Hall|US|39.952|-75.164
+Q465534|Széchenyi-Kettenbrücke|HU|47.499|19.044
+Q940843|Lotustempel|IN|28.553|77.259
+Q739612|Burg Matsumoto|JP|36.239|137.969
+Q267971|Tritonbrunnen (Rom)|IT|41.904|12.488
+Q638466|Kathedrale von Ripon|GB|54.135|-1.52
+Q656738|Kathedrale von Bordeaux|FR|44.838|-0.578
+Q1202019|Literaturtempel|VN|21.029|105.836
+Q1972207|Albert Bridge|GB|51.482|-0.167
+Q853064|Beyazıt-Moschee|TR|41.01|28.965
+Q34485|Basilika von Candelaria|ES|28.351|-16.37
+Q1375487|Pavilion of Prince Teng|CN|28.684|115.876
+Q2419151|Kathedrale Saint-Corentin|FR|47.996|-4.102
+Q1887316|Malia|GR|35.294|25.491
+Q1086358|Kathedrale von Mechelen|BE|51.029|4.478
+Q404728|Aiguille du Midi|FR|45.879|6.888
+Q672444|Der eherne Reiter|RU|59.936|30.302
+Q1557685|Guédelon|FR|47.583|3.156
+Q376932|St-Étienne de Caen|FR|49.182|-0.373
+Q2350964|Kathedrale von Bilbao|ES|43.257|-2.924
+Q45033|Kathedrale St. Peter und Paul|CZ|49.191|16.607
+Q1353643|Schwalbennest|RU|44.431|34.129
+Q782783|Australian War Memorial|AU|-35.281|149.149
+Q118948370|Kaymaklı|TR|38.46|34.752
+Q1351318|Uplisziche|GE|41.967|44.208
+Q1072510|Schloss Chapultepec|MX|19.421|-99.182
+Q743206|Musée Picasso|FR|48.86|2.362|m
+Q1349741|Kathedrale von Arundel|GB|50.855|-0.559
+Q1255815|Nationalmuseum Bangkok|TH|13.758|100.492|m
+Q677420|Schloss Nordkirchen|DE|51.733|7.534
+Q1262226|Dschwari (Kloster)|GE|41.838|44.733
+Q421232|Akrotiri|GR|36.351|25.404
+Q977437|Lumphini-Park|TH|13.731|100.542
+Q832656|Schloss Uschhorod|UA|48.622|22.307
+Q80852|Shanghai World Financial Center|CN|31.237|121.503
+Q652046|Muhammad-Ali-Moschee|EG|30.029|31.26
+Q636642|Franziskuskirche|BR|-19.858|-43.979
+Q45242|Botanischer Garten Rio de Janeiro|BR|-22.968|-43.224
+Q1130718|Skógafoss|IS|63.53|-19.514
+Q1735318|Kasteel de Haar|NL|52.121|4.986
+Q2600886|Oxford Castle|GB|51.752|-1.262
+Q215539|Moskauer Konservatorium|RU|55.756|37.604
+Q62397|Eltham Palace|GB|51.447|0.048|m
+Q324394|Sarnath|IN|25.381|83.021
+Q666796|Gornergrat|CH|45.983|7.785
+Q540794|Nationale Chiang-Kai-shek-Gedächtnishalle|TW|25.034|121.522
+Q513902|Kathedrale von Braga|PT|41.55|-8.427
+Q2045115|Jantar Mantar|IN|28.627|77.216
+Q2969640|Lancaster Castle|GB|54.05|-2.806
+Q2423898|Kloster Haghpat|AM|41.094|44.712
+Q156292|Schlösser Augustusburg und Falkenlust|DE|50.828|6.908
+Q375624|Safdarjung-Mausoleum|IN|28.589|77.211
+Q714431|Fort Provintia|TW|22.997|120.203
+Q932203|Statue of Lenin, Seattle|US|47.651|-122.351
+Q727277|Asian Art Museum|US|37.78|-122.416|m
+Q1626931|Hong Kong Museum of History|CN|22.302|114.177|m
+Q2086562|Yorkshire Museum|GB|53.962|-1.087|m
+Q1890450|Royal Air Force Museum|GB|51.599|-0.239|m
+Q565125|Elsässisches Museum|FR|48.579|7.751|m
+Q569445|Martin-Gropius-Bau|DE|52.507|13.382|m
+Q3088188|Kunstmuseum von Prykarpattja|UA|48.924|24.709|m
+Q3327039|Mozarts Geburtshaus|AT|47.8|13.043|m
+Q1754795|Qurnet Murrai|EG|25.725|32.603
+Q464588|Colonia Ulpia Traiana|DE|51.667|6.45
+Q2627735|Roman Theatre of Cartagena|ES|37.599|-0.984
+Q281826|Schlacht um Avaricum|FR|47.084|2.396
+Q3517528|Isis-Tempel (Pompeji)|IT|40.749|14.488
+Q6014019|Inka-Pfad|PE|-13.258|-72.263
+Q2047639|Palazzo dei Diamanti|IT|44.842|11.621
+Q2919379|Jaffa Clock Tower|IL|32.055|34.756
+Q2687492|One New York Plaza|US|40.702|-74.012
+Q1155401|Midland Square|JP|35.171|136.885
+Q1771772|Roppongi Hills Mori Tower|JP|35.661|139.729
+Q2051730|Paramount Plaza|US|40.762|-73.984
+Q908127|Liebfrauenbasilika|NL|50.848|5.693
+Q17722|Sint Pieter|BE|50.879|4.701
+Q167538|St. Louis Cathedral|US|29.958|-90.064
+Q688472|Jesuitenkirche|AT|48.209|16.378
+Q1431827|Onze-Lieve-Vrouwekerk|NL|51.589|4.775
+Q538370|Marktkirche Unser Lieben Frauen|DE|51.483|11.968
+Q2568547|St.-Johannis-Kirche|LV|56.947|24.111
+Q4504808|Kathedrale der Unbefleckten Empfängnis (Ternopil)|UA|49.553|25.592
+Q4993504|Jesuitenkirche (Hermannstadt)|RO|45.797|24.151
+Q999100|Kirche der Schmerzen Mariä|IL|31.78|35.232
+Q2942467|St Anne's Cathedral, Belfast|GB|54.603|-5.929
+Q1632005|Howhannawank|AM|40.339|44.389
+Q3133093|Steinerne Brücke|CZ|49.31|14.146
+Q280791|Nationaler Botanischer Garten Kiew|UA|50.413|30.562
+Q464302|Gärten der Welt|DE|52.539|13.577
+Q574773|Herrenhäuser Gärten|DE|52.392|9.698
+Q894648|Botanischer Garten Jevremovac|RS|44.815|20.474
+Q1061804|Parco del Valentino|IT|45.054|7.686
+Q707660|Botanischer Garten München-Nymphenburg|DE|48.163|11.5
+Q2367357|Neu-Holland|RU|59.929|30.29
+Q42311591|Shiba Park|JP|35.656|139.748
+Q527972|Union Square|US|37.788|-122.407
+Q486694|Olympic Park Seoul|KR|37.52|127.123
+Q804697|Balboa Park|US|32.731|-117.145
+Q2034183|Parque Eduardo VII|PT|38.728|-9.153
+Q901479|Copley Square|US|42.35|-71.076
+Q1608760|Hötorget|SE|59.335|18.062
+Q2349318|Praça da Liberdade|BR|-19.932|-43.938
+Q614|Place Bellecour|FR|45.758|4.832
+Q966263|Palace of Fine Arts|US|37.803|-122.448
+Q1373418|Pike Place Markt|US|47.609|-122.342
+Q1780798|Little Tokyo Historic District|US|34.051|-118.239
+Q505688|Dresdner Striezelmarkt|DE|51.05|13.738
+Q2072102|Medina von Fès|MA|34.062|-4.973
+Q2233532|Seineufer von Paris|FR|48.85|2.359
+Q941120|Nobel-Friedenszentrum|NO|59.912|10.73|m
+Q210280|Dettifoss|IS|65.814|-16.385
+Q1841314|Sint-Niklaaskerk|BE|51.054|3.723
+Q2517428|Palazzo della Ragione|IT|45.407|11.875
+Q1568666|Hagia Sophia, Trabzon|TR|41.003|39.696
+Q464004|Great-Smoky-Mountains-Nationalpark|US|35.611|-83.425
+Q2026185|Bamburgh Castle|GB|55.609|-1.711
+Q131230|Mauna Kea|US|19.821|-155.468
+Q2467688|PinchukArtCentre|UA|50.442|30.521|m
+Q245347|India Gate|IN|28.613|77.229
+Q1818005|Yıldız-Park|TR|41.048|29.016
+Q631056|Bayerisches Nationalmuseum|DE|48.143|11.591|m
+Q2743819|ABBA The Museum|SE|59.325|18.096|m
+Q3306356|Chirk Castle|GB|52.935|-3.09
+Q1356138|Nationalmuseum Neu-Delhi|IN|28.612|77.219|m
+Q1069141|Chelsea Bridge|GB|51.485|-0.15
+Q2623744|Yad La-Shiryon|IL|31.838|34.98
+Q5623300|Gwanghwamun-Platz|KR|37.573|126.977
+Q691153|Glendalough|IE|53.01|-6.327
+Q943385|Franz-Kafka-Denkmal|CZ|50.09|14.421
+Q1247969|St-Paul-St-Louis|FR|48.855|2.362
+Q2072409|Freiheitsplatz|EE|59.434|24.744
+Q1360456|Tambo Machay|PE|-13.481|-71.965
+Q42049|Schloss Balmoral|GB|57.041|-3.23
+Q797017|Cathedral of Learning|US|40.444|-79.953
+Q568938|Nationalmuseum von Bosnien und Herzegowina|BA|43.855|18.403|m
+Q2500125|Montjuïc Castle|ES|41.363|2.166
+Q1276962|Palazzo Schifanoia|IT|44.831|11.629
+Q1327514|Scotia Plaza|CA|43.649|-79.379
+Q841506|Galleria Borghese|IT|41.914|12.492|m
+Q2583681|Grand Egyptian Museum|EG|29.994|31.12|m
+Q212459|Museu Nacional de Arte Antiga|PT|38.705|-9.161|m
+Q923595|Klausenburger Michaelskirche|RO|46.77|23.59
+Q1478423|Morgan Library & Museum|US|40.749|-73.982|m
+Q181324|Fernsehturm Ostankino|RU|55.82|37.612
+Q279089|Augsburger Dom|DE|48.373|10.897
+Q2004707|Puente Nuevo|ES|36.741|-5.166
+Q503256|Sutton Hoo|GB|52.09|1.339
+Q265129|Wiener Secessionsgebäude|AT|48.2|16.366|m
+Q271695|Aon Center|US|41.885|-87.621
+Q969215|Euromast|NL|51.905|4.467
+Q631979|Kathedrale auf dem Blut|RU|56.844|60.609
+Q1990172|Sherlock Holmes Museum|GB|51.524|-0.161|m
+Q284914|Holmens Kirke|DK|55.677|12.584
+Q325712|Milwaukee Art Museum|US|43.04|-87.897|m
+Q1966521|place d’Italie|FR|48.832|2.356
+Q271466|Hallgrímskirkja|IS|64.142|-21.927
+Q258016|Pskower Kreml|RU|57.821|28.329
+Q668710|Washington National Cathedral|US|38.931|-77.071
+Q739976|Schloss Vaux-le-Vicomte|FR|48.566|2.714
+Q2700544|Römisches Theater von Mérida|ES|38.915|-6.339
+Q3014390|Abtei Bellapais|CY|35.307|33.355
+Q739802|Sarmizegetusa|RO|45.623|23.31
+Q265745|St. Michael|DE|48.139|11.57
+Q7214285|Franziskusplatz|BR|-11.014|-37.206
+Q12061|Tahrir-Platz|EG|30.044|31.236
+Q1124051|St.-Bartholomäus-Kathedrale|CZ|49.748|13.378
+Q1277585|Kunstkammer|RU|59.942|30.304
+Q2630723|Raglan Castle|GB|51.77|-2.85
+Q746063|Villa d’Este|IT|41.962|12.796
+Q1136193|Gortyn|GR|35.063|24.947
+Q1954370|Museu Nacional de Belas Artes|BR|-22.909|-43.176|m
+Q212110|Schrein der Fatima Masuma|IR|34.642|50.879
+Q1395739|Ķemeri-Nationalpark|LV|56.952|23.512
+Q1501940|Tarraco|ES|41.117|1.255
+Q1478558|Stones of Stenness|GB|58.994|-3.208
+Q671066|Kathedrale von Metz|FR|49.12|6.176
+Q3272450|Kathedrale von Salvador|BR|-12.973|-38.51
+Q1561555|Plaza Mayor|ES|40.965|-5.664
+Q692020|Gül-Baba-Türbe|HU|47.516|19.035
+Q670442|Arizona State Capitol|US|33.448|-112.096|m
+Q611606|Eisenbahnmuseum Nairobi|KE|-1.294|36.822|m
+Q1428076|Khanenko Museum|UA|50.441|30.514|m
+Q1758240|Imperial War Museum Duxford|GB|52.093|0.129|m
+Q3404565|Rahmi M. Koç Museum|TR|41.042|28.949|m
+Q3094799|Gallery of Modern Art|GB|55.86|-4.252|m
+Q7535853|Skipton Castle|GB|53.964|-2.015
+Q1789816|Minnesota State Capitol|US|44.954|-93.102|m
+Q1410337|Ffestiniog Railway|GB|52.924|-4.127|m
+Q63465|Glover Garden|JP|32.734|129.869
+Q1477572|Teatro Romano di Verona|IT|45.447|11.002
+Q2623831|Amphitheater des Statilius Taurus|IT|41.9|12.47
+Q3124|Amphitheater der drei Gallien|FR|45.771|4.831
+Q1186885|Denbigh Castle|GB|53.181|-3.421
+Q911714|Laugharne Castle|GB|51.77|-4.462
+Q3395294|Cardigan Castle|GB|52.081|-4.66
+Q2463835|Großes Peterhofer Schloss|RU|59.885|29.908
+Q1937108|Tour de Nesle|FR|48.858|2.337
+Q2166585|Lee Garden One|CN|22.278|114.185
+Q3234973|Hopewell Centre|CN|22.274|114.172
+Q1899439|Quiapo-Kirche|PH|14.599|120.984
+Q2002465|Notre-Dame de Québec|CA|46.814|-71.207
+Q1112579|St Bride’s Church|GB|51.514|-0.106
+Q1421317|Kathedrale von Sheffield|GB|53.383|-1.469
+Q2984730|Karmravor Church|AM|40.3|44.365
+Q1736191|Kathedrale von Leeds|GB|53.801|-1.547
+Q1966341|Nataraja-Tempel|IN|11.399|79.693
+Q2671727|Haritschawank|AM|40.606|43.999
+Q1186086|Christchurch Botanic Gardens|NZ|-43.53|172.621
+Q917681|Brisbane City Botanic Gardens|AU|-27.475|153.03
+Q956772|Göteborgs Botanischer Garten|SE|57.683|11.95
+Q688588|Wiener Stadtpark|AT|48.205|16.381
+Q1859090|Victoria Park|CN|22.282|114.188
+Q2503978|Königlicher Garten|CZ|50.093|14.402
+Q819811|Bergianska trädgården|SE|59.37|18.046
+Q2369398|Parque del Oeste|ES|40.428|-3.724
+Q3991|Parc de la Tête d’Or|FR|45.781|4.854
+Q566495|Viktoriapark|DE|52.489|13.381
+Q612619|Nikola Šubić Zrinski Square|HR|45.81|15.978
+Q959632|Cișmigiu-Park|RO|44.437|26.091
+Q2500590|Quinta da Boa Vista|BR|-22.906|-43.224
+Q5524023|Grenz- und Garnisonsstadt Elvas mit ihren Befestigungen|PT|38.881|-7.163
+Q11858823|Medina von Essaouira|MA|31.514|-9.769
+Q14863645|Das Bauhaus und seine Stätten in Weimar, Dessau und Bernau|DE|50.975|11.329
+Q827268|Sydney Tower|AU|-33.87|151.209
+Q690242|Museum of Contemporary Art Australia|AU|-33.86|151.209|m
+Q260660|Isartor|DE|48.135|11.582
+Q1193916|Samuel Beckett Bridge|IE|53.347|-6.241
+Q1929750|National Museum of Cambodia|KH|11.566|104.929|m
+Q896890|Krämerbrücke|DE|50.979|11.031
+Q1128957|Kirche Maria Namen|RS|45.256|19.846
+Q1426552|Langgassertor|PL|54.35|18.648
+Q1991360|Bangor Cathedral|GB|53.227|-4.127
+Q281330|Servianische Mauer|IT|41.902|12.502
+Q851527|Ozeanographisches Museum Monaco|MC|43.731|7.425|m
+Q2658498|Castle of Guimarães|PT|41.448|-8.29
+Q371803|Museu Paulista|BR|-23.585|-46.61|m
+Q2390374|Puka Pukara|PE|-13.483|-71.962
+Q643631|Ring von Brodgar|GB|59.002|-3.23
+Q615365|Katarinahissen|SE|59.32|18.073
+Q3162464|Gärten von Versailles|FR|48.808|2.108
+Q1711691|Kathedrale von Dijon|FR|47.321|5.034
+Q1247287|Konstantinssäule|TR|41.009|28.971
+Q1242146|Donskoi-Kloster|RU|55.714|37.602
+Q1246674|Ali-Pascha-Moschee|BA|43.858|18.413
+Q2524402|Church of the Saviour at Berestove|UA|50.437|30.555
+Q1365632|Nowokusnezkaja|RU|55.741|37.629
+Q746333|Casa Vicens|ES|41.404|2.151|m
+Q192493|Robben Island|ZA|-33.805|18.37
+Q2722123|Kathedrale von Valladolid|ES|41.653|-4.723
+Q1705125|Palazzo Pubblico|SM|43.937|12.446
+Q952817|Gefion-Brunnen|DK|55.689|12.598
+Q6060213|Inverness Castle|GB|57.476|-4.226
+Q666886|Kiewer Bahnhof|RU|55.743|37.567
+Q564957|Limburger Dom|DE|50.389|8.067
+Q1132798|Sepphoris|IL|32.753|35.279
+Q499517|Qusair 'Amra|JO|31.802|36.587
+Q2942242|Kathedrale von Cusco|PE|-13.516|-71.978
+Q131631|Schloss Nymphenburg|DE|48.158|11.504
+Q143265|Augarten|AT|48.226|16.376
+Q256486|Kathedrale von Neapel|IT|40.853|14.259
+Q17642916|Nottingham Castle|GB|52.949|-1.155
+Q3242938|Callanish|GB|58.198|-6.745
+Q1278115|Fort Ross|US|38.514|-123.244
+Q464266|Dura Europos|SY|34.747|40.73
+Q7521764|Sinan-Pascha-Moschee|SY|33.508|36.302
+Q2526406|Hardwick Hall|GB|53.169|-1.309|m
+Q2984721|Saghmosawank|AM|40.38|44.397
+Q1110313|Pushkinskaya Square|RU|55.766|37.606
+Q1362629|Nationalmuseum für westliche Kunst|JP|35.715|139.776|m
+Q1542668|Groninger Museum|NL|53.212|6.566|m
+Q531032|Jagdschloss Grunewald|DE|52.467|13.261
+Q226103|Schloss Frederiksborg|DK|55.935|12.301
+Q777882|Seljalandsfoss|IS|63.616|-19.993
+Q16064866|Bedeutende Kurstädte Europas|BE|50.492|5.867
+Q55399|Schokoladenmuseum Köln|DE|50.932|6.964|m
+Q845427|Huayna Picchu|PE|-13.158|-72.547
+Q679009|Albrechtsburg|DE|51.167|13.471
+Q181123|Sanchi|IN|23.479|77.74
+Q365643|Adolphe-Brücke|LU|49.608|6.127
+Q2659535|Altes Schloss (Grodno)|BY|53.677|23.823
+Q695045|Brandenburger Tor|DE|52.4|13.048
+Q781219|Castel Nuovo|IT|40.838|14.254
+Q732554|Chavín de Huántar|PE|-9.593|-77.178
+Q1417475|Pyramide von Cholula|MX|19.058|-98.302
+Q278908|Markgräfliches Opernhaus|DE|49.944|11.579
+Q810107|Basilika Santo Stefano|IT|44.492|11.349
+Q1075966|Kitanomaru-Park|JP|35.691|139.751
+Q3502453|Alte Synagoge|PL|50.051|19.949|m
+Q2002811|St Andrew’s Cathedral|GB|55.856|-4.253
+Q1136851|Shichahai|CN|39.938|116.387
+Q154996|Schloss Charlottenburg|DE|52.521|13.296
+Q1549086|Grüne Moschee|TR|40.182|29.075
+Q1573860|Hammersmith Bridge|GB|51.489|-0.23
+Q820842|Moschee zu Xi’an|CN|34.263|108.937
+Q176380|Ortaköy-Moschee|TR|41.047|29.027
+Q3523924|అరుణాచలం దేవాలయం|IN|12.232|79.067
+Q147557|Snaefell|IM|54.263|-4.462
+Q4398506|Rostower Kreml|RU|57.185|39.417
+Q2502803|Michail-Bulgakow-Museum|UA|50.461|30.515
+Q438199|Alter Südfriedhof München|DE|48.127|11.565
+Q558537|Goldener Reiter|DE|51.058|13.741
+Q2970221|Peniscola Castle|ES|40.359|0.408
+Q6974379|National Monument (Schottland)|GB|55.955|-3.182
+Q733389|Villa Medici|IT|43.816|11.056
+Q1964047|Orford Castle|GB|52.094|1.531
+Q2967821|Castle Rushen|IM|54.074|-4.653
+Q946301|University of Tartu Botanical Gardens|EE|58.385|26.721
+Q2977124|Iowa State Capitol|US|41.591|-93.604|m
+Q3398677|Nationales Museum der Naturwissenschaften der Ukraine|UA|50.445|30.515|m
+Q2746482|Tarragona Amphitheatre|ES|41.115|1.259
+Q1226112|Isca Dumnoniorum|GB|50.722|-3.534
+Q386703|Lewes Castle|GB|50.873|0.007
+Q1428846|Flint Castle|GB|53.252|-3.13
+Q968458|Central Tejo|PT|38.696|-9.195
+Q6645746|Richmond Castle|GB|54.402|-1.738
+Q6811142|Sphingenallee in Luxor|EG|25.708|32.648
+Q1011390|Burg Clisson|FR|47.087|-1.281
+Q1247039|Fort Baltit|PK|36.326|74.67
+Q762816|Standard Oil Building|US|40.705|-74.013
+Q841959|Island Shangri-La, Hong Kong|CN|22.277|114.164
+Q173454|1250 René-Lévesque|CA|45.497|-73.57
+Q1116359|Wong-Tai-Sin-Tempel|CN|22.343|114.194
+Q2886984|Basilika Sant’Andrea|IT|45.329|8.419
+Q458821|Stadt- und Pfarrkirche St. Marien|DE|51.867|12.645
+Q875584|Dreifaltigkeitskirche|AT|47.803|13.045
+Q1329223|St. Martin in der Mauer|CZ|50.083|14.42
+Q648397|Kathedrale von Faro|PT|37.013|-7.935
+Q1966798|St. Andreas|UA|49.839|24.035
+Q2919884|Sankt Peter|IL|32.055|34.752
+Q3492345|Kathedrale von Southwell|GB|53.077|-0.954
+Q7915397|Varadharaja Perumal-Tempel|IN|12.819|79.725
+Q3128737|Kloster Havuts Tar|AM|40.123|44.769
+Q1266597|Dupont Circle|US|38.91|-77.043
+Q894634|Botanische Gärten Glasgow|GB|55.88|-4.291
+Q932606|Pedio tou Areos|GR|37.993|23.736
+Q1055993|Cerro Santa Lucía|CL|-33.44|-70.644
+Q639887|Mauerpark|DE|52.544|13.403
+Q663149|Palmengarten Frankfurt|DE|50.124|8.656
+Q3162435|Alexander Garden|RU|59.937|30.309
+Q523126|Landschaftspark Duisburg-Nord|DE|51.48|6.78
+Q648023|Volkspark Friedrichshain|DE|52.527|13.434
+Q3428134|Dinosaur Court|GB|51.417|-0.067
+Q7713211|Alnwick Garden|GB|55.414|-1.7
+Q7731820|The Ellipse|US|38.894|-77.037
+Q1538109|Plaza Murillo|BO|-16.496|-68.134
+Q3406783|Michaelplatz|UA|50.456|30.521
+Q2945649|Altstadt von Guimarães|PT|41.445|-8.291
+Q966780|Medina von Marrakesh|MA|31.631|-7.987
+Q700709|Festung Kufstein|AT|47.581|12.169
+Q2979068|Cliff Palace|US|37.167|-108.473
+Q943873|Torre del Oro|ES|37.383|-5.996
+Q207486|Basilika San Francesco|IT|43.075|12.606
+Q894636|Botanischer Garten Funchal|PT|32.662|-16.896
+Q2118373|Siq|JO|30.323|35.456
+Q2942524|Kathedrale Santa María de Vitoria|ES|42.851|-2.672
+Q15052130|Sabratha|LY|32.805|12.485
+Q2091081|Nationales Kriegerdenkmal|CA|45.424|-75.695
+Q1147948|Komsomolskaja|RU|55.775|37.656
+Q268151|Kroatisches Nationaltheater in Zagreb|HR|45.809|15.97
+Q922422|Warkworth Castle|GB|55.345|-1.612
+Q2942870|Kathedrale von Terrassa|ES|41.562|2.012
+Q284719|Basilica Palladiana|IT|45.547|11.546
+Q152974|Stachus|DE|48.139|11.566
+Q1156586|Riverside Church|US|40.812|-73.963
+Q142917|Mutter Ukraine|UA|50.426|30.563
+Q2454607|Kathedrale von Bradford|GB|53.795|-1.748
+Q2313815|Museu Nacional do Azulejo|PT|38.724|-9.114|m
+Q1377263|Powis Castle|GB|52.65|-3.161
+Q1205237|Ise-Shima-Nationalpark|JP|34.455|136.726
+Q585947|Kathedrale von Laon|FR|49.564|3.625
+Q586142|La Trinité (Paris)|FR|48.877|2.331
+Q71229|Potala-Palast|CN|29.658|91.117
+Q1990013|Botanischer Garten Peters des Großen|RU|59.97|30.327
+Q2834259|Sixty Dome Mosque|BD|22.674|89.742
+Q1742825|Kirche des heiligen Simon und der heiligen Helena (Minsk)|BY|53.897|27.547
+Q216357|Grande Arche|FR|48.893|2.236
+Q3537502|Chennakesava Temple at Somanathapura Mysore|IN|12.276|76.882
+Q963509|Pont Marie|FR|48.853|2.357
+Q248589|Kathedrale St. Michael|RO|46.068|23.57
+Q15040934|Pitalkhora-Höhlen|IN|20.314|74.994
+Q2942496|Kathedrale von Astorga|ES|42.458|-6.057
+Q1507811|Teatro Farnese|IT|44.805|10.326|m
+Q1063209|Osloer Dom|NO|59.912|10.747
+Q781961|One Court Square|US|40.747|-73.944
+Q161988|Schloss Hohenschwangau|DE|47.556|10.736
+Q4635219|Long Lines Building|US|40.717|-74.006
+Q388745|Legionslager Lauriacum|AT|48.217|14.475
+Q2997168|Europäischer Platz|UA|50.452|30.527
+Q1316721|Lytschakiwskyj-Friedhof|UA|49.833|24.056
+Q271639|Bois de Vincennes|FR|48.828|2.433
+Q205325|Zion-Nationalpark|US|37.203|-112.988
+Q666063|National Library of Wales|GB|52.414|-4.069|m
+Q279191|Sagalassos|TR|37.678|30.519
+Q533496|Ketscharis|AM|40.534|44.716
+Q514366|Abtei Pomposa|IT|44.832|12.176
+Q1962312|Nasir al-Mulk-Moschee|IR|29.609|52.548
+Q2441562|Scottish National Portrait Gallery|GB|55.956|-3.194|m
+Q877136|Stift St. Florian|AT|48.207|14.378
+Q210171|Bagh-e Narandschestan|IR|29.608|52.553
+Q1536471|Walker Art Gallery|GB|53.41|-2.98|m
+Q2559128|Staatsmuseum der Künste von Aserbaidschan|AZ|40.363|49.832|m
+Q619588|Pyramiden von Güímar|ES|28.321|-16.414
+Q382575|Mauermuseum|DE|52.508|13.391|m
+Q846583|Naturhistorisches Museum Peking|CN|39.882|116.394|m
+Q3847588|Medina von Tétouan|MA|35.571|-5.367
+Q1265889|Niedergermanischer Limes|DE|51.662|6.454
+Q3361206|Paço Imperial|BR|-22.904|-43.174
+Q863932|Königliches Schloss Oslo|NO|59.917|10.727
+Q29157|Vor Frelsers Kirke|DK|55.673|12.594
+Q648165|Hackescher Markt|DE|52.523|13.403
+Q1229016|Mariinski-Palast|RU|59.931|30.309
+Q844694|Burg Karak|JO|31.181|35.701
+Q104314|Musée maritime, fluvial et portuaire de Rouen|FR|49.445|1.061|m
+Q612065|Oude Kerk (Delft)|NL|52.013|4.355
+Q936830|Heiligtum der Göttlichen Barmherzigkeit|PL|50.02|19.938
+Q1048376|Vodno|MK|41.965|21.394
+Q1146222|Scafell Pike|GB|54.454|-3.212
+Q43018|Tempel der Artemis in Ephesos|TR|37.95|27.364
+Q705557|Art Gallery of South Australia|AU|-34.921|138.604|m
+Q520753|Kathedrale Sweta Nedelja|BG|42.697|23.322
+Q775487|Mariä-Entschlafens-Kathedrale|RU|56.127|40.409
+Q312220|Kathedrale zu Zagreb|HR|45.814|15.98
+Q211250|Teatro Real|ES|40.418|-3.71
+Q648932|Talyllyn Railway|GB|52.584|-4.089|m
+Q692381|Het Loo|NL|52.234|5.946
+Q209626|Bois de Boulogne|FR|48.865|2.251
+Q531752|CenterPoint Energy Plaza|US|29.757|-95.368
+Q591086|Serpentine Galleries|GB|51.505|-0.175|m
+Q3116957|Gros Horloge|FR|49.442|1.091
+Q1470975|Liverpool Metropolitan Cathedral|GB|53.405|-2.969
+Q1533416|Museo Civico di Storia Naturale di Milano|IT|45.473|9.203
+Q478695|Germanisches Nationalmuseum|DE|49.448|11.076|m
+Q740066|Kinderdijk|NL|51.883|4.633
+Q71719|Hollywood Walk of Fame|US|34.101|-118.345
+Q528079|Tian Tan Buddha|CN|22.254|113.905
+Q671384|Statens Museum for Kunst|DK|55.689|12.579|m
+Q391229|Kathedrale von Tournai|BE|50.606|3.389
+Q660001|Hermannsfeste|EE|59.376|28.201
+Q130815|Verkündigungsbasilika|IL|32.702|35.298
+Q1143296|Masjid Jamek Sultan Abdul Samad|MY|3.149|101.696
+Q205558|Zipser Burg|SK|49.001|20.768
+Q322183|Rigaer Schloss|LV|56.951|24.101
+Q526047|St. Aposteln|DE|50.937|6.945
+Q1328348|Elevador Lacerda|BR|-12.974|-38.513
+Q2166318|Walk of Game|US|37.784|-122.403
+Q4343088|Bohdan-Chmelnyzkyj-Denkmal|UA|50.454|30.517
+Q758949|Audley End House|GB|52.021|0.221|m
+Q211480|Smallest House in Great Britain|GB|53.282|-3.829|m
+Q1151210|Historisches Museum Shaanxi|CN|34.225|108.951|m
+Q1434569|Flygvapenmuseum|SE|58.41|15.524|m
+Q1572552|Ham House|GB|51.444|-0.314|m
+Q3107709|Musée de Picardie|FR|49.891|2.295|m
+Q17535638|Blickling Hall|GB|52.812|1.232|m
+Q490825|Evergreen Aviation & Space Museum|US|45.204|-123.143|m
+Q1331646|Archäologisches Museum für die Mittelmeerländer und den Nahen Osten|SE|59.329|18.067|m
+Q3135924|Saraswathi Mahal Library|IN|10.791|79.136|m
+Q5370414|National Museum of Vietnamese History|VN|21.025|105.86|m
+Q18169481|Micropia|NL|52.367|4.913|m
+Q538969|Venta Belgarum|GB|51.063|-1.317
+Q1632423|Wallingford Castle|GB|51.603|-1.122
+Q2320318|St. Lorenz (Kempten)|DE|47.728|10.312
+Q2662246|Silberrollen von Ketef Hinnom|IL|31.769|35.225
+Q3517516|Tempel des Augustus und der Livia|FR|45.526|4.874
+Q2969165|Dunbar Castle|GB|56.006|-2.516
+Q450982|Leineschloss|DE|52.371|9.734
+Q875568|Schloss Friedenstein|DE|50.946|10.704
+Q692117|Palais Coburg|AT|48.206|16.377
+Q1798216|Palau de la Virreina|ES|41.382|2.172
+Q1581390|Martinsmünster|FR|48.077|7.358
+Q1573962|Kathedrale von Portsmouth|GB|50.791|-1.104
+Q1389|St. Cäcilien|DE|50.935|6.952
+Q4965928|Brick-Lane-Moschee|GB|51.519|-0.072
+Q2991647|Kloster Makaravank|AM|40.973|45.127
+Q3091701|Théâtre du Capitole Toulouse|FR|43.604|1.444
+Q429540|Victoria Park|GB|51.537|-0.038
+Q1190346|Fort Tryon Park|US|40.861|-73.933
+Q894579|Boston Public Garden|US|42.354|-71.07
+Q1068032|Chinese Garden of Friendship|AU|-33.877|151.203
+Q623260|Square des Batignolles|FR|48.888|2.316
+Q1384208|Exotischer Garten von Monaco|MC|43.731|7.414
+Q1453189|Finsbury Park|GB|51.571|-0.101
+Q2619332|Botanischer Garten der Jagiellonen-Universität|PL|50.063|19.958
+Q2713406|Jardín del Turia|ES|39.48|-0.386
+Q3044487|Seattle Center|US|47.623|-122.353
+Q3134741|Ujazdowski-Park|PL|52.222|21.026
+Q6332465|KLCC Park|MY|3.156|101.715
+Q1310674|Tompkins Square Park|US|40.726|-73.981
+Q2994456|Askolds Grab (Park)|UA|50.444|30.551
+Q1854781|Wöhrmannscher Garten|LV|56.951|24.119
+Q3633776|Cubbon Park|IN|12.975|77.593
+Q5533865|Gençlik Parkı|TR|39.937|32.851
+Q1543570|Grassmarket|GB|55.947|-3.196
+Q2915521|Nathan Phillips Square|CA|43.652|-79.384
+Q127212|Berkeley Square|GB|51.51|-0.146
+Q2132674|Rathausplatz (Wien)|AT|48.21|16.359
+Q3331620|Sant Sebastià|ES|41.373|2.19
+Q23818211|Industrielandschaft Blaenavon|GB|51.77|-3.092
+Q15924669|Hierapolis-Pamukkale|TR|37.924|29.123
+Q1327563|Elektrosawodskaja|RU|55.782|37.705
+Q2250035|Luthergedenkstätten in Eisleben und Wittenberg|DE|51.865|12.653
+Q2287080|Three Towers of San Marino|SM|43.935|12.45
+Q1142134|Vauxhall Bridge|GB|51.487|-0.127
+Q15042373|Catedral metropolitana de Santiago|CL|-33.438|-70.652
+Q614652|Kunsthalle Basel|CH|47.554|7.591|m
+Q1356352|Victoria Memorial|IN|22.545|88.343
+Q2690025|Tell Qasile|IL|32.101|34.794
+Q1776168|Kloster São Vicente de Fora|PT|38.715|-9.128
+Q34562|Kathedrale Santa María de los Remedios|ES|28.489|-16.316
+Q931371|Großmeisterpalast|GR|36.446|28.224
+Q1321526|Kloster von Pedralbes|ES|41.396|2.112
+Q1140634|Puerta de Alcalá|ES|40.42|-3.689
+Q648226|Schloss Kalmar|SE|56.658|16.355
+Q2969121|Deganwy Castle|GB|53.298|-3.829
+Q1601986|Mutter-Heimat-Statue|RU|48.742|44.537
+Q1568304|Macau Tower|CN|22.18|113.537
+Q934922|Tintagel Castle|GB|50.668|-4.761
+Q639876|Durlach|DE|49.0|8.467
+Q975925|Notre-Dame de la Garde|FR|43.284|5.371
+Q52501|Ponte della Costituzione|IT|45.439|12.319
+Q257473|Ginkaku-ji|JP|35.027|135.798
+Q3347158|Kantajew Temple|BD|25.791|88.667
+Q56240051|Achilleion|GR|39.562|19.904
+Q9276|Aapravasi Ghat|MU|-20.159|57.503
+Q1574587|König-Abdullah-Moschee|JO|31.962|35.913
+Q2419298|Tomb of Eve|SA|21.492|39.19
+Q1501534|Ishak-Pascha-Palast|TR|39.521|44.129
+Q631871|ArcelorMittal Orbit|GB|51.538|-0.013
+Q9386678|Mariborski Grad|SI|46.561|15.649
+Q1017532|Bushy Park|GB|51.413|-0.338
+Q3034795|Botanischer Garten Ljubljana|SI|46.04|14.514
+Q2636724|Alamo|US|29.426|-98.486
+Q542070|San Pietro in Vincoli|IT|41.894|12.493
+Q1850614|Universitätsplatz|RO|44.435|26.102
+Q1667897|Schloss und Museum in Bielsko-Biała|PL|49.822|19.045|m
+Q1276582|Parque Tres de Febrero|AR|-34.573|-58.415
+Q467763|Klassisches Weimar|DE|50.983|11.317
+Q1259626|Chasnat al-Firʿaun|JO|30.322|35.452
+Q471329|City-Hochhaus Leipzig|DE|51.337|12.379
+Q810122|Basilika St. Antonius|TR|41.032|28.977
+Q764804|Kenwood House|GB|51.571|-0.168|m
+Q1113843|Biblioteca Malatestiana|IT|44.139|12.244|m
+Q283254|Abtei Fontevraud|FR|47.181|0.052
+Q677383|Neues Palais|DE|52.401|13.016
+Q2099121|Plaza Independencia (Montevideo)|UY|-34.907|-56.2
+Q382500|Newski-Prospekt|RU|59.937|30.315
+Q2034292|Palais Czernin|CZ|50.089|14.39
+Q1186076|Demokratiedenkmal|TH|13.757|100.502
+Q1144279|Küstentempel|IN|12.616|80.199
+Q144945|Stiftskirche St. Gallen|CH|47.423|9.377
+Q1137629|Goðafoss|IS|65.683|-17.55
+Q1736197|Kathedrale von Montpellier|FR|43.613|3.874
+Q11704302|Tempel von Kalabscha|EG|23.961|32.867
+Q956163|Kirche St. Cyrill und Method|CZ|50.076|14.417
+Q5117018|Church of Sacramento|ES|40.415|-3.712
+Q7698713|Asklepiostempel von Epidauros|GR|37.599|23.074
+Q372376|Haus des Terrors|HU|47.507|19.065|m
+Q562230|USS Yorktown|US|32.791|-79.909|m
+Q182945|Königin-Emma-Brücke|CW|12.106|-68.935
+Q1258082|Galeriusbogen|GR|40.632|22.952
+Q667674|Si-o-se Pol|IR|32.645|51.668
+Q113389|Schloss Azay-le-Rideau|FR|47.259|0.466
+Q10478622|Döbelns park|SE|63.823|20.271
+Q3079894|Guardian Building|US|42.33|-83.046
+Q2469048|Brecon Cathedral|GB|51.951|-3.392
+Q867647|Cittadella|MT|36.046|14.239
+Q574702|Heiliggeistkirche|DE|49.412|8.71
+Q532440|Sundarbans-Nationalpark|IN|21.75|88.75
+Q2429499|Kontraktowa-Platz|UA|50.464|30.518
+Q1511206|Gergetier Dreifaltigkeitskirche|GE|42.662|44.62
+Q2568412|Museo de América|ES|40.438|-3.722|m
+Q694424|Schweriner Dom|DE|53.629|11.414
+Q648705|Naqsch-e Rostam|IR|29.989|52.875
+Q1897266|Martinitoren|NL|53.219|6.568
+Q1256223|Gur-Emir-Mausoleum|UZ|39.648|66.969
+Q669544|Kathedrale Notre-Dame|CH|46.523|6.636
+Q939288|Museu de les Ciències Príncipe Felipe|ES|39.456|-0.351|m
+Q598352|St. Maria im Kapitol|DE|50.935|6.959
+Q2390721|Dschuma-Dschami-Moschee|RU|45.196|33.377
+Q3394795|Floriansbasilika|PL|50.068|19.943
+Q1145261|Superga|IT|45.081|7.767
+Q779868|Amphitheater von Durrës|AL|41.312|19.445
+Q13053205|Katoghike-Kirche|AM|40.184|44.519
+Q393841|Tote Städte|SY|36.334|36.844
+Q867719|Cité de l’Automobile – Musée National – Collection Schlumpf|FR|47.761|7.329|m
+Q2968752|Château de Caen|FR|49.186|-0.363
+Q2166466|Sujumbike-Turm|RU|55.8|49.105
+Q828417|Altstadt von Rauma|FI|61.128|21.513
+Q312818|Skopus|IL|31.793|35.244
+Q1823915|Liebfrauenbasilika (Tongeren)|BE|50.781|5.465
+Q60218|Palast von Zakros|GR|35.098|26.261
+Q1321874|National Museum Cardiff|GB|51.486|-3.177|m
+Q3075489|Fondation Louis-Vuitton|FR|48.877|2.263|m
+Q2580424|Creswell Crags|GB|53.261|-1.198
+Q3303084|Kirjat-Jearim|IL|31.809|35.104
+Q3909051|Arkadengänge von Bologna|IT|44.491|11.333
+Q15055388|Museo Nazionale Etrusco di Villa Giulia|IT|41.919|12.476|m
+Q548614|Anio Vetus|IT|41.898|12.509
+Q672056|Kōtoku-in|JP|35.317|139.536
+Q472082|Holy Trinity Church|GB|52.186|-1.707
+Q3063375|Theatro da Paz|BR|-1.453|-48.494
+Q2002512|Petrie Museum of Egyptian Archaeology|GB|51.524|-0.133|m
+Q1781364|Revolutionsmuseum|CU|23.142|-82.357|m
+Q1907146|Masjid Sultan|SG|1.302|103.859
+Q2561983|Capela dos Ossos|PT|38.569|-7.908
+Q1122206|Salt-Lake-Tempel|US|40.77|-111.892
+Q1504212|Haus an der Uferstraße|RU|55.744|37.613
+Q687799|Kathedrale von Guildford|GB|51.241|-0.59
+Q428129|Kathedrale Notre Dame von Saigon|VN|10.78|106.699
+Q680161|Nebo|JO|31.768|35.726
+Q168713|Aurora|RU|59.956|30.338
+Q922690|Elgin Cathedral|GB|57.651|-3.306
+Q336246|Torre Glòries|ES|41.404|2.189
+Q156457|Burg Hohenzollern|DE|48.324|8.967
+Q2781524|Igreja de Santo Ildefonso|PT|41.146|-8.607
+Q2886950|Basílica de Nossa Senhora Aparecida|BR|-22.85|-45.234
+Q904825|Deák Ferenc tér|HU|47.498|19.055
+Q2099125|Plaza del Callao|ES|40.42|-3.706
+Q1051928|Kröller-Müller Museum|NL|52.096|5.817
+Q1318766|Itimad-ud-Daula-Mausoleum|IN|27.192|78.031
+Q190494|Zentralfriedhof Friedrichsfelde|DE|52.516|13.511
+Q1589963|abteikirche von St-Ouen (Rouen)|FR|49.443|1.1
+Q1807096|Praça Marquês de Pombal|PT|38.725|-9.15
+Q1971757|Burg von Silves|PT|37.191|-8.438
+Q261707|Castell de Bellver|ES|39.564|2.619
+Q16988858|The Kelpies|GB|56.019|-3.755
+Q2588520|Bannerghatta-Nationalpark|IN|12.801|77.576
+Q930276|Lombard Street|US|37.802|-122.419
+Q1137657|Great-Basin-Nationalpark|US|39.006|-114.22
+Q1441598|Osterley Park|GB|51.489|-0.352|m
+Q589056|Ravenstein|NL|51.797|5.652
+Q2049047|Burg Bled|SI|46.37|14.101
+Q1992004|Göteborgs konstmuseum|SE|57.696|11.981|m
+Q752318|Wallfahrtskirche St. Johann Nepomuk (Zelená Hora)|CZ|49.58|15.942
+Q158526|Titano|SM|43.928|12.452
+Q980794|Baumanskaja|RU|55.772|37.679
+Q1049348|Kathedrale von Auch|FR|43.646|0.586
+Q1405465|USS Alabama|US|30.682|-88.015|m
+Q376699|Schloss Pierrefonds|FR|49.347|2.98
+Q611345|Heilige Stätten und Pilgerstraßen in den Kii-Bergen|JP|33.837|135.776
+Q843722|Kathedrale von Lecce|IT|40.352|18.169
+Q1763642|San Zeno Maggiore|IT|45.443|10.979
+Q1190806|Uniwersitet|RU|55.693|37.535
+Q42805960|Sorawar-Kirche|AM|40.186|44.51
+Q322921|Kamppi-Kapelle|FI|60.169|24.936
+Q2942263|Wrexham Cathedral|GB|53.047|-2.999
+Q2917041|National Museum of Anthropology|ES|40.408|-3.689|m
+Q2942599|Neuer Dom in Brescia|IT|45.539|10.222
+Q206220|Zitadelle des Karim Khan|IR|29.617|52.545
+Q1549852|San Anton Palace|MT|35.896|14.447
+Q700043|Wittenbergplatz|DE|52.502|13.343
+Q1256221|Neues Tor|IL|31.779|35.226
+Q798615|Katschaniwka|UA|50.837|32.656
+Q321229|Holstentor|DE|53.866|10.68
+Q28416|Hospicio Cabañas|MX|20.677|-103.337
+Q688899|Schloss Biebrich|DE|50.038|8.234
+Q2066117|Tianyige-Bibliothek|CN|29.874|121.536
+Q1265998|Kathedrale Hl. Michael|RS|44.818|20.452
+Q1418136|Finnisches Nationalmuseum|FI|60.175|24.932|m
+Q317091|Schloss Bellevue|DE|52.517|13.353
+Q1368798|SEG Plaza|CN|22.544|114.082
+Q3114981|Great Mosque of Monastir|TN|35.776|10.834
+Q269654|Kathedrale St. Michael und St. Gudula|BE|50.848|4.36
+Q1207208|Friedenspark Hiroshima|JP|34.393|132.452
+Q840246|National Tramway Museum|GB|53.089|-1.486|m
+Q203797|Schloss Eggenberg|AT|47.074|15.391
+Q59483|Mercury City Tower|RU|55.751|37.539
+Q238623|Mykerinos-Pyramide|EG|29.973|31.128
+Q757273|Utah Beach|FR|49.416|-1.175
+Q584756|Hamburger Bahnhof – Nationalgalerie der Gegenwart|DE|52.528|13.372|m
+Q509884|Australian National Botanic Gardens|AU|-35.279|149.109
+Q1509747|Tour First|FR|48.889|2.252
+Q705453|Hamburgische Staatsoper|DE|53.557|9.989
+Q705551|Art Gallery of New South Wales|AU|-33.869|151.217|m
+Q595329|Phaselis|TR|36.523|30.549
+Q3042478|Belogradchik Rocks|BG|43.621|22.685
+Q1366027|Mitla|MX|16.926|-96.359
+Q944217|Preah Khan|KH|13.462|103.872
+Q1683522|Jarkon-Afek-Nationalpark|IL|32.1|34.81
+Q142819|Priene|TR|37.66|27.298
+Q433634|Felsbildkunst von Alta|NO|69.947|23.188
+Q1573417|St.-Pauls-Kathedrale|BE|50.64|5.572
+Q1131589|Wereldmuseum Amsterdam|NL|52.362|4.921|m
+Q3664670|Historische Zentren von Berat und Gjirokastra|AL|40.074|20.141
+Q2920095|Handel Hendrix House|GB|51.513|-0.146|m
+Q599132|Bunratty Castle|IE|52.697|-8.812
+Q966924|Klow-Palast|UA|50.442|30.533
+Q645105|Euphrasius-Basilika|HR|45.229|13.594
+Q459416|Militärhistorisches Museum der Bundeswehr|DE|51.078|13.76|m
+Q2082248|Pjatnyzka-Kirche|UA|51.492|31.301
+Q746983|Dunnottar Castle|GB|56.946|-2.197
+Q2014458|Dunfermline Palace|GB|56.069|-3.465
+Q647958|Ironbridge-Schlucht|GB|52.626|-2.473
+Q4243|Grabmal von Scheich Safī ad-Dīn|IR|38.249|48.291
+Q327983|Schloss Caserta|IT|41.073|14.327
+Q1131807|Parque del Retiro|ES|40.415|-3.684
+Q374459|Technik Museum Sinsheim|DE|49.239|8.897|m
+Q2576211|Dom von Piacenza|IT|45.05|9.697
+Q1552366|Hohkönigsburg|FR|48.249|7.344
+Q122026|Zeche Zollverein|DE|51.486|7.044
+Q622719|Aqarquf|IQ|33.354|44.202
+Q1200884|Inokashira-Park|JP|35.698|139.571
+Q1304121|Rüstkammer des Moskauer Kremls|RU|55.75|37.613
+Q20645774|Öldscheitü-Mausoleum|IR|36.434|48.796
+Q810104|Basilika Santa Chiara|IT|40.847|14.253
+Q810129|Basilika der Muttergottes von Licheń|PL|52.323|18.358
+Q706761|Mengjia Longshan-Tempel|TW|25.037|121.5
+Q3563129|Vorotnavank|AM|39.496|46.121
+Q49133|Museum of Fine Arts Boston|US|42.339|-71.094|m
+Q1581356|St-Jean de Montmartre|FR|48.884|2.338
+Q510324|Philadelphia Museum of Art|US|39.966|-75.181|m
+Q61750|Tiwanaku|BO|-16.555|-68.673
+Q1579525|Sankt-Hripsime-Kirche|AM|40.167|44.31
+Q732115|Montserrat|ES|41.605|1.812
+Q257481|Mariä-Empfängnis-Dom|AT|48.3|14.286
+Q1957722|Schah Tscheragh|IR|29.61|52.543
+Q696762|Hohenzollernbrücke|DE|50.941|6.966
+Q2196869|Kathedrale des Erlösers in seiner Offenbarung von Saragossa|ES|41.655|-0.876
+Q1419555|Nationalgalerie Prag|CZ|50.101|14.432|m
+Q281900|Sankt Petersburger Moschee|RU|59.955|30.324
+Q1395431|Jardin Majorelle|MA|31.642|-8.003
+Q5758629|Kathedrale von Mérida|MX|20.967|-89.623
+Q2627072|Lindisfarne Castle|GB|55.669|-1.785
+Q37319|Multnomah Falls|US|45.576|-122.115
+Q16566|Tschehel Sotun|IR|32.657|51.672
+Q1144734|Genting Highlands|MY|3.424|101.793
+Q659158|Rosa-Luxemburg-Platz|DE|52.527|13.411
+Q2557858|Kathedrale von Pistoia|IT|43.933|10.918
+Q2294135|Teatro Giuseppe Verdi|IT|45.651|13.769
+Q351|Yellowstone-Nationalpark|US|44.6|-110.5
+Q670791|Bourtange|NL|53.007|7.192
+Q3397534|Ynys Gored Goch|GB|53.219|-4.181
+Q1810918|Schloss Malmö|SE|55.605|12.988
+Q1470046|Kingkey 100|CN|22.546|114.102
+Q2177200|Dumbarton Castle|GB|55.936|-4.563
+Q156675|Wieskirche|DE|47.681|10.9
+Q45690|Dambulla-Höhlentempel|LK|7.857|80.648
+Q1586486|Kathedrale von Besançon|FR|47.234|6.031
+Q867072|Fundació Joan Miró|ES|41.369|2.16|m
+Q1738764|Kenilworth Castle|GB|52.347|-1.591
+Q188698|Kīlauea|US|19.421|-155.287
+Q10769129|Zitadelle von Huế|VN|16.469|107.578
+Q2343754|Quart-Türme|ES|39.476|-0.384
+Q16902563|Wardananz Hraparak|AM|40.785|43.842
+Q15224|Säntis|CH|47.249|9.343
+Q83397|Schweizerischer Nationalpark|CH|46.7|10.095
+Q2170996|Royal Arsenal|GB|51.491|0.07|m
+Q6026101|Zitadelle von Gaziantep|TR|37.066|37.383
+Q616238|FC Barcelona Museum|ES|41.38|2.121|m
+Q933384|Wiedervereinigungspalast|VN|10.777|106.695
+Q789081|Baksei Chamkrong|KH|13.425|103.858
+Q420618|Königlicher Palast|KH|11.564|104.931
+Q4294007|Kalon-Minarett|UZ|39.776|64.415
+Q17095302|Saint Cyril's Monastery|UA|50.483|30.472
+Q12399328|Ruins of San Domingos Convent|ES|42.431|-8.647
+Q2275983|Eryx|IT|38.041|12.588
+Q1143416|Hot-Springs-Nationalpark|US|34.514|-93.054
+Q735914|Jokhang|CN|29.653|91.132
+Q3531107|Tomb of the Unknown Soldier|US|38.876|-77.072
+Q724929|Burg Fougères|FR|48.354|-1.209
+Q65926775|Vysotsky|RU|56.836|60.615
+Q540062|Festung Louisbourg|CA|45.892|-59.985
+Q475971|Putney Bridge|GB|51.467|-0.213
+Q1143655|Dry-Tortugas-Nationalpark|US|24.629|-82.873
+Q1785858|Thomaskirche|FR|48.58|7.745
+Q1354756|Kathedrale von Cefalù|IT|38.04|14.023
+Q150066|Pinacoteca di Brera|IT|45.472|9.188|m
+Q1952033|Pennsylvania Academy of the Fine Arts|US|39.955|-75.164|m
+Q177008|Heldendenkmal der Roten Armee|AT|48.198|16.376
+Q282839|Ohr des Dionysios|IT|37.076|15.276
+Q2472423|Postplatz|UA|50.459|30.525
+Q573257|Bahnhistorischer Park Budapest|HU|47.542|19.098|m
+Q201935|Dom von Oulu|FI|65.015|25.476
+Q3356148|Kulturhistorisk Museum|NO|59.917|10.736|m
+Q2363343|Kathedrale von Wakefield|GB|53.683|-1.497
+Q239304|Crater-Lake-Nationalpark|US|42.912|-122.148
+Q2268666|Wenzelsdom|CZ|49.598|17.262
+Q2890127|Museu de la Xocolata|ES|41.387|2.182|m
+Q603535|St.-Matthäus-Apostel-Kathedrale|US|38.906|-77.04
+Q1477699|Wat Bowonniwet|TH|13.76|100.5
+Q1770409|Shakespeare's Birthplace|GB|52.194|-1.708|m
+Q321697|Monument der Chuch'e-Ideologie|KP|39.018|125.764
+Q125157|Queensboro Bridge|US|40.757|-73.955
+Q79154|Kathedrale des Heiligen Geistes|TR|41.045|28.986
+Q1231781|Ekatontapyliani|GR|37.085|25.152
+Q118256|Festung Spielberg|CZ|49.194|16.599
+Q916120|Margaretenbrücke|HU|47.515|19.044
+Q449031|Burg Vischering|DE|51.776|7.443
+Q208811|Panathinaiko-Stadion|GR|37.968|23.741
+Q831148|Botanischer Garten Buenos Aires|AR|-34.583|-58.419
+Q1992203|Dianatempel (Nîmes)|FR|43.84|4.349
+Q1389520|Monumento a la Revolución|MX|19.436|-99.155
+Q874573|Chau Say Tevoda|KH|13.445|103.878
+Q958758|Villa La Petraia|IT|43.819|11.235|m
+Q1949325|Moskauer Hochschule für Malerei, Bildhauerei und Architektur|RU|55.764|37.635
+Q4292335|Zal Khan Mosque|AM|40.181|44.517
+Q773979|Kloster Neu-Jerusalem|RU|55.922|36.845
+Q308926|Antelope Canyon|US|36.858|-111.372
+Q1583842|Emerita Augusta|ES|38.917|-6.333
+Q614836|Carlisle Castle|GB|54.897|-2.942
+Q1482013|Wasserburg Trakai|LT|54.653|24.933
+Q1201549|Detroit Institute of Arts|US|42.359|-83.065|m
+Q2382948|Kloster Achtala|AM|41.151|44.764
+Q599462|Termessos|TR|36.983|30.464
+Q6819812|Merlion Park|SG|1.287|103.855
+Q57803|Tantallon Castle|GB|56.056|-2.651
+Q1181004|Dealey Plaza|US|32.779|-96.809
+Q2037732|Basilica of Our Lady of Mercy|ES|41.38|2.18
+Q4819492|Auckland Art Gallery|NZ|-36.851|174.766|m
+Q1949129|Opernhaus Ho-Chi-Minh-Stadt|VN|10.776|106.703
+Q170610|Edifício Itália|BR|-23.545|-46.644
+Q7589429|St. Kasimir|PL|52.253|21.009
+Q1726347|Parc floral de Paris|FR|48.839|2.442
+Q735438|Unvollendeter Obelisk von Assuan|EG|24.077|32.895
+Q25094151|Mochlos islet|GR|35.187|25.907
+Q17526711|Karl-Marx-Grab|GB|51.566|-0.144
+Q279402|Braunschweiger Dom|DE|52.264|10.524
+Q190779|Zentralstadion|RU|56.832|60.574
+Q2502709|National History Museum of Los Angeles County|US|34.017|-118.289|m
+Q937290|St. Anna|LT|54.683|25.293
+Q1992190|Georgskirche (Drohobytsch)|UA|49.348|23.499
+Q696891|Mikasa|JP|35.285|139.674|m
+Q1071570|Sant’Ambrogio|IT|45.462|9.176
+Q535443|Hauptkirche St. Petri|DE|53.55|9.996
+Q158324|St. Michael|DE|52.153|9.944
+Q42258|Mirante do Vale|BR|-23.542|-46.635
+Q671358|Didyma|TR|37.385|27.256
+Q894646|Botanischer Garten Hanbury|IT|43.783|7.554
+Q839142|Felskirche auf dem Gellért-Hügel|HU|47.485|19.052
+Q642366|Kloster Bodbe|GE|41.607|45.933
+Q678082|Herzog Anton Ulrich-Museum|DE|52.264|10.533|m
+Q679590|Bromo|ID|-7.943|112.954
+Q321291|Main Tower|DE|50.112|8.672
+Q177174|Isländisches Phallusmuseum|IS|64.148|-21.936|m
+Q1325973|Tlos|TR|36.554|29.421
+Q1132704|Kathedrale von Chelmsford|GB|51.735|0.472
+Q811389|Bauhaus-Archiv|DE|52.506|13.354|m
+Q8049393|Yarmouth Castle|GB|50.707|-1.5
+Q1461939|Gran Teatro de La Habana|CU|23.137|-82.36
+Q692723|Yonghe-Tempel|CN|39.947|116.411
+Q381449|St. Vinzenz|PL|51.113|17.038
+Q782719|Old Sarum|GB|51.093|-1.805
+Q252417|North of England Open Air Museum|GB|54.882|-1.658|m
+Q289175|Sri Dalada Maligawa|LK|7.294|80.641
+Q539538|Beeston Castle|GB|53.129|-2.693
+Q225459|Königsberger Dom|RU|54.706|20.512
+Q3078443|Festung von Prizren|XK|42.209|20.746
+Q196982|Zeugma-Mosaik-Museum|TR|37.075|37.386|m
+Q572801|Mount Washington|US|44.271|-71.303
+Q144900|National Postal Museum|US|38.898|-77.008|m
+Q4845346|Nationales Maritimes Museum|PL|54.351|18.659|m
+Q2455550|Serrano-Türme|ES|39.479|-0.376
+Q866154|Bischofsburg Haapsalu|EE|58.947|23.539
+Q1540236|Gournia|GR|35.109|25.793
+Q17640073|Tour Trinity|FR|48.893|2.241
+Q1144576|Kleine Hagia Sophia|TR|41.003|28.972
+Q775644|Rubenshuis|BE|51.217|4.409|m
+Q16990|Ätna|IT|37.751|14.993
+Q1576016|Potocki-Palast|UA|49.838|24.027
+Q1067909|Chartwell|GB|51.244|0.082|m
+Q961993|Freiheitsplatz|UA|50.004|36.234
+Q1319192|Nationales Kunstmuseum von Rumänien|RO|44.44|26.096|m
+Q691813|Wardsia|GE|41.381|43.284
+Q3861073|Tianmenshan|CN|29.053|110.483
+Q645041|Castel dell’Ovo|IT|40.828|14.248
+Q1471477|Königliches Museum der Schönen Künste|BE|51.209|4.394|m
+Q167231|Hildesheimer Dom|DE|52.149|9.947
+Q3183228|Castello Visconteo|IT|45.191|9.159
+Q7425977|Satchari Nationalpark|BD|24.12|91.451
+Q571763|Palacio Barolo|AR|-34.61|-58.386
+Q1760491|Philopapposdenkmal|GR|37.967|23.721
+Q66053233|Kirchen der Architekturschule von Pskow|RU|57.807|28.329
+Q2634943|Sukhumi botanical garden|GE|43.006|41.024
+Q1231948|Populonia|IT|42.989|10.491
+Q217618|Jinsha|CN|30.683|104.011
+Q3345501|Cellular Jail|IN|11.675|92.748|m
+Q932992|Grosvenor Square|GB|51.511|-0.151
+Q1262578|Hadleigh Farm|GB|51.544|0.609
+Q1736222|Kathedrale von Syrakus|IT|37.06|15.293
+Q2696558|Pharos|EG|31.213|29.884
+Q881739|Blarney Castle|IE|51.929|-8.571
+Q672456|Tempel von Skorba|MT|35.921|14.378
+Q1191209|Kathedrale von Angers|FR|47.471|-0.555
+Q2302532|St. Hilarion|CY|35.312|33.281
+Q261932|Hōryū-ji|JP|34.614|135.734
+Q4353553|Statue of Bruce Lee|HK|22.296|114.176
+Q1517833|Ai-Petri|RU|44.451|34.053
+Q2568720|Elagin-Palaswt|RU|59.979|30.27
+Q876619|Plovdiv Regional Ethnographic Museum|BG|42.15|24.753|m
+Q2606479|Kloster Haghartsin|AM|40.802|44.891
+Q1585849|Kidwelly Castle|GB|51.739|-4.306
+Q756621|Las Ventas|ES|40.432|-3.663
+Q477462|Holzkirchen von Kischi Pogost|RU|62.068|35.223
+Q1429003|Nationalmuseum von Bardo|TN|36.809|10.134|m
+Q12367079|Steinbrücke|EE|58.381|26.726
+Q430246|Ta Keo|KH|13.445|103.882
+Q2628596|Palais des Beaux-Arts de Lille|FR|50.631|3.061|m
+Q930891|Jüdisches Museum Griechenlands|GR|37.973|23.733|m
+Q1617812|High Park|CA|43.647|-79.463
+Q1320427|Alnwick Castle|GB|55.416|-1.706
+Q239028|Stoclet Palast|BE|50.835|4.416
+Q704698|Fürstbischöflicher Palais Lüttich|BE|50.646|5.573
+Q1234343|Petőfi-Literaturmuseum|HU|47.492|19.058|m
+Q670595|Verkehrshaus der Schweiz|CH|47.053|8.336|m
+Q699448|Völkerschlachtdenkmal|DE|51.312|12.413
+Q1557760|Liechtensteinisches Landesmuseum|LI|47.138|9.523|m
+Q1274511|Moderna Museet|SE|59.326|18.085|m
+Q3662579|Conisbrough Castle|GB|53.484|-1.226
+Q2351926|Qenko|PE|-13.511|-71.972
+Q21155924|Burg Ogrodzieniec|PL|50.453|19.552
+Q1483542|Runnymede|GB|51.444|-0.565
+Q650007|Kathedrale zum heiligen Kreuze über dem Meer|ES|36.529|-6.295
+Q1070863|Kōfuku-ji|JP|34.683|135.831
+Q3736114|Alan Turing Memorial|GB|53.477|-2.236
+Q904128|Galerius-Palast|RS|43.899|22.186
+Q3543369|Quezon Memorial Circle|PH|14.651|121.049
+Q1190921|Majakowskaja|RU|55.769|37.597
+Q3162366|Vortexgarten Mathildenhöhe|DE|49.875|8.667
+Q1077308|Pingan Finance Center|CN|22.537|114.05
+Q29017001|Nationalmuseum der ägyptischen Zivilisation|EG|30.008|31.248|m
+Q1348158|Piazzale Michelangelo|IT|43.763|11.265
+Q9167763|Kathedrale von Kielce|PL|50.869|20.629
+Q700764|Schloss Ambras|AT|47.257|11.435
+Q946428|Alexander-Newski-Kloster|RU|59.921|30.389
+Q1407535|Venta Icenorum|GB|52.584|1.291
+Q44558|Untergrundstadt Montreal|CA|45.503|-73.572
+Q1143722|Teatre-Museu Dalí|ES|42.268|2.959|m
+Q6672159|Kunstmuseum Cherson|UA|46.63|32.609|m
+Q4022264|Jamia Mosque|HK|22.28|114.152
+Q1048155|Schloss Angers|FR|47.47|-0.56
+Q3350641|Lawachara National Park|BD|24.32|91.784
+Q1139896|Criccieth Castle|GB|52.916|-4.232
+Q167993|Pella|JO|32.45|35.613
+Q1049485|Castle Rising Castle|GB|52.793|0.469
+Q827401|Teatro Colón|AR|-34.601|-58.383
+Q1055749|Baudenkmäler und Gärten der Kaiserstadt Nara|JP|34.676|135.839
+Q368489|Los Angeles City Hall|US|34.054|-118.243
+Q922921|Maho Beach|SX|18.039|-63.12
+Q641398|Kościuszko-Hügel|PL|50.055|19.893
+Q560855|Martinskirche (Landshut)|DE|48.534|12.151
+Q173532|Byblos|LB|34.12|35.647
+Q6974468|Nationalmuseum der Schönen Künste|MD|47.028|28.826|m
+Q1409805|Leidseplein|NL|52.364|4.883
+Q69134|N Seoul Tower|KR|37.551|126.988
+Q4155895|Rosumowskyj-Palast|UA|51.334|32.894
+Q1435468|Parc del Laberint d’Horta|ES|41.44|2.146
+Q2445615|Fünf Rathas|IN|12.609|80.19
+Q2512369|Burg Wenden|LV|57.313|25.27
+Q791665|Awdat-Nationalpark|IL|30.795|34.775
+Q2808698|Museum der Zivilisationen Europas und des Mittelmeers|FR|43.297|5.361|m
+Q1476251|Selimiye-Moschee|CY|35.176|33.364
+Q626963|Isländisches Nationalmuseum|IS|64.142|-21.948|m
+Q165887|Emmaus|PS|31.839|34.989
+Q1109610|Ulica Nowy Świat|PL|52.233|21.019
+Q1636682|Humanistenbibliothek in Schlettstadt|FR|48.26|7.455|m
+Q686544|Donauturm|AT|48.24|16.41
+Q816141|Belorusskaja|RU|55.776|37.584
+Q206170|Zitadelle|HU|47.487|19.046
+Q2660779|Armenian Church of Saint Gregory the Illuminator|SG|1.293|103.849
+Q749556|Jasnaja Poljana|RU|54.075|37.526
+Q198409|Iona Abbey|GB|56.335|-6.391
+Q1581634|Museu de Arte Moderna de São Paulo|BR|-23.588|-46.655|m
+Q3179800|Nationalpark Pantanal Matogrossense|BR|-17.65|-57.433
+Q1113602|St. Peter (Bodrum)|TR|37.032|27.429
+Q2991838|Moika-Palast|RU|59.929|30.299
+Q932746|Ghazi-Kasim-Pascha-Moschee|HU|46.077|18.228
+Q216865|Transamerica Pyramid|US|37.795|-122.403
+Q1025465|Muktinath-Tempel|NP|28.817|83.871
+Q568945|Denkmal für die im Nationalsozialismus verfolgten Homosexuellen|DE|52.513|13.376
+Q165069|Schloss Miramare|IT|45.703|13.712
+Q2054979|Partisanskaja|RU|55.788|37.751
+Q1470842|Schloss Sully-sur-Loire|FR|47.768|2.375
+Q1091054|Japanische Brücke|VN|15.877|108.326
+Q291093|Pont Mirabeau|FR|48.846|2.276
+Q1852803|Missouri Botanical Garden|US|38.614|-90.259
+Q1606585|Karmelitenkloster Stella Maris|IL|32.827|34.97
+Q1545193|St.-Bavo-Kirche|NL|52.381|4.636
+Q645513|Kobayr|AM|41.005|44.635
+Q2004104|Santuario della Madonna di San Luca|IT|44.479|11.298
+Q318084|Beethoven-Haus|DE|50.737|7.101|m
+Q937212|Tor der Morgenröte|LT|54.674|25.289
+Q242803|Yasukuni-Schrein|JP|35.694|139.743
+Q797085|BT Tower|GB|51.522|-0.139
+Q513893|Kathedrale von Teruel|ES|40.344|-1.107
+Q734371|San Bernardino alle Ossa|IT|45.462|9.196
+Q675326|Kunsthaus Bregenz|AT|47.505|9.747|m
+Q206231|Zitadelle von Aleppo|SY|36.199|37.163
+Q1001370|Kolossai|TR|37.836|29.108
+Q1073098|Pont des Invalides|FR|48.864|2.31
+Q3675546|Große Moschee von Diyarbakır|TR|37.912|40.236
+Q752407|Singapore Flyer|SG|1.289|103.863
+Q2387627|Festung Medybisch|UA|49.437|27.412
+Q648629|Burg Nagoya|JP|35.186|136.899
+Q387064|Deutsches Panzermuseum Munster|DE|52.987|10.111|m
+Q379652|Philippi|GR|41.012|24.285
+Q3085127|Mahasthangarh|BD|24.961|89.343
+Q9278|Abu Mena|EG|30.841|29.663
+Q2000542|Michaelsburg|RU|59.94|30.338
+Q883126|Blauwbrug|NL|52.366|4.901
+Q658893|Italica|ES|37.441|-6.045
+Q642979|Felsenkirchen von Lalibela|ET|12.029|39.04
+Q722446|Krak-Hügel|PL|50.038|19.958
+Q974716|Kathedrale von Tarragona|ES|41.119|1.258
+Q1236708|Dom zu Västerås|SE|59.612|16.541
+Q3536413|Udayagiri und Khandagiri|IN|20.263|85.786
+Q2086068|Dolmabahçe Mosque|TR|41.037|28.995
+Q550157|St-Augustin|FR|48.876|2.319
+Q3582929|Pratapgad|IN|17.936|73.578
+Q844111|Basilika Santa Croce|IT|40.355|18.173
+Q4343109|Denkmal für Wladimir den Heiligen|UA|50.456|30.526
+Q2723633|Charles-Dickens-Museum|GB|51.524|-0.116|m
+Q281149|Nationale historische Stätte von San Juan|US|18.468|-66.11
+Q3692546|Frédéric-Chopin-Museum Warschau|PL|52.237|21.023|m
+Q3116396|Botanischer Garten Oslo|NO|59.917|10.77
+Q185362|Katharinenkloster|EG|28.556|33.976
+Q2001493|Ghasantschezoz-Kathedrale|AZ|39.759|46.747
+Q16895556|Museum of Prehistoric Thera|GR|36.416|25.432|m
+Q1638891|St.-Marien-Kathedrale|GB|54.969|-1.62
+Q1355749|Gorham-Höhle|GB|36.121|-5.342
+Q2534058|Nowospasski Kloster|RU|55.732|37.656
+Q1268698|Ponte delle Guglie|IT|45.444|12.326
+Q1780430|Peskenstein|PL|50.244|19.78
+Q140869527|Schokland|NL|52.639|5.772
+Q115035|Staatliches Opern- und Ballett-Theater Perm|RU|58.016|56.246
+Q510279|Burgen von Bellinzona|CH|46.193|9.022
+Q519072|St. Mary’s Cathedral|GB|55.956|-3.188
+Q1704545|Platz der drei Gewalten|BR|-15.801|-47.861
+Q56004|Abtei Corvey|DE|51.779|9.409
+Q589634|Schlesische Friedenskirchen|PL|51.054|16.189
+Q1419157|Kloster Sumela|TR|40.69|39.658
+Q1450786|St.-Gajane-Kirche|AM|40.157|44.292
+Q2004591|Rucker Park|US|40.829|-73.936
+Q4968867|Bristol City Museum & Art Gallery|GB|51.456|-2.605|m
+Q2050553|St.-Johannes-Kathedrale|NL|51.688|5.308
+Q336701|Butchart Gardens|CA|48.565|-123.469
+Q706692|National Taiwan Museum|TW|25.043|121.515
+Q4092754|Große Moskwa-Brücke|RU|55.749|37.624
+Q752721|Carew Castle|GB|51.698|-4.831
+Q1706069|Kathedrale von Guadalajara|MX|20.677|-103.347
+Q2287825|Nomadic|GB|54.606|-5.911|m
+Q2116598|Santa Maria de Ripoll|ES|42.202|2.191
+Q627508|Howerla|UA|48.16|24.5
+Q1265325|Dunblane Cathedral|GB|56.189|-3.965
