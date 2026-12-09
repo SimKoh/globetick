@@ -95,6 +95,7 @@ h3{font-size:17px;margin:20px 0 4px}
 .search:focus,.f:focus{border-color:var(--pe);outline:none}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .seg button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;min-height:40px;font-size:15px;font-weight:600}
+.rk{display:inline-block;min-width:2.4em;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .row .t{flex:1}.row.mine{flex-wrap:wrap}.row.mine .t{flex:1 1 100%}.row.mine .lk{margin-right:auto}.row .t b{display:block;font-weight:600}.row .t small{color:var(--mut);font-size:14px}
@@ -178,7 +179,7 @@ AIRPORTS.split(';').forEach(s=>{const[c,n,iso,la,lo]=s.split(',');PL.push({id:'a
 PARKS.split(';').forEach(s=>{const[n,iso,la,lo]=s.split(',');PL.push({id:'p:'+n,t:'p',name:n,iso,ll:[+lo,+la]})});
 UNESCO.split(';').forEach(s=>{const[n,iso,la,lo]=s.split(',');PL.push({id:'u:'+n,t:'u',name:n,iso,ll:[+lo,+la]})});
 PL.forEach(p=>PI[p.id]=p);
-const TYPE={c:'Stadt',a:'Flughafen',p:'Nationalpark',u:'UNESCO-Welterbe',o:'Ort',k:'Land',t:'Stopp'};
+const TYPE={c:'Stadt',a:'Flughafen',p:'Nationalpark',u:'UNESCO-Welterbe',s:'Sehenswürdigkeit',o:'Ort',k:'Land',t:'Stopp'};
 const MODES={car:'Auto',bike:'Fahrrad',foot:'Zu Fuß',flight:'Flug'};
 
 /* ---------- Helfer ---------- */
@@ -193,14 +194,14 @@ const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/
 const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 const flagUrl=(iso,w)=>`https://flagcdn.com/${w?'w'+w+'/':''}${iso.toLowerCase()}.${w?'png':'svg'}`;
 const okLL=ll=>Array.isArray(ll)&&ll.length===2&&isFinite(ll[0])&&isFinite(ll[1])&&Math.abs(ll[1])<=90&&Math.abs(ll[0])<=360;
-const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuw]:/.test(s);
-const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true},c:{},p:{},r:{},my:[],routes:[]});
+const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuws]:/.test(s);
+const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true},c:{},p:{},r:{},my:[],routes:[]});
 const okReg=k=>/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(k);
-function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0}}
+function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car'),
     nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300))}}
-function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false)},
+function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false),mus:!(d.opt&&d.opt.mus===false)},
   r:d.r&&typeof d.r==='object'?Object.fromEntries(Object.entries(d.r).filter(([k,v])=>okReg(k)&&v===1)):{},c:d.c&&typeof d.c==='object'?d.c:{},p:d.p&&typeof d.p==='object'?d.p:{},my:Array.isArray(d.my)?d.my.map(normP).filter(Boolean):[],routes:Array.isArray(d.routes)?d.routes.map(normR).filter(Boolean):[]}}
 
 let S=blank(),tab='karte',sub='my',q='',onlyV=false,showRoute='';
@@ -313,7 +314,7 @@ map.on('popupopen',e=>{const el=e.popup.getElement();if(el&&!el._wired){el._wire
 function keyPlace(key,v){/* Ort aus Popup übernehmen; liefert Stopp-ID */
   if(key==='cand'){if(!cand)return null;let p=S.my.find(x=>x.name===cand.name&&hav(x.ll,cand.ll)<0.3);if(!p){p=normP({...cand,id:uid(),v:0});S.my.push(p)}if(v!==undefined)p.v=p.v===v?0:v;if(p.v===1&&p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1;return 'm:'+p.id}
   if(key.startsWith('m:')){const p=S.my.find(x=>x.id===key.slice(2));if(p&&v!==undefined){p.v=p.v===v?0:v;if(p.v===1&&p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}return key}
-  if(v===1){if(S.p[key])delete S.p[key];else{S.p[key]=1;const p=PI[key];if(p&&!S.c[p.iso])S.c[p.iso]=1}}
+  if(v===1){if(S.p[key])delete S.p[key];else{S.p[key]=1;const p=PI[key];if(p&&p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}}
   if(v===2){/* Wunschziel für Listen-Orte: als eigener Ort merken */const p=PI[key];if(p){let m=S.my.find(x=>x.name===p.name&&hav(x.ll,p.ll)<0.3);if(!m){m=normP({name:p.name,t:p.t,iso:p.iso,ll:p.ll,v:2});S.my.push(m)}else m.v=m.v===2?0:2}}
   return key}
 
@@ -366,6 +367,18 @@ function applyWH(list){const old=PL.filter(p=>p.t==='u');const all=[],seen={};
   const rest=PL.filter(p=>p.t!=='u');nu.sort((a,b)=>a.name.localeCompare(b.name,'de'));PL.splice(0,PL.length,...rest,...nu);whN=nu.length;
   if(ch)save();else render(tab!=='karte')}
 
+/* ---------- Sehenswürdigkeiten: Rangliste sights.txt aus dem Zweig data-topsights (Wikidata + Fotos auf Wikimedia Commons) ----------
+   Eine Zeile je Ort, nach Rang sortiert: Wikidata-ID|Name|Land|Breite|Länge[|m für reine Museen] */
+let sightN=0;
+const SIGHT_SRC=['https://cdn.jsdelivr.net/gh/SimKoh/globetick@data-topsights/sights.txt','https://raw.githubusercontent.com/SimKoh/globetick/data-topsights/sights.txt'];
+async function loadSights(){let txt='';for(const u of SIGHT_SRC){try{const r=await fetch(u);if(r.ok){txt=await r.text();if(txt.length>1000)break}}catch(e){}txt=''}
+  if(txt){try{localStorage.setItem('globetick_sights',txt)}catch(e){}}else txt=localStorage.getItem('globetick_sights')||'';
+  try{if(!txt)throw 0;
+  const add=[];txt.split('\n').forEach(line=>{const x=line.split('|');if(x.length<5||!/^Q\d+$/.test(x[0]))return;const ll=[+x[4],+x[3]];if(!okLL(ll))return;
+    const p={id:'s:'+x[0],t:'s',name:x[1].slice(0,120),iso:/^[A-Z]{2}$/.test(x[2])?x[2]:'',ll,rk:add.length+1,mus:x[5]==='m'};PI[p.id]=p;add.push(p)});
+  if(!add.length)return;const rest=PL.filter(p=>p.t!=='s');PL.splice(0,PL.length,...rest,...add);sightN=add.length;render(tab!=='karte')}catch(e){}}
+const sightOk=p=>p.t!=='s'||S.opt.mus||!p.mus;
+
 /* ---------- Import: Fotos und Google Timeline ---------- */
 function inRing(x,y,r){let ins=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
 function isoAt(lon,lat){for(const f of countryFeats){if(lon<f.bb[0]||lon>f.bb[2]||lat<f.bb[1]||lat>f.bb[3])continue;
@@ -391,7 +404,7 @@ async function analyze(pts){prog('Länder werden erkannt …');await countriesRe
   prog('Orte werden zusammengefasst …');
   const cl={};pts.filter(p=>p.visit).forEach(p=>{const k=Math.round(p.lat*20)+'|'+Math.round(p.lon*20);const c=cl[k]||(cl[k]={n:0,lat:0,lon:0,name:''});c.n++;c.lat+=p.lat;c.lon+=p.lon;if(!c.name&&p.name)c.name=p.name});
   const clusters=Object.values(cl).map(c=>({ll:[c.lon/c.n,c.lat/c.n],n:c.n,name:c.name}));
-  const RAD={c:15,a:3,p:25,u:3};const hits=new Set();const rest=[];
+  const RAD={c:15,a:3,p:25,u:3,s:0.4};const hits=new Set();const rest=[];
   clusters.forEach(c=>{let hit=false;PL.forEach(p=>{if(hav(p.ll,c.ll)<RAD[p.t]){hits.add(p.id);hit=true}});if(!hit&&!S.my.some(m=>hav(m.ll,c.ll)<3))rest.push(c)});
   rest.sort((a,b)=>b.n-a.n);
   return{isos:[...found].filter(i=>CBY[i]),hits:[...hits],rest}}
@@ -400,7 +413,7 @@ function showImport(r,src){IMP=r;const newC=r.isos.filter(i=>S.c[i]!==1);const n
   const names=a=>a.slice(0,12).join(', ')+(a.length>12?` und ${a.length-12} weitere`:'');
   sh.innerHTML=`<h3>Import: ${esc(src)}</h3><p class="note">${esc(r.info)}</p>
   <label class="sw"><input type="checkbox" id="ixC"${r.isos.length?' checked':' disabled'}><span>${r.isos.length} Länder abhaken<small>${newC.length?'Neu: '+esc(names(newC.map(i=>CBY[i].de))):'Keine neuen Länder'}</small></span></label>
-  <label class="sw"><input type="checkbox" id="ixL"${r.hits.length?' checked':' disabled'}><span>${r.hits.length} Orte aus den Listen abhaken<small>${newL.length?'Neu: '+esc(names(newL.map(id=>PI[id].name))):'Keine neuen Orte aus Städten, Flughäfen, Parks und Welterbe'}</small></span></label>
+  <label class="sw"><input type="checkbox" id="ixL"${r.hits.length?' checked':' disabled'}><span>${r.hits.length} Orte aus den Listen abhaken<small>${newL.length?'Neu: '+esc(names(newL.map(id=>PI[id].name))):'Keine neuen Orte aus Städten, Flughäfen, Parks, Welterbe und Sehenswürdigkeiten'}</small></span></label>
   <label class="sw"><input type="checkbox" id="ixM"${r.rest.length?' checked':' disabled'}><span>${r.rest.length} weitere Orte unter „Meine Orte“ anlegen<small>${r.rest.length?`Die Namen werden online gesucht, das dauert etwa ${Math.ceil(Math.min(r.rest.length,100)*0.4)} Sekunden.${r.rest.length>100?' Übernommen werden die 100 Orte mit den meisten Besuchen oder Fotos.':''}`:'Keine weiteren Orte gefunden'}</small></span></label>
   <div class="actions"><button class="btn pe" data-act="ixApply">Übernehmen</button><button class="btn" data-act="closeSheet">Abbrechen</button></div>`;ov.classList.add('on')}
 async function applyImport(){const r=IMP;if(!r)return;const doC=$('ixC').checked,doL=$('ixL').checked,doM=$('ixM').checked;IMP=null;const prev=JSON.stringify(S);
@@ -463,7 +476,7 @@ const BADGES=[
   ['DACH','Deutschland, Österreich, Schweiz',grp('DE AT CH')],['Iberien','Spanien, Portugal, Andorra',grp('ES PT AD')],['Baltikum','Estland, Lettland, Litauen',grp('EE LV LT')],
   ['Zwergstaaten','Andorra, Liechtenstein, Malta, Monaco, San Marino, Vatikanstadt',grp('AD LI MT MC SM VA')],
   ['Kulturerbe','10 Welterbestätten',()=>[cntT('u'),10]],['Welterbe-Profi','50 Welterbestätten',()=>[cntT('u'),50]],['Naturfreund','10 Nationalparks',()=>[cntT('p'),10]],
-  ['Vielflieger','10 Flughäfen',()=>[cntT('a'),10]],['Städtesammler','25 Städte',()=>[cntT('c'),25]],
+  ['Sightseeing','10 Sehenswürdigkeiten',()=>[cntT('s'),10]],['Weltenbummler','100 Sehenswürdigkeiten',()=>[cntT('s'),100]],['Vielflieger','10 Flughäfen',()=>[cntT('a'),10]],['Städtesammler','25 Städte',()=>[cntT('c'),25]],
   ['Polarkreis','Ein Ort nördlich von 66,5°',k=>[k.N&&k.N.ll[1]>=66.56?1:0,1]],['Zwei Halbkugeln','Nördlich und südlich des Äquators',k=>[(k.hemN?1:0)+(k.hemS?1:0),2]],
   ['Alle vier Viertel','Nord, Süd, Ost und West',k=>[[k.hemN,k.hemS,k.hemE,k.hemW].filter(Boolean).length,4]]];
 function vKpi(){const k=kpis();const reg=S.opt.regions?Object.keys(S.r).length:null;
@@ -488,16 +501,16 @@ function vLand(){const qq=nrm(q);const list=COUNTRIES.filter(c=>!qq||nrm(c.de).i
   const grid=arr=>`<div class="flags">${arr.map(c=>`<button data-flyc="${c.iso}"><img loading="lazy" alt="" src="${flagUrl(c.iso,160)}">${esc(c.de)}</button>`).join('')}</div>`;
   return `<h2>Länder</h2><div class="card">${prog}</div>
   <div class="card"><b>Meine Flaggen · ${mine.length}</b>${mine.length?grid(mine):'<p class="note" style="margin:6px 0 0">Noch keine Länder besucht. Tippe auf der Karte ein Land an oder hake es unten ab.</p>'}${S.opt.wish&&wish.length?`<p style="margin:14px 0 4px;font-weight:600">Wunschziele · ${wish.length}</p>`+grid(wish):''}</div>${vKpi()}${vRegions()}<input class="search" id="q" type="search" placeholder="Land suchen" value="${esc(q)}" aria-label="Land suchen"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur markierte</button></div>${h||'<p class="note">Kein Land gefunden.</p>'}`}
-function vOrte(){const segs=`<div class="seg">${[['my','Meine Orte'],['c','Städte'],['a','Flughäfen'],['p','Nationalparks'],['u','Welterbe']].map(([k,l])=>`<button data-sub="${k}" aria-pressed="${sub===k}">${l}</button>`).join('')}</div>`;
+function vOrte(){const segs=`<div class="seg">${[['my','Meine Orte'],['s','Sehenswürdigkeiten'],['c','Städte'],['a','Flughäfen'],['p','Nationalparks'],['u','Welterbe']].map(([k,l])=>`<button data-sub="${k}" aria-pressed="${sub===k}">${l}</button>`).join('')}</div>`;
   const qq=nrm(q);
   if(sub==='my'){const list=S.my.filter(p=>!qq||nrm(p.name).includes(qq));
     return `<h2>Orte</h2>${segs}<p class="note">Alles, was du über die Suche oder per Tippen auf die Karte gespeichert hast.</p>
-    ${S.my.length?`<input class="search" id="q" type="search" placeholder="Meine Orte durchsuchen" value="${esc(q)}">`+list.map(p=>`<div class="row mine"><div class="t"><b>${esc(p.name)}</b><select class="ty" data-mt="${esc(p.id)}" aria-label="Kategorie">${['c','a','p','u','o'].map(k=>`<option value="${k}"${p.t===k?' selected':''}>${TYPE[k]}</option>`).join('')}</select>${CBY[p.iso]?'<small> · '+esc(CBY[p.iso].de)+'</small>':''}</div><button class="lk" data-fly="m:${esc(p.id)}">Karte</button><button class="tg${p.v===1?' v':''}" data-mv="${esc(p.id)}">Besucht</button><button class="tg${p.v===2?' w':''}" data-mw="${esc(p.id)}">Wunsch</button><button class="mini" data-mdel="${esc(p.id)}" aria-label="Löschen">×</button></div>`).join(''):`<div class="empty">Such oben in der Karte nach einem Ort oder zoom rein und tippe auf die Karte. So speicherst du jeden Ort der Welt.</div>`}`}
-  const all=PL.filter(p=>p.t===sub);const list=all.filter(p=>!qq||nrm(p.name).includes(qq)||nrm((CBY[p.iso]||{}).de).includes(qq)).filter(p=>!onlyV||S.p[p.id]);const v=all.filter(p=>S.p[p.id]).length;
-  const info=sub==='u'?(whN?`${v} von ${whN.toLocaleString('de-DE')} Welterbestätten besucht. Die vollständige Liste kommt von Wikidata.`:`${v} besucht. Weltweit gibt es über 1.200 Welterbestätten. Die vollständige Liste wird gerade geladen oder ist nicht erreichbar, bis dahin siehst du eine Auswahl.`):`${v} besucht. Die Liste ist eine Auswahl bekannter Orte. Fehlt einer, such ihn auf der Karte.`;
+    ${S.my.length?`<input class="search" id="q" type="search" placeholder="Meine Orte durchsuchen" value="${esc(q)}">`+list.map(p=>`<div class="row mine"><div class="t"><b>${esc(p.name)}</b><select class="ty" data-mt="${esc(p.id)}" aria-label="Kategorie">${['c','a','p','u','s','o'].map(k=>`<option value="${k}"${p.t===k?' selected':''}>${TYPE[k]}</option>`).join('')}</select>${CBY[p.iso]?'<small> · '+esc(CBY[p.iso].de)+'</small>':''}</div><button class="lk" data-fly="m:${esc(p.id)}">Karte</button><button class="tg${p.v===1?' v':''}" data-mv="${esc(p.id)}">Besucht</button><button class="tg${p.v===2?' w':''}" data-mw="${esc(p.id)}">Wunsch</button><button class="mini" data-mdel="${esc(p.id)}" aria-label="Löschen">×</button></div>`).join(''):`<div class="empty">Such oben in der Karte nach einem Ort oder zoom rein und tippe auf die Karte. So speicherst du jeden Ort der Welt.</div>`}`}
+  const all=PL.filter(p=>p.t===sub);const list=all.filter(p=>sightOk(p)||S.p[p.id]).filter(p=>!qq||nrm(p.name).includes(qq)||nrm((CBY[p.iso]||{}).de).includes(qq)).filter(p=>!onlyV||S.p[p.id]);const v=all.filter(p=>S.p[p.id]).length;
+  const info=sub==='s'?(sightN?`${v} von ${sightN.toLocaleString('de-DE')} besucht. Die bekanntesten Sehenswürdigkeiten der Welt, sortiert nach Fotos auf Wikimedia Commons und Wikipedia-Artikeln.${S.opt.mus?'':' Museen sind ausgeblendet (Optionen).'}`:'Die Liste wird geladen oder ist gerade nicht erreichbar.'):sub==='u'?(whN?`${v} von ${whN.toLocaleString('de-DE')} Welterbestätten besucht. Die vollständige Liste kommt von Wikidata.`:`${v} besucht. Weltweit gibt es über 1.200 Welterbestätten. Die vollständige Liste wird gerade geladen oder ist nicht erreichbar, bis dahin siehst du eine Auswahl.`):`${v} besucht. Die Liste ist eine Auswahl bekannter Orte. Fehlt einer, such ihn auf der Karte.`;
   return `<h2>Orte</h2>${segs}<p class="note">${info}</p>
   <input class="search" id="q" type="search" placeholder="Name oder Land suchen" value="${esc(q)}"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur besuchte</button></div>
-  ${list.slice(0,250).map(p=>`<div class="row"><div class="t"><b>${esc(p.name)}</b><small>${esc((CBY[p.iso]||{}).de||p.iso)}</small></div><button class="lk" data-fly="${esc(p.id)}">Karte</button><button class="tg${S.p[p.id]?' v':''}" data-lv="${esc(p.id)}">${S.p[p.id]?'Besucht':'Abhaken'}</button></div>`).join('')||'<p class="note">Nichts gefunden.</p>'}${list.length>250?`<p class="note">Die ersten 250 von ${list.length.toLocaleString('de-DE')} Einträgen. Nutze die Suche, z. B. nach einem Land.</p>`:''}`}
+  ${list.slice(0,250).map(p=>`<div class="row"><div class="t"><b>${p.rk?`<span class="rk">${p.rk}</span>`:''}${esc(p.name)}</b><small>${esc((CBY[p.iso]||{}).de||p.iso)}</small></div><button class="lk" data-fly="${esc(p.id)}">Karte</button><button class="tg${S.p[p.id]?' v':''}" data-lv="${esc(p.id)}">${S.p[p.id]?'Besucht':'Abhaken'}</button></div>`).join('')||'<p class="note">Nichts gefunden.</p>'}${list.length>250?`<p class="note">Die ersten 250 von ${list.length.toLocaleString('de-DE')} Einträgen. Nutze die Suche, z. B. nach einem Land.</p>`:''}`}
 function gq(id){const p=resolve(id);return p.ll?p.ll[1].toFixed(5)+','+p.ll[0].toFixed(5):p.name}
 /* Google-Maps-Links: einer pro Abschnitt mit gleichem Verkehrsmittel, höchstens 5 Stopps je Link, Flüge ohne Link */
 const TMODE={car:'driving',bike:'bicycling',foot:'walking'};
@@ -517,7 +530,8 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <label class="sw"><input type="checkbox" id="optFlags"${S.opt.flags?' checked':''}><span>Länder als Flaggen anzeigen<small>Besuchte Länder auf der Karte mit ihrer Flagge füllen statt einfarbig.</small></span></label>
   <label class="sw"><input type="checkbox" id="optWish"${S.opt.wish?' checked':''}><span>Wunschländer per Klick auswählen<small>Antippen eines Landes wechselt dann zwischen besucht, Wunschziel und nicht markiert. Wunschländer erscheinen gelb auf der Karte und in der Länderübersicht.</small></span></label>
   <label class="sw"><input type="checkbox" id="optReg"${S.opt.regions?' checked':''}><span>Bundesstaaten und Regionen<small>Für USA, Kanada, Australien, Brasilien, Indien und Deutschland. Weit herausgezoomt hakt Antippen dann die Region ab statt des Landes. Die Übersicht steht unter Länder. Lädt einmalig etwa 2,5 MB.</small></span></label>
-  <label class="sw"><input type="checkbox" id="optDe"${S.opt.de?' checked':''}><span>Kartenbeschriftung auf Deutsch<small>Orte stehen auf der Karte mit deutschem Namen, zum Beispiel Kairo, darunter der Name in Landessprache. Kartenstil von openstreetmap.de.</small></span></label></div>
+  <label class="sw"><input type="checkbox" id="optDe"${S.opt.de?' checked':''}><span>Kartenbeschriftung auf Deutsch<small>Orte stehen auf der Karte mit deutschem Namen, zum Beispiel Kairo, darunter der Name in Landessprache. Kartenstil von openstreetmap.de.</small></span></label>
+  <label class="sw"><input type="checkbox" id="optMus"${S.opt.mus?' checked':''}><span>Museen bei Sehenswürdigkeiten zeigen<small>Ausgeschaltet blendet die Liste reine Museen aus, etwa Louvre oder British Museum. Orte wie Schloss Versailles oder das Kolosseum bleiben, ebenso Museen, die du schon abgehakt hast.</small></span></label></div>
   <div class="card"><b>Import</b>
   <p class="note" style="margin:6px 0 10px"><b style="font-size:inherit;color:var(--ink)">Aus Fotos:</b> Wähle Reisefotos aus deiner Mediathek, gern viele auf einmal. Wichtig: Tippe in der Fotoauswahl oben auf „Optionen“ und schalte den Standort ein, sonst entfernt das iPhone die Koordinaten. Die Fotos werden nur auf deinem Handy gelesen und nirgends hochgeladen.</p>
   <label class="btn solid" style="margin:0">Fotos auswählen<input type="file" id="impPhotos" accept="image/*" multiple hidden></label>
@@ -530,7 +544,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-08c. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-09a. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -575,12 +589,12 @@ function optimizeRoute(){const P=R.stops.map(x=>resolve(x).ll);if(P.some(x=>!x))
   for(let it=0,imp=true;imp&&it<60;it++){imp=false;for(let i=1;i<n-2;i++)for(let k=i+1;k<n-1;k++){const dl=hav(P[o[i-1]],P[o[k]])+hav(P[o[i]],P[o[k+1]])-hav(P[o[i-1]],P[o[i]])-hav(P[o[k]],P[o[k+1]]);if(dl<-1e-6){o.splice(i,k-i+1,...o.slice(i,k+1).reverse());imp=true}}}
   const before=len(id),after=len(o);if(before-after<1)return toast('Die Reihenfolge ist schon die kürzeste.');
   R.stops=o.map(i=>R.stops[i]);R.nights=o.map(i=>R.nights[i]);R.sn=o.map(i=>R.sn[i]);openN.clear();drawStops();toast('Neue Reihenfolge, '+fkm(before-after)+' kürzer (Luftlinie)')}
-/* Welterbe und Nationalparks nahe der Route */
+/* Welterbe, Nationalparks und Sehenswürdigkeiten nahe der Route */
 function routeSamples(){const out=[];legsOf(R).forEach(l=>{if(!l.a.ll||!l.b.ll||l.mode==='flight')return;const g=l.info&&l.info.geom;
   if(g){const st=Math.max(1,Math.floor(g.length/80));g.forEach((p,i)=>{if(i%st===0)out.push([p[1],p[0]])})}else for(let k=0;k<=12;k++)out.push([l.a.ll[0]+(l.b.ll[0]-l.a.ll[0])*k/12,l.a.ll[1]+(l.b.ll[1]-l.a.ll[1])*k/12])});
   if(!out.length)R.stops.forEach(x=>{const ll=resolve(x).ll;if(ll)out.push(ll)});return out}
 function nearList(){if(!R||R.stops.length<1)return[];const sm=routeSamples();if(!sm.length)return[];const bb=[180,90,-180,-90];sm.forEach(c=>{bb[0]=Math.min(bb[0],c[0]);bb[1]=Math.min(bb[1],c[1]);bb[2]=Math.max(bb[2],c[0]);bb[3]=Math.max(bb[3],c[1])});
-  const M={u:25,p:40},res=[];PL.forEach(p=>{if(!M[p.t]||S.p[p.id]||R.stops.includes(p.id))return;const[x,y]=p.ll;if(x<bb[0]-.7||x>bb[2]+.7||y<bb[1]-.5||y>bb[3]+.5)return;
+  const M={u:25,p:40,s:8},res=[];PL.forEach(p=>{if(!M[p.t]||!sightOk(p)||S.p[p.id]||R.stops.includes(p.id))return;const[x,y]=p.ll;if(x<bb[0]-.7||x>bb[2]+.7||y<bb[1]-.5||y>bb[3]+.5)return;
     let d=1e9;for(const c of sm){const e=hav(c,p.ll);if(e<d)d=e;if(d<1)break}if(d<=M[p.t])res.push({p,d})});return res.sort((a,b)=>a.d-b.d).slice(0,6)}
 function drawNear(){const el=$('near');if(!el)return;const l=nearList();el.innerHTML=l.length?`<label>In der Nähe deiner Route</label>`+l.map(x=>`<div class="row"><div class="t"><b>${esc(x.p.name)}</b><small>${TYPE[x.p.t]} · ${x.d<1?'direkt an der Strecke':'etwa '+fkm(x.d)+' entfernt'}</small></div><button class="tg" data-nadd="${esc(x.p.id)}">+ Stopp</button></div>`).join(''):''}
 function insertNear(id){const x=PI[id];if(!x)return;const P=R.stops.map(s=>resolve(s).ll);let bi=R.stops.length,bc=P.length&&P[P.length-1]?hav(P[P.length-1],x.ll):0;
@@ -654,7 +668,7 @@ function act(b){const d=b.dataset;
   if(d.rv)return toggleReg(d.rv);
   if(d.cv||d.cw){const iso=d.cv||d.cw;setC(iso,d.cv?1:2);if(ov.classList.contains('on')&&infoIso===iso)showInfo(iso);return}
   if(d.flyc){if(ov.classList.contains('on'))closeSheet();const c=centers[d.flyc];if(c){showMap();const l=isoLayers[d.flyc];l?map.flyToBounds(l.getBounds(),{maxZoom:6}):map.flyTo([c[1],c[0]],5)}return}
-  if(d.fly){const p=resolve(d.fly);if(p.ll)flyTo(p.ll,d.fly[0]==='p'?9:'auw'.includes(d.fly[0])?13:11);return}
+  if(d.fly){const p=resolve(d.fly);if(p.ll)flyTo(p.ll,d.fly[0]==='p'?9:d.fly[0]==='s'?15:'auw'.includes(d.fly[0])?13:11);return}
   if(d.lv){keyPlace(d.lv,1);return save()}
   if(d.mv||d.mw){const p=S.my.find(x=>x.id===(d.mv||d.mw));if(p){const v=d.mv?1:2;p.v=p.v===v?0:v;if(p.v===1&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}return save()}
   if(d.mdel){const prev=JSON.stringify(S);const used=S.routes.some(r=>r.stops.includes('m:'+d.mdel));if(used)return toast('Dieser Ort ist Teil einer Route. Entferne ihn zuerst dort.');S.my=S.my.filter(x=>x.id!==d.mdel);save();return toast('Ort gelöscht',prev)}
@@ -713,6 +727,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='optFlags'){S.opt.flags=t.checked;save()}
   if(t.id==='optWish'){S.opt.wish=t.checked;save()}
   if(t.id==='optDe'){S.opt.de=t.checked;save();setTiles()}
+  if(t.id==='optMus'){S.opt.mus=t.checked;save()}
   if(t.id==='optReg'){S.opt.regions=t.checked;save();showRegions(t.checked)}
   if(t.id==='impPhotos'&&t.files.length){importPhotos([...t.files]);t.value=''}
   if(t.id==='impTimeline'&&t.files[0]){importTimeline(t.files[0]);t.value=''}
@@ -722,7 +737,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('sre
 ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});
 map.on('movestart',()=>{$('sres').innerHTML=''});
 
-render();const countriesReady=loadCountries();checkHash();loadWH();if(S.opt.regions)showRegions(true);setTimeout(backupReminder,2500);
+render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();if(S.opt.regions)showRegions(true);setTimeout(backupReminder,2500);
 window.addEventListener('hashchange',checkHash);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
