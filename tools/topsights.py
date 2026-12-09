@@ -15,7 +15,7 @@ Weil das Zählen der Fotos länger dauert als ein Durchlauf darf, merkt sich das
 Skript Kandidaten und Zählungen in topsights.json und macht beim nächsten
 Durchlauf dort weiter ("complete": false, solange noch Orte fehlen).
 """
-RUN = 2  # wird hochgezählt, um einen weiteren Durchlauf anzustoßen
+RUN = 3  # wird hochgezählt, um einen weiteren Durchlauf anzustoßen
 import json, math, os, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -42,7 +42,7 @@ CLASSES = {  # qid: (Bezeichnung, Mindestzahl Sprachversionen) – jeweils inkl.
     'Q35666': ('Gletscher', 0), 'Q40080': ('Strand', 0), 'Q37654': ('Markt', 0),
     'Q381885': ('Grabmal', 0), 'Q162875': ('Mausoleum', 0), 'Q193475': ('Megalith', 0),
 }
-EXCLUDE = {'Q486972': 'Siedlung', 'Q194195': 'Freizeitpark', 'Q43501': 'Zoo', 'Q2281788': 'Aquarium'}
+EXCLUDE = {'Q11691': 'Börse', 'Q3918': 'Universität', 'Q194195': 'Freizeitpark', 'Q43501': 'Zoo', 'Q2281788': 'Aquarium'}
 BLOCK = {'Q41150', 'Q2909160'}  # Jakobsweg, Tempel-Institut
 WIDE = {'Park', 'Ausgrabungsstätte', 'Berg', 'Vulkan', 'Wasserfall', 'Schlucht', 'Gletscher', 'Höhle', 'Strand',
         'Garten', 'Staudamm', 'Altstadtviertel', 'Historische Stätte', 'Welterbe'}
@@ -107,12 +107,12 @@ if old.get('config') == CONFIG and old.get('cand'):
         c['types'] = set(c['types'])
     say(f'Kandidaten aus Zwischenstand: {len(cand)}')
 else:
-    excl, settle = set(), set()
+    excl = set()
     for root, label in EXCLUDE.items():
         s = subclasses(root)
         if s is None:
             raise SystemExit(f'Ausschlussliste {label} nicht abrufbar')
-        (settle if root == 'Q486972' else excl).update(s)
+        excl.update(s)
         say(f'Ausschluss {label}: {len(s)} Unterarten')
         time.sleep(1)
     cand, incl = {}, set()
@@ -158,18 +158,20 @@ else:
         add(b, 'Welterbe')
     say(f'Welterbe: {len(res or [])} Zeilen')
 
-    # Typen aller Kandidaten prüfen: Freizeitparks, Zoos, Aquarien raus; Siedlungen nur dann,
-    # wenn der Ort keinen gesuchten Typ hat (Machu Picchu ist z. B. Siedlung UND Ausgrabungsstätte).
-    ids, typ = list(cand), {}
+    # Typen aller Kandidaten prüfen: Börsen, Universitäten, Freizeitparks, Zoos, Aquarien raus.
+    # Städte, Regionen usw. raus: alles mit Einwohnerzahl (P1082) – Ruinenstädte wie Pompeji haben keine.
+    ids, drop = list(cand), set()
     for k in range(0, len(ids), 300):
         vals = ' '.join('wd:' + i for i in ids[k:k + 300])
         for b in sparql('SELECT ?i ?t WHERE { VALUES ?i { %s } ?i wdt:P31 ?t }' % vals) or []:
-            typ.setdefault(qid(b['i']['value']), set()).add(qid(b['t']['value']))
+            if qid(b['t']['value']) in excl:
+                drop.add(qid(b['i']['value']))
+        for b in sparql('SELECT DISTINCT ?i WHERE { VALUES ?i { %s } ?i wdt:P1082 [] }' % vals) or []:
+            drop.add(qid(b['i']['value']))
         time.sleep(0.3)
-    drop = {i for i, ts in typ.items() if ts & excl or (ts & settle and not ts & incl)}
     for i in drop:
         cand.pop(i, None)
-    say(f'Ausgeschlossen (Siedlung/Park/Zoo/Aquarium): {len(drop)}')
+    say(f'Ausgeschlossen (Stadt/Region/Börse/Uni/Freizeitpark/Zoo/Aquarium): {len(drop)}')
     say(f'Kandidaten: {len(cand)}')
 
 # Bekannte Orte, die über keine Kategorie gefunden werden, direkt dazunehmen
