@@ -160,7 +160,8 @@ details.rt>summary b{font-size:18px;display:block}details.rt>summary small{color
 .sheet input[type=date]::-webkit-date-and-time-value{text-align:left}
 .hint2{padding:8px 12px;font-size:14px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:1100;font-size:15px;max-width:92vw}
-.toast.on{display:flex}.toast button{background:none;border:0;color:var(--ye);font-weight:800;min-height:36px}
+.toast.on{display:flex}.toast button{background:none;border:0;color:light-dark(var(--ye),#0a6b74);font-weight:800;min-height:36px;flex:none;white-space:nowrap;padding:0 2px}
+.toast{width:max-content;max-width:min(92vw,520px);box-shadow:0 4px 18px rgba(0,0,0,.3)}.toast span{flex:1;line-height:1.35}
 </style>
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastUndo">Rückgängig</button></div>
@@ -420,13 +421,19 @@ function showImport(r,src){IMP=r;const newC=r.isos.filter(i=>S.c[i]!==1);const n
   <label class="sw"><input type="checkbox" id="ixM"${r.rest.length?' checked':' disabled'}><span>${r.rest.length} weitere Orte unter „Meine Orte“ anlegen<small>${r.rest.length?`Die Namen werden online gesucht, das dauert etwa ${Math.ceil(Math.min(r.rest.length,100)*0.4)} Sekunden.${r.rest.length>100?' Übernommen werden die 100 Orte mit den meisten Besuchen oder Fotos.':''}`:'Keine weiteren Orte gefunden'}</small></span></label>
   <div class="actions"><button class="btn pe" data-act="ixApply">Übernehmen</button><button class="btn" data-act="closeSheet">Abbrechen</button></div>`;ov.classList.add('on')}
 async function applyImport(){const r=IMP;if(!r)return;const doC=$('ixC').checked,doL=$('ixL').checked,doM=$('ixM').checked;IMP=null;const prev=JSON.stringify(S);
+  /* Für die Meldung: nur was wirklich neu abgehakt wird */
+  const nC=doC?r.isos.filter(i=>S.c[i]!==1).map(i=>CBY[i].de):[],nL=doL?r.hits.filter(id=>!S.p[id]).map(id=>PI[id].name):[];
   if(doC)r.isos.forEach(i=>{S.c[i]=1});
   if(doL)r.hits.forEach(id=>{S.p[id]=1;const p=PI[id];if(p&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1});
   let made=0;if(doM){const list=r.rest.slice(0,100);for(let i=0;i<list.length;i++){prog(`Orte werden benannt … ${i+1} von ${list.length}`);const c=list[i];let x=null;
       if(!c.name){try{x=await geoReverse(c.ll)}catch(e){}await sleep(300)}
       const p=normP({name:(x&&x.name)||c.name||'Ort',t:x?x.t:'o',iso:(x&&CBY[x.iso]&&x.iso)||isoAt(c.ll[0],c.ll[1])||'',ll:c.ll,v:1});
-      if(p&&!S.my.some(m=>hav(m.ll,p.ll)<3)){S.my.push(p);made++;if(p.iso&&doC&&!S.c[p.iso])S.c[p.iso]=1}}}
-  closeSheet();save();toast(`Import fertig: ${doC?r.isos.length:0} Länder, ${doL?r.hits.length:0} Listen-Orte, ${made} neue Orte`,prev)}
+      if(p&&!S.my.some(m=>hav(m.ll,p.ll)<3)){S.my.push(p);made++;nL.push(p.name);if(p.iso&&doC&&!S.c[p.iso])S.c[p.iso]=1}}}
+  closeSheet();save();toast(importMsg(nC,nL),prev)}
+/* Kurze Meldung: bis 3 Namen ausschreiben, sonst zählen; Einzahl/Mehrzahl beachten */
+function importMsg(c,o){if(!c.length&&!o.length)return'Nichts Neues gefunden, alles war schon abgehakt.';
+  const all=[...c,...o];if(all.length<=3)return'Neu abgehakt: '+all.join(', ');
+  const n=(k,one,many)=>k?k+' '+(k===1?one:many):'';return'Neu abgehakt: '+[n(c.length,'Land','Länder'),n(o.length,'Ort','Orte')].filter(Boolean).join(' und ')}
 async function importPhotos(files){if(!files.length)return;prog('Bildleser wird geladen …');let ex;
   try{ex=await loadExifr()}catch(e){closeSheet();return toast('Der Bildleser konnte nicht geladen werden. Bist du online?')}
   const pts=[];let none=0;for(let i=0;i<files.length;i++){if(i%5===0)prog(`Fotos werden gelesen … ${i+1} von ${files.length}`);
@@ -554,7 +561,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-09b. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-09c. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
