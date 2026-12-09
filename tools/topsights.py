@@ -15,8 +15,8 @@ Weil das Zählen der Fotos länger dauert als ein Durchlauf darf, merkt sich das
 Skript Kandidaten und Zählungen in topsights.json und macht beim nächsten
 Durchlauf dort weiter ("complete": false, solange noch Orte fehlen).
 """
-RUN = 3  # wird hochgezählt, um einen weiteren Durchlauf anzustoßen
-import json, math, os, time, urllib.parse, urllib.request
+RUN = 4  # wird hochgezählt, um einen weiteren Durchlauf anzustoßen
+import json, math, os, subprocess, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 T0 = time.time()
@@ -297,3 +297,37 @@ json.dump({'generated': time.strftime('%Y-%m-%d %H:%M'), 'method': 'commons-geos
            'config': CONFIG, 'cand': store, 'geo': geo},
           open('topsights.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('fertig:', len(out), 'komplett' if missing == 0 else f'(fehlen {missing})')
+
+# ---------------------------------------------------------------- 5) Kompakte Liste für die App (sights.txt)
+# Eine Zeile je Ort, nach Rang: Wikidata-ID|Name|Land|Breite|Länge[|m für reine Museen]
+APP_N = 2500
+APP_DROP = {'Q131626', 'Q1131630', 'Q495405', 'Q1564943'}   # Smithsonian (Organisation), Schiffswracks
+APP_NAME = {'Q172822': 'Hoover Dam'}
+APP_PIN = {'Q44440': 46}   # Golden Gate Bridge: Kartenpunkt über dem Wasser, daher kaum Fotos im Umkreis
+APP_ADD = [('Q41225', 'Big Ben', 'GB', 51.5007, -0.1246, 61)]  # fällt sonst mit dem Parlament zusammen
+APP_CC = {'Londinium': 'GB', 'Lugdunum': 'FR', 'Mediolanum': 'IT', 'Batavia': 'ID', 'Smyrna': 'TR',
+          'Abtei Bellapais': 'CY', 'Fondation Louis-Vuitton': 'FR'}
+rows, pinned = [], {}
+for it in out:
+    if it['id'] in APP_DROP:
+        continue
+    name = APP_NAME.get(it['id']) or (it['name'] if it['name'] != it['id'] else '')
+    if not name:
+        continue
+    cc = it['cc'] or ('NL' if 50.7 < it['lat'] < 53.7 and 3.3 < it['lon'] < 7.3 else APP_CC.get(name, ''))
+    row = [it['id'], name.replace('|', '/').replace('\n', ' '), cc, round(it['lat'], 3), round(it['lon'], 3),
+           it['types'] == ['Museum']]
+    (pinned.__setitem__(it['id'], row) if it['id'] in APP_PIN else rows.append(row))
+ids = {r[0] for r in rows} | set(pinned)
+for q, n, cc, la, lo, pos in APP_ADD:
+    if q not in ids:
+        pinned[q] = [q, n, cc, la, lo, False]; APP_PIN[q] = pos
+for q in sorted(pinned, key=lambda q: APP_PIN[q]):
+    rows.insert(APP_PIN[q] - 1, pinned[q])
+rows = rows[:APP_N]
+with open('sights.txt', 'w', encoding='utf-8') as f:
+    for r in rows:
+        f.write('%s|%s|%s|%s|%s%s\n' % (r[0], r[1], r[2], r[3], r[4], '|m' if r[5] else ''))
+print('sights.txt:', len(rows))
+if os.environ.get('GITHUB_ACTIONS'):
+    subprocess.run(['git', 'add', 'sights.txt'], check=False)
