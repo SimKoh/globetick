@@ -12,15 +12,17 @@ WD = 'https://query.wikidata.org/sparql'
 OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
        'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
 UA = 'GlobetickBot/1.3 (https://simkoh.github.io/globetick; github.com/SimKoh/globetick)'
-BOUNDS = 1500      # Grenzen für die bekanntesten n Parks laden
+BOUNDS = 3000      # Grenzen für die bekanntesten n Parks laden
 TOL = 0.003        # Vereinfachung in Grad (etwa 300 m)
 log = []
 T0 = time.time()
 BUDGET = 44 * 60   # danach abbrechen; der nächste Durchlauf macht weiter
 try:
-    OLD = {o['id']: o['rings'] for o in json.load(open('parks.json'))['items'] if o['rings']}
+    _old = json.load(open('parks.json'))
+    OLD = {o['id']: o['rings'] for o in _old['items'] if o['rings']}
+    NOGEO = set(_old.get('nogeo', []))   # schon erfolglos per wikidata-Tag gesucht
 except Exception:
-    OLD = {}
+    OLD, NOGEO = {}, set()
 
 
 def post(url, params, tries=4, timeout=200):
@@ -150,8 +152,9 @@ def simplify(rings):
     return out
 
 
-want = [i for i in ranked if cand[i]['osm']][:BOUNDS]
-geo, failed = {i: OLD[i] for i in want if i in OLD}, []
+top = ranked[:BOUNDS]
+geo, failed = {i: OLD[i] for i in top if i in OLD}, []
+want = [i for i in top if cand[i]['osm']]
 want = [i for i in want if i not in geo]
 log.append(f'aus letztem Durchlauf: {len(geo)}, noch zu laden: {len(want)}')
 print(log[-1], flush=True)
@@ -183,7 +186,58 @@ for k in range(0, len(want), 20):
             geo[i] = simplify(rings)
     print('Grenzen', k + len(ids), '/', len(want), f'{time.time() - t:.0f} s', 'gefunden', len(geo), flush=True)
     time.sleep(2)
-log.append(f'Grenzen geladen: {len(geo)} von {len(want)}, fehlgeschlagen: {len(failed)}')
+log.append(f'Grenzen über P402: {len(geo)}, fehlgeschlagen: {len(failed)}')
+print(log[-1], flush=True)
+
+
+# 3b) Ohne Verknüpfung in Wikidata: in OpenStreetMap nach dem Tag wikidata=Q... in der Nähe suchen
+def rings_any(e):
+    if e.get('type') == 'way':
+        g = [(p['lon'], p['lat']) for p in e.get('geometry', []) if p]
+        return [g] if len(g) >= 4 and g[0] == g[-1] else []
+    return rings_from(e)
+
+
+def lonlat(i):
+    a = cand[i]['co'].replace('Point(', '').replace(')', '').split()
+    return float(a[0]), float(a[1])
+
+
+rest = [i for i in top if i not in geo and i not in NOGEO and i not in failed]
+found = 0
+for k in range(0, len(rest), 10):
+    if time.time() - T0 > BUDGET:
+        log.append('Zeitlimit bei der Suche per wikidata-Tag'); print(log[-1]); break
+    ids = rest[k:k + 10]
+    parts = []
+    for i in ids:
+        try:
+            lon, lat = lonlat(i)
+        except Exception:
+            continue
+        parts.append(f'rel(around:100000,{lat},{lon})["wikidata"="{i}"];way(around:100000,{lat},{lon})["wikidata"="{i}"];')
+    q = '[out:json][timeout:200];(' + ''.join(parts) + ');out geom;'
+    r = None
+    for u in OVP:
+        r = post(u, {'data': q}, tries=2, timeout=220)
+        if r is not None:
+            break
+    if r is None:
+        continue
+    by = {}
+    for e in r.get('elements', []):
+        w = (e.get('tags') or {}).get('wikidata')
+        if w in ids:
+            rg = rings_any(e)
+            if rg and (w not in by or e.get('type') == 'relation'):
+                by[w] = rg
+    for i in ids:
+        if i in by:
+            geo[i] = simplify(by[i]); found += 1
+        else:
+            NOGEO.add(i)
+    time.sleep(2)
+log.append(f'per wikidata-Tag gefunden: {found}, ohne Grenze: {len(NOGEO)}, Grenzen gesamt: {len(geo)}')
 print(log[-1], flush=True)
 
 # 4) Ausgabe
@@ -200,7 +254,8 @@ for rank, i in enumerate(ranked, 1):
                 'cc': d.get('cc', ''), 'lon': round(lon, 4), 'lat': round(lat, 4), 'links': c['links'],
                 'osm': c['osm'], 'km2': round(sum(area_km2(r) for r in g)) if g else 0,
                 'pts': sum(len(r) for r in g) if g else 0, 'rings': g or []})
-json.dump({'generated': time.strftime('%Y-%m-%d %H:%M'), 'complete': len(geo) >= min(BOUNDS, sum(1 for i in ranked if cand[i]['osm'])) - len(failed), 'log': log, 'items': out},
+json.dump({'generated': time.strftime('%Y-%m-%d %H:%M'), 'complete': all(i in geo or i in NOGEO for i in top),
+           'log': log, 'nogeo': sorted(NOGEO), 'items': out},
           open('parks.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('fertig:', len(out), 'mit Grenzen:', sum(1 for o in out if o['rings']))
 
