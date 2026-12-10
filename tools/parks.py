@@ -1,0 +1,203 @@
+"""Erzeugt eine Rangliste der Nationalparks mit vereinfachten Grenzen.
+
+Kandidaten: alle Wikidata-Objekte, die ein Nationalpark sind (P31 Q46169),
+mit Koordinaten und nicht aufgelöst. Rangfolge: Zahl der Wikipedia-Sprachversionen.
+Grenzen: OpenStreetMap-Relation aus Wikidata (P402), geladen über Overpass
+(hier auf GitHub mit beliebig vielen Versuchen, nicht in der App), dann
+zu Ringen zusammengesetzt und vereinfacht (etwa 300 m Genauigkeit).
+"""
+import json, math, time, urllib.parse, urllib.request
+
+WD = 'https://query.wikidata.org/sparql'
+OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
+       'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
+UA = 'GlobetickBot/1.3 (https://simkoh.github.io/globetick; github.com/SimKoh/globetick)'
+BOUNDS = 1500      # Grenzen für die bekanntesten n Parks laden
+TOL = 0.003        # Vereinfachung in Grad (etwa 300 m)
+log = []
+T0 = time.time()
+BUDGET = 44 * 60   # danach abbrechen; der nächste Durchlauf macht weiter
+try:
+    OLD = {o['id']: o['rings'] for o in json.load(open('parks.json'))['items'] if o['rings']}
+except Exception:
+    OLD = {}
+
+
+def post(url, params, tries=4, timeout=200):
+    data = urllib.parse.urlencode(params).encode()
+    for i in range(tries):
+        req = urllib.request.Request(url, data=data, headers={
+            'User-Agent': UA, 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded'})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)
+        except Exception as e:
+            print('  Fehler', url[:40], str(e)[:120], flush=True)
+            time.sleep(10 * (i + 1))
+    return None
+
+
+qid = lambda u: u.rsplit('/', 1)[1]
+
+# 1) Kandidaten
+q = ('SELECT ?i ?s ?co ?osm WHERE { ?i wdt:P31 wd:Q46169; wikibase:sitelinks ?s; wdt:P625 ?co. '
+     'FILTER NOT EXISTS { ?i wdt:P576 [] } OPTIONAL { ?i wdt:P402 ?osm } }')
+res = post(WD, {'query': q, 'format': 'json'})['results']['bindings']
+cand = {}
+for b in res:
+    i = qid(b['i']['value'])
+    c = cand.setdefault(i, {'links': int(b['s']['value']), 'co': b['co']['value'], 'osm': ''})
+    if 'osm' in b and not c['osm'] and b['osm']['value'].isdigit():
+        c['osm'] = b['osm']['value']
+log.append(f'Kandidaten: {len(cand)}, davon mit OSM-Relation: {sum(1 for c in cand.values() if c["osm"])}')
+print(log[-1], flush=True)
+ranked = sorted(cand, key=lambda i: cand[i]['links'], reverse=True)
+
+
+# 2) Namen und Land
+def details(ids):
+    out = {}
+    for k in range(0, len(ids), 200):
+        chunk = ' '.join('wd:' + i for i in ids[k:k + 200])
+        q = ('SELECT ?i (SAMPLE(?de) AS ?d) (SAMPLE(?en) AS ?e) (SAMPLE(?cc) AS ?c) WHERE {'
+             f' VALUES ?i {{ {chunk} }}'
+             ' OPTIONAL { ?i rdfs:label ?de. FILTER(LANG(?de)="de") }'
+             ' OPTIONAL { ?i rdfs:label ?en. FILTER(LANG(?en)="en") }'
+             ' OPTIONAL { ?i wdt:P17/wdt:P297 ?cc } } GROUP BY ?i')
+        r = post(WD, {'query': q, 'format': 'json'})
+        for b in (r or {}).get('results', {}).get('bindings', []):
+            g = lambda x: b[x]['value'] if x in b else ''
+            out[qid(b['i']['value'])] = {'de': g('d'), 'en': g('e'), 'cc': g('c')}
+        time.sleep(1)
+    return out
+
+
+det = details(ranked)
+
+
+# 3) Grenzen: Wege einer Relation zu Ringen zusammensetzen
+def rings_from(rel):
+    segs = [[(p['lon'], p['lat']) for p in m.get('geometry', []) if p]
+            for m in rel.get('members', []) if m.get('type') == 'way' and m.get('role') in ('outer', '') and m.get('geometry')]
+    segs = [s for s in segs if len(s) > 1]
+    rings = []
+    while segs:
+        ring = segs.pop(0)
+        grew = True
+        while ring[0] != ring[-1] and grew:
+            grew = False
+            for k, s in enumerate(segs):
+                if s[0] == ring[-1]:
+                    ring += s[1:]
+                elif s[-1] == ring[-1]:
+                    ring += s[::-1][1:]
+                elif s[-1] == ring[0]:
+                    ring = s[:-1] + ring
+                elif s[0] == ring[0]:
+                    ring = s[::-1][:-1] + ring
+                else:
+                    continue
+                segs.pop(k)
+                grew = True
+                break
+        if ring[0] == ring[-1] and len(ring) >= 4:
+            rings.append(ring)
+    return rings
+
+
+def dp(pts, tol):
+    if len(pts) < 3:
+        return pts
+    keep = [False] * len(pts)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (x1, y1), (x2, y2) = pts[a], pts[b]
+        dx, dy = x2 - x1, y2 - y1
+        L = dx * dx + dy * dy
+        best, bi = -1, -1
+        for k in range(a + 1, b):
+            x, y = pts[k]
+            if L == 0:
+                d = (x - x1) ** 2 + (y - y1) ** 2
+            else:
+                t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / L))
+                d = (x - x1 - t * dx) ** 2 + (y - y1 - t * dy) ** 2
+            if d > best:
+                best, bi = d, k
+        if best > tol * tol:
+            keep[bi] = True
+            stack += [(a, bi), (bi, b)]
+    return [p for p, k in zip(pts, keep) if k]
+
+
+def area_km2(r):
+    a, rad = 0, math.pi / 180
+    for i in range(len(r) - 1):
+        a += (r[i + 1][0] - r[i][0]) * rad * (2 + math.sin(r[i][1] * rad) + math.sin(r[i + 1][1] * rad))
+    return abs(a * 6378.137 ** 2 / 2)
+
+
+def simplify(rings):
+    out = []
+    for r in rings:
+        s = dp(r, TOL)
+        if len(s) < 4:  # sehr kleine Fläche: Umriss als Rechteck
+            xs, ys = [p[0] for p in r], [p[1] for p in r]
+            s = [(min(xs), min(ys)), (max(xs), min(ys)), (max(xs), max(ys)), (min(xs), max(ys)), (min(xs), min(ys))]
+        out.append([[round(x, 3), round(y, 3)] for x, y in s])
+    return out
+
+
+want = [i for i in ranked if cand[i]['osm']][:BOUNDS]
+geo, failed = {i: OLD[i] for i in want if i in OLD}, []
+want = [i for i in want if i not in geo]
+log.append(f'aus letztem Durchlauf: {len(geo)}, noch zu laden: {len(want)}')
+print(log[-1], flush=True)
+t = time.time()
+for k in range(0, len(want), 20):
+    if time.time() - T0 > BUDGET:
+        log.append('Zeitlimit erreicht, Rest im nächsten Durchlauf'); print(log[-1]); break
+    ids = want[k:k + 20]
+    q = '[out:json][timeout:300];rel(id:%s);out geom;' % ','.join(cand[i]['osm'] for i in ids)
+    r = None
+    for attempt in range(6):
+        for u in OVP:
+            r = post(u, {'data': q}, tries=1, timeout=320)
+            if r is not None:
+                break
+        if r is not None:
+            break
+        time.sleep(30)
+    if r is None:
+        failed += ids
+        continue
+    byrel = {str(e['id']): e for e in r.get('elements', []) if e.get('type') == 'relation'}
+    for i in ids:
+        e = byrel.get(cand[i]['osm'])
+        rings = rings_from(e) if e else []
+        if rings:
+            geo[i] = simplify(rings)
+    print('Grenzen', k + len(ids), '/', len(want), f'{time.time() - t:.0f} s', 'gefunden', len(geo), flush=True)
+    time.sleep(2)
+log.append(f'Grenzen geladen: {len(geo)} von {len(want)}, fehlgeschlagen: {len(failed)}')
+print(log[-1], flush=True)
+
+# 4) Ausgabe
+out = []
+for rank, i in enumerate(ranked, 1):
+    c, d = cand[i], det.get(i, {})
+    a = c['co'].replace('Point(', '').replace(')', '').split()
+    try:
+        lon, lat = float(a[0]), float(a[1])
+    except Exception:
+        continue
+    g = geo.get(i)
+    out.append({'rank': rank, 'id': i, 'name': d.get('de') or d.get('en') or i, 'en': d.get('en', ''),
+                'cc': d.get('cc', ''), 'lon': round(lon, 4), 'lat': round(lat, 4), 'links': c['links'],
+                'osm': c['osm'], 'km2': round(sum(area_km2(r) for r in g)) if g else 0,
+                'pts': sum(len(r) for r in g) if g else 0, 'rings': g or []})
+json.dump({'generated': time.strftime('%Y-%m-%d %H:%M'), 'complete': len(geo) >= min(BOUNDS, sum(1 for i in ranked if cand[i]['osm'])) - len(failed), 'log': log, 'items': out},
+          open('parks.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('fertig:', len(out), 'mit Grenzen:', sum(1 for o in out if o['rings']))

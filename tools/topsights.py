@@ -19,6 +19,14 @@ RUN = 4  # wird hochgezählt, um einen weiteren Durchlauf anzustoßen
 import json, math, os, subprocess, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+JOB = 'parks'  # 'sights': Sehenswürdigkeiten neu berechnen, 'parks': nur tools/parks.py ausführen
+if JOB == 'parks':
+    import runpy
+    runpy.run_path('tools/parks.py', run_name='__main__')
+    if os.environ.get('GITHUB_ACTIONS'):
+        subprocess.run(['git', 'add', 'parks.json'], check=False)
+    raise SystemExit(0)
+
 T0 = time.time()
 BUDGET = 47 * 60       # Sekunden bis zum Abbruch der Geosuche (Workflow-Limit 60 min)
 WD = 'https://query.wikidata.org/sparql'
