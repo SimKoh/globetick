@@ -203,7 +203,7 @@ const okLL=ll=>Array.isArray(ll)&&ll.length===2&&isFinite(ll[0])&&isFinite(ll[1]
 const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuws]:/.test(s);
 const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true},c:{},p:{},r:{},my:[],routes:[]});
 const okReg=k=>/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(k);
-function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0,...(p.pend?{pend:1}:{})}}
+function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0,...(p.pend?{pend:1}:{}),...(p.chk?{chk:1}:{})}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car'),
     nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300)),done:+r.done>0?+r.done:0}}
@@ -312,7 +312,7 @@ function popHtml(o){const rs=S.routes.map(r=>`<button data-pr="${esc(o.key)}" da
   return `<div class="pop"><b>${esc(o.name)}</b><small>${esc(o.sub||'')}</small><div class="pb"><button data-pv="${esc(o.key)}" class="${o.v===1?'on':''}">Besucht</button><button data-pw="${esc(o.key)}" class="${o.v===2?'w':''}">Wunschziel</button></div>
   <div class="pb" style="margin-top:6px"><small style="width:100%">Zu Route hinzufügen:</small>${rs}<button data-pr="${esc(o.key)}" data-rid="new">+ Neue Route</button></div></div>`}
 let cand=null;
-function showCand(c,ll){cand=c;const v=0;L.popup({maxWidth:300}).setLatLng([ll[1],ll[0]]).setContent(popHtml({key:'cand',name:c.name,sub:[TYPE[c.t],c.where].filter(Boolean).join(' · '),v})).openOn(map)}
+function showCand(c,ll){cand=c;const m=S.my.find(x=>x.name===c.name&&hav(x.ll,ll)<0.3);const v=m?m.v:0;/* schon gespeicherter Ort: Zustand anzeigen statt versehentlich umzuschalten */L.popup({maxWidth:300}).setLatLng([ll[1],ll[0]]).setContent(popHtml({key:'cand',name:c.name,sub:[TYPE[c.t],c.where].filter(Boolean).join(' · '),v})).openOn(map)}
 async function placeTap(latlng){const ll=[latlng.lng,latlng.lat];const p=L.popup().setLatLng(latlng).setContent('<div class="pop">Ort wird gesucht …</div>').openOn(map);
   try{const c=await geoReverse(ll);const x=c||{name:'Markierter Punkt',t:'o',iso:'',where:''};x.ll=ll;if(map.hasLayer(p)){map.closePopup(p);showCand(x,ll)}}
   catch(e){if(map.hasLayer(p)){map.closePopup(p);showCand(offlineCand(ll,'Markierter Punkt'),ll)}}}
@@ -362,13 +362,15 @@ function myLocation(){const b=document.querySelector('.msearch .loc');if(!naviga
    Nationalparks und Städte genau über OpenStreetMap: In welchen Gebieten liegt der Punkt? */
 const core=s=>nrm(String(s||'').replace(/national ?park|nationalpark|parque nacional|parc national|parco nazionale|nemzeti park|park narodowy/gi,''));
 async function isIn(ll){const q=`[out:json][timeout:10];is_in(${ll[1].toFixed(5)},${ll[0].toFixed(5)})->.a;(area.a["boundary"~"national_park|protected_area"];area.a["leisure"="nature_reserve"];area.a["admin_level"~"^(4|5|6|7|8)$"];);out tags;`;
-  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
-  try{const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ctl.signal});if(!r.ok)throw 0;const j=await r.json();
-    return (j.elements||[]).map(e=>e.tags||{})}finally{clearTimeout(t)}}
-async function alsoTick(ll,prev,first,fromList){const got=[];const tick=p=>{if(!S.p[p.id]){S.p[p.id]=1;got.push(p.t==='p'&&!/park|parque|parc/i.test(p.name)?'Nationalpark '+p.name:p.name);if(p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}};
+  for(const u of['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter']){
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15000);
+    try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ctl.signal});if(!r.ok)continue;const j=await r.json();
+      return (j.elements||[]).map(e=>e.tags||{})}catch(e){}finally{clearTimeout(t)}}
+  throw 0}
+async function alsoTick(ll,prev,first,fromList,quiet){const got=[];let ok=false;const tick=p=>{if(!S.p[p.id]){S.p[p.id]=1;got.push(p.t==='p'&&!/park|parque|parc/i.test(p.name)?'Nationalpark '+p.name:p.name);if(p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}};
   if(first)toast(first,prev);
   if(!fromList)PL.forEach(p=>{if((p.t==='s'&&hav(p.ll,ll)<0.3)||(p.t==='u'&&hav(p.ll,ll)<1.5))tick(p)});
-  try{const areas=await isIn(ll);
+  try{const areas=await isIn(ll);ok=true;
     const parks=areas.filter(t=>t.boundary||t.leisure).flatMap(t=>[t.name,t['name:de'],t['name:en']].filter(Boolean).map(core)).filter(x=>x.length>2);
     const nm=t=>[t.name,t['name:de'],t['name:en']].filter(Boolean).map(nrm);
     /* Gemeinden (Ebene 7/8) per gleichem Namen; größere Ebenen nur nah am Stadtzentrum, z. B. „City of New York“ oder Stadtstaaten wie Berlin */
@@ -378,8 +380,17 @@ async function alsoTick(ll,prev,first,fromList){const got=[];const tick=p=>{if(!
       if(p.t==='c'){const d=hav(p.ll,ll),c=nrm(p.name);if((d<40&&town.includes(c))||(d<15&&big.some(a=>a===c||a.includes(c))))tick(p)}})}catch(e){}
   let prevC={};try{prevC=JSON.parse(prev).c||{}}catch(e){}
   const newC=Object.keys(S.c).filter(k=>S.c[k]===1&&prevC[k]!==1&&CBY[k]).map(k=>CBY[k].de);
-  if(got.length)save();const all=[...newC,...got];
-  if(all.length)toast((first?first+' ':'')+'Ebenfalls abgehakt: '+(all.length>4?all.slice(0,4).join(', ')+' und '+(all.length-4)+' weitere':all.join(', ')),prev)}
+  if(got.length)save();const all=[...newC,...got];if(quiet)return{ok,got};
+  if(all.length)toast((first?first+' ':'')+'Ebenfalls abgehakt: '+(all.length>4?all.slice(0,4).join(', ')+' und '+(all.length-4)+' weitere':all.join(', ')),prev);
+  else if(!ok&&navigator.onLine)toast((first?first+' ':'')+'Ob der Ort in einem Nationalpark liegt, konnte gerade nicht geprüft werden. Die App versucht es später noch einmal.',prev);
+  return{ok,got}}
+/* Bereits besuchte eigene Orte einmal nachprüfen (auch solche von vor diesem Update), höchstens 15 pro Start */
+let chkBusy=false;
+async function checkVisited(){if(chkBusy||!navigator.onLine)return;const list=S.my.filter(p=>p.v===1&&!p.pend&&!p.chk).slice(0,15);if(!list.length)return;chkBusy=true;
+  const prev=JSON.stringify(S);const got=[];
+  try{for(const p of list){const r=await alsoTick(p.ll,prev,'',false,true);if(!r.ok)break;p.chk=1;got.push(...r.got);await sleep(1200)}}finally{chkBusy=false}
+  try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}
+  if(got.length){save();toast('Nachgeprüft, ebenfalls abgehakt: '+(got.length>4?got.slice(0,4).join(', ')+' und '+(got.length-4)+' weitere':got.join(', ')),prev)}}
 /* Ohne Internet gespeicherte Orte: Namen nachtragen und Umgebung mit abhaken */
 let pendBusy=false;
 async function resolvePending(){if(pendBusy||!navigator.onLine)return;const list=S.my.filter(p=>p.pend||p.name==='Mein Standort'||p.name==='Markierter Punkt');if(!list.length)return;pendBusy=true;const prev=JSON.stringify(S);const names=[];
@@ -387,7 +398,7 @@ async function resolvePending(){if(pendBusy||!navigator.onLine)return;const list
     if(x){p.name=x.name;if(p.t==='o')p.t=x.t;if(!p.iso&&CBY[x.iso])p.iso=x.iso}delete p.pend;names.push(p.name);if(p.v===1&&p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1;await sleep(400)}}
   finally{pendBusy=false}
   if(!names.length)return;save();toast('Name nachgetragen: '+names.join(', '),prev);
-  for(const p of list)if(!p.pend&&p.v===1)await alsoTick(p.ll,prev,'')}
+  for(const p of list)if(!p.pend&&p.v===1){const r=await alsoTick(p.ll,prev,'');if(r&&r.ok)p.chk=1}save()}
 
 /* ---------- Suche auf der Karte ---------- */
 function localHits(text,n){const qq=nrm(text);if(!qq)return[];const rk=(...ns)=>Math.min(...ns.map(x=>{const v=nrm(x);return v===qq?0:v.startsWith(qq)?1:v.includes(qq)?2:9}));return[...S.my.filter(p=>nrm(p.name).includes(qq)).map(p=>({id:'m:'+p.id,name:p.name,sub:'Mein Ort · '+TYPE[p.t],ll:p.ll,r:rk(p.name)})),
@@ -614,7 +625,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Gebiete: Overpass API. Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-10b. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Gebiete: Overpass API. Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-10c. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -740,11 +751,11 @@ function act(b){const d=b.dataset;
   if(d.flyc){if(ov.classList.contains('on'))closeSheet();const c=centers[d.flyc];if(c){showMap();const l=isoLayers[d.flyc];l?map.flyToBounds(l.getBounds(),{maxZoom:6}):map.flyTo([c[1],c[0]],5)}return}
   if(d.fly){const p=resolve(d.fly);if(p.ll)flyTo(p.ll,d.fly[0]==='p'?9:d.fly[0]==='s'?15:'auw'.includes(d.fly[0])?13:11);return}
   if(d.lv){const prev=JSON.stringify(S);keyPlace(d.lv,1);save();if(S.p[d.lv])alsoTick(PI[d.lv].ll,prev,'',true);return}
-  if(d.mv||d.mw){const prev=JSON.stringify(S);const p=S.my.find(x=>x.id===(d.mv||d.mw));if(p){const v=d.mv?1:2;p.v=p.v===v?0:v;if(p.v===1&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}save();if(p&&p.v===1&&!p.pend)alsoTick(p.ll,prev,'');return}
+  if(d.mv||d.mw){const prev=JSON.stringify(S);const p=S.my.find(x=>x.id===(d.mv||d.mw));if(p){const v=d.mv?1:2;p.v=p.v===v?0:v;if(p.v===1&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}save();if(p&&p.v===1&&!p.pend)alsoTick(p.ll,prev,'').then(r=>{if(r&&r.ok){p.chk=1;save()}});return}
   if(d.mdel){const prev=JSON.stringify(S);const used=S.routes.some(r=>r.stops.includes('m:'+d.mdel));if(used)return toast('Dieser Ort ist Teil einer Route. Entferne ihn zuerst dort.');S.my=S.my.filter(x=>x.id!==d.mdel);save();return toast('Ort gelöscht',prev)}
   if(d.pv||d.pw){const key=d.pv||d.pw,prev=JSON.stringify(S);const id=keyPlace(key,d.pv?1:2);map.closePopup();save();
     const r=id?resolve(id):{},on=id&&(id[0]==='m'?r.my&&r.my.v===1:S.p[id]);
-    if(d.pv&&on&&r.ll&&!(r.my&&r.my.pend))return alsoTick(r.ll,prev,'Als besucht gespeichert.');
+    if(d.pv&&on&&r.ll&&!(r.my&&r.my.pend))return alsoTick(r.ll,prev,'Als besucht gespeichert.').then(x=>{if(x&&x.ok&&r.my){r.my.chk=1;save()}});
     return toast(d.pv?(on?(r.my&&r.my.pend?'Gespeichert. Der Name wird nachgetragen, sobald du online bist.':'Als besucht gespeichert'):'Markierung entfernt'):'Als Wunschziel gespeichert',prev)}
   if(d.pr){const id=keyPlace(d.pr);return addToRoute(id,d.rid)}
   if(d.sl!==undefined||d.so!==undefined){const x=found[+(d.sl??d.so)];$('sres').innerHTML='';$('sq').blur();if(!x)return;
@@ -814,7 +825,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('sre
 ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});
 map.on('movestart',()=>{$('sres').innerHTML=''});
 
-render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();countriesReady.then(()=>setTimeout(resolvePending,1500));window.addEventListener('online',()=>setTimeout(resolvePending,1500));if(S.opt.regions)showRegions(true);setTimeout(backupReminder,2500);
+render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();const bg=()=>resolvePending().then(()=>setTimeout(checkVisited,3000));countriesReady.then(()=>setTimeout(bg,1500));window.addEventListener('online',()=>setTimeout(bg,1500));if(S.opt.regions)showRegions(true);setTimeout(backupReminder,2500);
 window.addEventListener('hashchange',checkHash);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
