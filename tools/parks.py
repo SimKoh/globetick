@@ -6,7 +6,7 @@ Grenzen: OpenStreetMap-Relation aus Wikidata (P402), geladen über Overpass
 (hier auf GitHub mit beliebig vielen Versuchen, nicht in der App), dann
 zu Ringen zusammengesetzt und vereinfacht (etwa 300 m Genauigkeit).
 """
-import json, math, time, urllib.parse, urllib.request
+import json, math, os, subprocess, time, urllib.parse, urllib.request
 
 WD = 'https://query.wikidata.org/sparql'
 OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
@@ -163,8 +163,10 @@ for k in range(0, len(want), 20):
     q = '[out:json][timeout:300];rel(id:%s);out geom;' % ','.join(cand[i]['osm'] for i in ids)
     r = None
     for attempt in range(6):
+        if time.time() - T0 > BUDGET:
+            break
         for u in OVP:
-            r = post(u, {'data': q}, tries=1, timeout=320)
+            r = post(u, {'data': q}, tries=1, timeout=180)
             if r is not None:
                 break
         if r is not None:
@@ -201,3 +203,28 @@ for rank, i in enumerate(ranked, 1):
 json.dump({'generated': time.strftime('%Y-%m-%d %H:%M'), 'complete': len(geo) >= min(BOUNDS, sum(1 for i in ranked if cand[i]['osm'])) - len(failed), 'log': log, 'items': out},
           open('parks.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('fertig:', len(out), 'mit Grenzen:', sum(1 for o in out if o['rings']))
+
+# 5) Kompakte Datei für die App (parks.txt), eine Zeile je Park nach Rang:
+#    Wikidata-ID|Name|Land|Breite|Länge|Grenze
+#    Grenze: Ringe durch ; getrennt, je Ring x0,y0,dx1,dy1,... in Tausendstel Grad (erster Punkt absolut)
+def enc(ring):
+    v, px, py = [], 0, 0
+    for k, (x, y) in enumerate(ring[:-1]):
+        X, Y = round(x * 1000), round(y * 1000)
+        v += [X, Y] if k == 0 else [X - px, Y - py]
+        px, py = X, Y
+    return ','.join(map(str, v))
+
+
+n = 0
+with open('parks.txt', 'w', encoding='utf-8') as f:
+    for o in out:
+        if o['name'] == o['id']:
+            continue
+        name = o['name'].replace('|', '/').replace('\n', ' ')
+        f.write('%s|%s|%s|%s|%s|%s\n' % (o['id'], name, o['cc'], round(o['lat'], 3), round(o['lon'], 3),
+                                        ';'.join(enc(r) for r in o['rings'])))
+        n += 1
+print('parks.txt:', n, os.path.getsize('parks.txt') // 1024, 'KB')
+if os.environ.get('GITHUB_ACTIONS'):
+    subprocess.run(['git', 'add', 'parks.json', 'parks.txt'], check=False)
