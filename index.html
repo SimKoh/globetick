@@ -204,7 +204,7 @@ const okLL=ll=>Array.isArray(ll)&&ll.length===2&&isFinite(ll[0])&&isFinite(ll[1]
 const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuws]:/.test(s);
 const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true},c:{},p:{},r:{},my:[],routes:[]});
 const okReg=k=>/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(k);
-function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0,...(p.pend?{pend:1}:{}),...(p.chk?{chk:1}:{})}}
+function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0,...(p.pend?{pend:1}:{}),...(p.chk?{chk:1}:{}),...(p.auto?{auto:1}:{})}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car'),
     nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300)),done:+r.done>0?+r.done:0}}
@@ -218,6 +218,7 @@ function migCities(){let ch=false;const mk=(id,v)=>{const c=OLDC[id];let p=S.my.
     if(!p){p=normP({name:c.name,t:'c',iso:c.iso,ll:c.ll,v:0,chk:1});S.my.push(p)}if(v)p.v=1;return p};
   Object.keys(S.p).forEach(k=>{if(k.startsWith('c:')){if(OLDC[k])mk(k,1);delete S.p[k];ch=true}});
   S.routes.forEach(r=>{r.stops=r.stops.map(x=>{if(x.startsWith('c:')&&OLDC[x]){ch=true;return 'm:'+mk(x,0).id}return x})});return ch}
+S.my.forEach(p=>{if(p.t==='c'&&p.chk&&!/[a-zÀ-ɏ]/i.test(p.name))p.auto=1});
 if(migCities())try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}
 function save(){migCities();S.at=Date.now();try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){toast('Speichern fehlgeschlagen: Speicher voll?')}render()}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -369,12 +370,16 @@ function myLocation(){const b=document.querySelector('.msearch .loc');if(!naviga
    Nationalparks über ihre Grenzen direkt auf dem Gerät, die Stadt über die Ortssuche (Photon). */
 const core=s=>nrm(String(s||'').replace(/national ?park|nationalpark|parque nacional|parc national|parco nazionale|nemzeti park|park narodowy/gi,''));
 function inPoly(p,ll){if(!p.g||!p.bb)return false;const[x,y]=ll;if(x<p.bb[0]||x>p.bb[2]||y<p.bb[1]||y>p.bb[3])return false;let n=0;for(const r of p.g)if(inRing(x,y,r))n++;return n%2===1}
+/* Stadt zum Ort: Photon nennt eine Stadt, bestätigt wird sie nur, wenn es dazu in der Nähe einen echten
+   Stadt- oder Ortseintrag (place=city/town) gibt. Name auf Deutsch, sonst Englisch; ohne lateinische Schrift kein Eintrag. */
+const latin=s=>/[a-zÀ-ɏ]/i.test(s||'');
 async function cityOf(ll,rev){const x=rev||await geoReverse(ll);if(!x||!x.city)return null;
-  let m=S.my.find(p=>p.t==='c'&&nrm(p.name)===nrm(x.city)&&hav(p.ll,ll)<60);if(m)return m;
-  /* Stadtmitte suchen, damit der Punkt auf der Karte in der Stadt liegt */
-  let c=null;try{const r=await fetch(`https://photon.komoot.io/api/?lang=de&limit=5&osm_tag=place&q=${encodeURIComponent(x.city)}&lat=${ll[1]}&lon=${ll[0]}`);if(r.ok){const j=await r.json();
-    for(const f of j.features||[]){const y=fromPhoton(f);if(y&&nrm(y.name)===nrm(x.city)&&hav(y.ll,ll)<60){c=y.ll;break}}}}catch(e){}
-  m=normP({name:x.city,t:'c',iso:CBY[x.iso]?x.iso:'',ll:c||ll,v:0,chk:1});S.my.push(m);return m}
+  const find=async lang=>{const r=await fetch(`https://photon.komoot.io/api/?lang=${lang}&limit=10&osm_tag=place&q=${encodeURIComponent(x.city)}&lat=${ll[1]}&lon=${ll[0]}`);if(!r.ok)throw 0;const j=await r.json();
+    for(const f of j.features||[]){const pr=f.properties||{};if(!['city','town'].includes(pr.osm_value))continue;const y=fromPhoton(f);if(y&&hav(y.ll,ll)<40)return y}return null};
+  let y=await find('de');if(!y)return null;
+  if(!latin(y.name)){const e=await find('en');if(e&&latin(e.name))y=e;else return null}
+  let m=S.my.find(p=>p.t==='c'&&nrm(p.name)&&nrm(p.name)===nrm(y.name)&&hav(p.ll,y.ll)<40);if(m)return m;
+  m=normP({name:y.name,t:'c',iso:CBY[y.iso]?y.iso:(CBY[x.iso]?x.iso:''),ll:y.ll,v:0,chk:1,auto:1});S.my.push(m);return m}
 async function alsoTick(ll,prev,first,fromList,quiet,rev){const got=[],ids=[];let ok=true;const tick=p=>{if(!S.p[p.id]){S.p[p.id]=1;ids.push(p.id);got.push(p.t==='p'&&!/park|parque|parc/i.test(p.name)?'Nationalpark '+p.name:p.name);if(p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}};
   if(first)toast(first,prev);
   if(!fromList){PL.forEach(p=>{if((p.t==='s'&&hav(p.ll,ll)<0.3)||(p.t==='u'&&hav(p.ll,ll)<1.5)||(p.t==='p'&&inPoly(p,ll)))tick(p)});
@@ -472,7 +477,7 @@ const sightOk=p=>p.t!=='s'||S.opt.mus||!p.mus;
 /* ---------- Nationalparks: alle von Wikidata, mit Grenzen aus OpenStreetMap (parks.txt im Zweig data-topsights) ----------
    Eine Zeile je Park nach Bekanntheit: Wikidata-ID|Name|Land|Breite|Länge|Ringe (durch ; getrennt,
    je Ring x0,y0,dx1,dy1,… in Tausendstel Grad). Geprüft wird direkt auf dem Gerät, ohne Server. */
-let parkN=0;const PARK_V='2026-12-10b';
+let parkN=0;const PARK_V='2026-12-11';
 const PARK_SRC=['https://cdn.jsdelivr.net/gh/SimKoh/globetick@data-topsights/parks.txt?v='+PARK_V,'https://raw.githubusercontent.com/SimKoh/globetick/data-topsights/parks.txt'];
 function decRing(t){const n=t.split(',').map(Number);if(n.length<6||n.some(isNaN))return null;const r=[];let x=0,y=0;for(let i=0;i<n.length;i+=2){x+=n[i];y+=n[i+1];r.push([x/1000,y/1000])}return r}
 async function loadParks(){let txt='';for(const u of PARK_SRC){try{const r=await fetch(u);if(r.ok){txt=await r.text();if(txt.length>1000)break}}catch(e){}txt=''}
@@ -672,7 +677,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-10e. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-11. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -825,7 +830,7 @@ function act(b){const d=b.dataset;
   if(d.ics)return exportIcs(S.routes.find(x=>x.id===d.ics));
   if(d.gpx)return exportGpx(S.routes.find(x=>x.id===d.gpx));
   if(d.rc){readRen();if(S.c[d.rc]===1)delete S.c[d.rc];else S.c[d.rc]=1;save();return showReport()}
-  if(d.rp){readRen();if(d.rp.startsWith('m:')){const m=S.my.find(p=>p.id===d.rp.slice(2));if(m)m.v=m.v===1?0:1}else if(S.p[d.rp])delete S.p[d.rp];else S.p[d.rp]=1;save();return showReport()}
+  if(d.rp){readRen();if(d.rp.startsWith('m:')){const m=S.my.find(p=>p.id===d.rp.slice(2));if(m&&m.auto&&m.v===1&&!S.routes.some(r=>r.stops.includes('m:'+m.id))){S.my=S.my.filter(p=>p!==m);LAST.ids=LAST.ids.filter(i=>i!==d.rp);storeLast()}else if(m)m.v=m.v===1?0:1}else if(S.p[d.rp])delete S.p[d.rp];else S.p[d.rp]=1;save();return showReport()}
   if(d.rfly){readRen();closeSheet();const p=resolve(d.rfly);if(p.ll)flyTo(p.ll,d.rfly[0]==='p'?9:14);return}
   const a=d.act;if(!a)return;
   if(a==='repOk'){readRen();if(LAST){LAST.ok=1;storeLast()}closeSheet();render(true)}
