@@ -490,7 +490,7 @@ const sightOk=p=>p.t!=='s'||S.opt.mus||!p.mus;
 /* ---------- Nationalparks: alle von Wikidata, mit Grenzen aus OpenStreetMap (parks.txt im Zweig data-topsights) ----------
    Eine Zeile je Park nach Bekanntheit: Wikidata-ID|Name|Land|Breite|Länge|Ringe (durch ; getrennt,
    je Ring x0,y0,dx1,dy1,… in Tausendstel Grad). Geprüft wird direkt auf dem Gerät, ohne Server. */
-let parkN=0;const PARK_V='2026-12-11c';
+let parkN=0;const PARK_V='2026-12-11d';
 const PNAME={'Jefferson National Expansion Memorial':'Gateway-Arch-Nationalpark','New River Gorge National Park and Preserve':'New-River-Gorge-Nationalpark','Kings Canyon':'Kings-Canyon-Nationalpark'};
 const PARK_SRC=['https://cdn.jsdelivr.net/gh/SimKoh/globetick@data-topsights/parks.txt?v='+PARK_V,'https://raw.githubusercontent.com/SimKoh/globetick/data-topsights/parks.txt'];
 function decRing(t){const n=t.split(',').map(Number);if(n.length<6||n.some(isNaN))return null;const r=[];let x=0,y=0;for(let i=0;i<n.length;i+=2){x+=n[i];y+=n[i+1];r.push([x/1000,y/1000])}return r}
@@ -691,7 +691,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-11c. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-11d. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
