@@ -55,7 +55,8 @@ for b in res:
 # Nationalparks, die Wikidata unter einer anderen Art führt (z. B. „National Park and Preserve“)
 FORCE = ['Lake Clark National Park and Preserve', 'New River Gorge National Park and Preserve', 'Virgin Islands National Park',
          'Gates of the Arctic National Park and Preserve', 'Glacier Bay National Park and Preserve', 'Katmai National Park and Preserve',
-         'Wrangell–St. Elias National Park and Preserve', 'Denali National Park and Preserve', 'Great Sand Dunes National Park and Preserve']
+         'Wrangell–St. Elias National Park and Preserve', 'Denali National Park and Preserve', 'Great Sand Dunes National Park and Preserve',
+         'Chiricahua National Monument', 'Chiricahua National Park']
 q2 = ('SELECT ?i ?s ?co ?osm WHERE { VALUES ?l { %s } ?i rdfs:label ?l; wikibase:sitelinks ?s; wdt:P625 ?co. '
       'OPTIONAL { ?i wdt:P402 ?osm } }') % ' '.join('"%s"@en' % x for x in FORCE)
 for b in (post(WD, {'query': q2, 'format': 'json'}) or {}).get('results', {}).get('bindings', []):
@@ -113,6 +114,13 @@ def km(a, b):
     return 12742 * math.asin(math.sqrt(h))
 
 
+# Neu ernannte Nationalparks, die Wikidata noch unter altem Namen führt
+_chir = ('Chiricahua-Nationalpark', 'Chiricahua National Park')  # seit 20.10.2026
+NEWNP = {'chiricahua national monument': _chir, 'chiricahua national park': _chir}
+for _d in det.values():
+    _n = NEWNP.get(_d.get('en', '').lower())
+    if _n:
+        _d['de'], _d['en'] = _n
 MANUAL = {'Q80344'}  # Berg Olymp: der Berg selbst, der Park ist „Nationalpark Olympos“
 kept, grid, dups = [], {}, []
 for i in ranked:
