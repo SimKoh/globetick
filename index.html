@@ -333,8 +333,8 @@ const placeLayer=L.layerGroup().addTo(map),routeLayer=L.layerGroup().addTo(map);
 function drawPlaces(){placeLayer.clearLayers();const add=(ll,col,html)=>L.circleMarker([ll[1],ll[0]],{radius:7,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).bindPopup(html).addTo(placeLayer);
   PL.filter(p=>S.p[p.id]).forEach(p=>add(p.ll,'#ff6b4a',popHtml({key:p.id,name:p.name,sub:TYPE[p.t]+' · '+((CBY[p.iso]||{}).de||''),v:1})));
   S.my.filter(p=>p.v).forEach(p=>add(p.ll,p.v===1?'#ff6b4a':'#ffc93c',popHtml({key:'m:'+p.id,name:p.name,sub:TYPE[p.t]+(CBY[p.iso]?' · '+CBY[p.iso].de:''),v:p.v})))}
-function popHtml(o){const rs=S.routes.map(r=>`<button data-pr="${esc(o.key)}" data-rid="${esc(r.id)}">+ ${esc(r.name)}</button>`).join('');
-  return `<div class="pop"><b>${esc(o.name)}</b><small>${esc(o.sub||'')}</small><div class="pb"><button data-pv="${esc(o.key)}" class="${o.v===1?'on':''}">Besucht</button><button data-pw="${esc(o.key)}" class="${o.v===2?'w':''}">Wunschziel</button></div>
+function popHtml(o){const k=o.key,t=o.t||(k==='cand'?cand&&cand.t:k.startsWith('m:')?(S.my.find(x=>x.id===k.slice(2))||{}).t:(PI[k]||{}).t);const rs=S.routes.map(r=>`<button data-pr="${esc(o.key)}" data-rid="${esc(r.id)}">+ ${esc(r.name)}</button>`).join('');
+  return `<div class="pop"><b>${esc(o.name)}</b><small>${esc(o.sub||'')}</small><div class="pb"><button data-pv="${esc(o.key)}" class="${o.v===1?'on':''}">Besucht</button><button data-pw="${esc(o.key)}" class="${o.v===2?'w':''}">Wunschziel</button>${t==='c'?'':`<button data-pc="${esc(o.key)}">Nur Stadt abhaken</button>`}</div>
   <div class="pb" style="margin-top:6px"><small style="width:100%">Zu Route hinzufügen:</small>${rs}<button data-pr="${esc(o.key)}" data-rid="new">+ Neue Route</button></div></div>`}
 let cand=null;
 function showCand(c,ll){cand=c;const m=S.my.find(x=>x.name===c.name&&hav(x.ll,ll)<0.3);const v=m?m.v:0;/* schon gespeicherter Ort: Zustand anzeigen statt versehentlich umzuschalten */L.popup({maxWidth:300}).setLatLng([ll[1],ll[0]]).setContent(popHtml({key:'cand',name:c.name,sub:[TYPE[c.t],c.where].filter(Boolean).join(' · '),v})).openOn(map)}
@@ -731,7 +731,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-11f. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-11g. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -864,6 +864,10 @@ function act(b){const d=b.dataset;
     if(d.pv&&on&&r.ll)return tickedWith(r.ll,r.iso,id[0]==='m'?'m':(PI[id]||{}).t,prev,r.name).then(x=>{if(x&&x.ok&&r.my&&!r.my.pend){r.my.chk=1;save()}});
     return toast(d.pv?(on?(r.my&&r.my.pend?'Gespeichert. Der Name wird nachgetragen, sobald du online bist.':'Als besucht gespeichert'):'Markierung entfernt'):'Als Wunschziel gespeichert',prev)}
   if(d.pr){const id=keyPlace(d.pr);return addToRoute(id,d.rid)}
+  /* Nur die Stadt abhaken, in der der Ort liegt (der Ort selbst wird nicht gespeichert) */
+  if(d.pc){map.closePopup();const ll=d.pc==='cand'?cand&&cand.ll:resolve(d.pc).ll;if(!ll)return;const prev=JSON.stringify(S);toast('Stadt wird gesucht …');
+    cityOf(ll,d.pc==='cand'&&cand.city?cand:null,true).then(m=>{if(!m)return toast('Hier wurde keine Stadt gefunden.');if(m.v===1)return toast(m.name+' ist schon abgehakt.');
+      delete m._new;if(!S.my.includes(m))S.my.push(m);m.v=1;save();tickedWith(m.ll,m.iso,'p',prev,m.name)}).catch(()=>toast('Keine Verbindung zur Ortssuche.'));return}
   if(d.sl!==undefined||d.so!==undefined){const x=found[+(d.sl??d.so)];$('sres').innerHTML='';$('sq').blur();if(!x)return;
     if(d.so!==undefined){const z=x.t==='p'?9:x.t==='a'?13:x.t==='c'?11:14;map.flyTo([x.ll[1],x.ll[0]],z);map.once('moveend',()=>showCand(x,x.ll));return}
     if(x.id[0]==='k'){scrollTo({top:0});const l=isoLayers[x.id.slice(2)];if(l)map.flyToBounds(l.getBounds(),{maxZoom:6});return}
