@@ -161,8 +161,8 @@ details.rt>summary b{font-size:18px;display:block}details.rt>summary small{color
 .sheet input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left}
 .sheet input[type=date]::-webkit-date-and-time-value{text-align:left}
 .hint2{padding:8px 12px;font-size:14px;color:var(--mut)}
-.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:1100;font-size:15px;max-width:92vw}
-.toast.on{display:flex}.toast button{background:none;border:0;color:light-dark(var(--ye),#0a6b74);font-weight:800;min-height:36px;flex:none;white-space:nowrap;padding:0 2px}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--card);color:var(--ink);border:2px solid var(--line);padding:10px 14px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:1100;font-size:15px;max-width:92vw}
+.toast.on{display:flex}.toast button{background:none;border:0;color:var(--pe);font-weight:800;min-height:36px;flex:none;white-space:nowrap;padding:0 2px}
 .toast{width:max-content;max-width:min(92vw,520px);box-shadow:0 4px 18px rgba(0,0,0,.3)}.toast span{flex:1;line-height:1.35}
 </style>
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -176,9 +176,12 @@ details.rt>summary b{font-size:18px;display:block}details.rt>summary small{color
 /* ---------- Feste Daten ---------- */
 let dnDe=null,dnEn=null;try{dnDe=new Intl.DisplayNames(['de'],{type:'region'});dnEn=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
 const COUNTRIES=[];for(const[k,v]of Object.entries(CC))v.split(' ').forEach(iso=>COUNTRIES.push({iso,cont:k,de:(dnDe&&dnDe.of(iso))||iso,en:(dnEn&&dnEn.of(iso))||iso,extra:EXTRA.has(iso)}));
+/* Landesteile des Vereinigten Königreichs: eigene Einträge mit Hinweis, zählen nicht zu den 195 */
+const PARTS=[['GB-SCT','Schottland','Scotland','scotland'],['GB-WLS','Wales','Wales','wales'],['GB-NIR','Nordirland','Northern Ireland','northern_ireland']];
+PARTS.forEach(([iso,de,en])=>COUNTRIES.push({iso,cont:'EU',de,en,extra:true,part:'GB'}));
 COUNTRIES.sort((a,b)=>a.de.localeCompare(b.de,'de'));
 /* Andere gebräuchliche Namen für die Suche */
-const CALIAS={US:['USA','US','Amerika','Vereinigte Staaten von Amerika','United States'],GB:['UK','England','Großbritannien','Schottland','Wales','Nordirland','Britain'],AE:['VAE','UAE','Emirate'],
+const CALIAS={US:['USA','US','Amerika','Vereinigte Staaten von Amerika','United States'],GB:['UK','England','Großbritannien','Britain'],AE:['VAE','UAE','Emirate'],
   CD:['Kongo','DR Kongo','Demokratische Republik Kongo'],CG:['Kongo','Republik Kongo'],CI:['Elfenbeinküste','Ivory Coast'],MM:['Burma','Birma'],NL:['Holland'],CZ:['Tschechei'],VA:['Vatikan'],
   SZ:['Swasiland'],MK:['Mazedonien'],TL:['Osttimor'],BA:['Bosnien'],KR:['Korea'],KP:['Korea'],TR:['Türkei','Turkey'],RU:['Russia'],CV:['Kapverden'],DO:['Dom Rep'],ZA:['Südafrika'],NZ:['Neuseeland'],PS:['Palästina'],TW:['Taiwan']};
 const ckeys=c=>c.keys||(c.keys=[c.de,c.en,c.iso,...(CALIAS[c.iso]||[])].map(x=>nrm(x)).filter(Boolean));
@@ -210,13 +213,13 @@ const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').repl
 const flagUrl=(iso,w)=>`https://flagcdn.com/${w?'w'+w+'/':''}${iso.toLowerCase()}.${w?'png':'svg'}`;
 const okLL=ll=>Array.isArray(ll)&&ll.length===2&&isFinite(ll[0])&&isFinite(ll[1])&&Math.abs(ll[1])<=90&&Math.abs(ll[0])<=360;
 const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuws]:/.test(s);
-const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true},c:{},p:{},r:{},my:[],routes:[]});
+const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true,auto:'on'},c:{},p:{},r:{},my:[],routes:[]});
 const okReg=k=>/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(k);
 function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0,...(p.pend?{pend:1}:{}),...(p.chk?{chk:1}:{}),...(p.auto?{auto:1}:{})}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car'),
     nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300)),done:+r.done>0?+r.done:0}}
-function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false),mus:!(d.opt&&d.opt.mus===false)},
+function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false),mus:!(d.opt&&d.opt.mus===false),auto:['on','ask','off'].includes(d.opt&&d.opt.auto)?d.opt.auto:'on'},
   r:d.r&&typeof d.r==='object'?Object.fromEntries(Object.entries(d.r).filter(([k,v])=>okReg(k)&&v===1)):{},c:d.c&&typeof d.c==='object'?d.c:{},p:d.p&&typeof d.p==='object'?d.p:{},my:Array.isArray(d.my)?d.my.map(normP).filter(Boolean):[],routes:Array.isArray(d.routes)?d.routes.map(normR).filter(Boolean):[]}}
 
 let S=blank(),tab='karte',sub='my',q='',onlyV=false,showRoute='';
@@ -295,8 +298,14 @@ async function loadCountries(){try{const r=await fetch('https://cdn.jsdelivr.net
     if(best){let x=0,y=0;best.forEach(c=>{x+=c[0];y+=c[1]});centers[f.iso]=[x/best.length,y/best.length]}
     const bb=[180,90,-180,-90];polys.forEach(p=>p[0].forEach(c=>{if(c[0]<bb[0])bb[0]=c[0];if(c[1]<bb[1])bb[1]=c[1];if(c[0]>bb[2])bb[2]=c[0];if(c[1]>bb[3])bb[3]=c[1]}));countryFeats.push({iso:f.iso,polys,bb,area:polys.reduce((a,p)=>a+ringArea(p[0])-p.slice(1).reduce((h,r)=>h+ringArea(r),0),0)})});
   countryLayer=L.geoJSON(feats,{renderer:svgR,style:cStyle,onEachFeature:(f,l)=>{if(f.iso)isoLayers[f.iso]=l;l.on('click',e=>{L.DomEvent.stopPropagation(e);if(map.getZoom()<5){if(f.iso)cycle(f.iso);else toast(f.properties.name+' ist nicht in der Länderliste.')}else placeTap(e.latlng)})}}).addTo(map);
-  countryLayer.bringToBack();if(showRoute)drawRoute();
+  countryLayer.bringToBack();if(showRoute)drawRoute();loadParts();
 }catch(e){toast('Ländergrenzen konnten nicht geladen werden.')}}
+async function loadParts(){const feats=[];await Promise.all(PARTS.map(async([iso,,,file])=>{try{const r=await fetch('https://cdn.jsdelivr.net/npm/world-geojson@3.5.3/areas/united_kingdom/'+file+'.json');if(!r.ok)return;const j=await r.json();
+    const polys=[];(j.features||[j]).forEach(f=>{const g=f.geometry||f;if(g.type==='Polygon')polys.push(g.coordinates);else if(g.type==='MultiPolygon')polys.push(...g.coordinates)});if(!polys.length)return;
+    const bb=[180,90,-180,-90];let best=null;polys.forEach(p=>{if(!best||p[0].length>best.length)best=p[0];p[0].forEach(c=>{if(c[0]<bb[0])bb[0]=c[0];if(c[1]<bb[1])bb[1]=c[1];if(c[0]>bb[2])bb[2]=c[0];if(c[1]>bb[3])bb[3]=c[1]})});
+    let x=0,y=0;best.forEach(c=>{x+=c[0];y+=c[1]});centers[iso]=[x/best.length,y/best.length];
+    countryFeats.push({iso,part:1,polys,bb,area:0});feats.push({type:'Feature',iso,properties:{name:iso},geometry:{type:'MultiPolygon',coordinates:polys}})}catch(e){}}));
+  if(feats.length&&countryLayer){countryLayer.addData(feats);render(tab!=='karte')}}
 map.on('zoomend',()=>{countryLayer&&countryLayer.setStyle(cStyle);regLayer&&regLayer.setStyle(regStyle)});
 
 /* ---------- Bundesstaaten und Regionen (Option) ---------- */
@@ -337,9 +346,9 @@ const offlineCand=(ll,base)=>({name:base+' '+new Date().toLocaleString('de-DE',{
 map.on('popupopen',e=>{const el=e.popup.getElement();if(el&&!el._wired){el._wired=1;el.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){act(b);}})}});
 
 function keyPlace(key,v){/* Ort aus Popup übernehmen; liefert Stopp-ID */
-  if(key==='cand'){if(!cand)return null;let p=S.my.find(x=>x.name===cand.name&&hav(x.ll,cand.ll)<0.3);if(!p){p=normP({...cand,id:uid(),v:0});S.my.push(p)}if(v!==undefined)p.v=p.v===v?0:v;if(p.v===1&&p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1;return 'm:'+p.id}
-  if(key.startsWith('m:')){const p=S.my.find(x=>x.id===key.slice(2));if(p&&v!==undefined){p.v=p.v===v?0:v;if(p.v===1&&p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}return key}
-  if(v===1){if(S.p[key])delete S.p[key];else{S.p[key]=1;const p=PI[key];if(p&&p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}}
+  if(key==='cand'){if(!cand)return null;let p=S.my.find(x=>x.name===cand.name&&hav(x.ll,cand.ll)<0.3);if(!p){p=normP({...cand,id:uid(),v:0});S.my.push(p)}if(v!==undefined)p.v=p.v===v?0:v;return 'm:'+p.id}
+  if(key.startsWith('m:')){const p=S.my.find(x=>x.id===key.slice(2));if(p&&v!==undefined)p.v=p.v===v?0:v;return key}
+  if(v===1){if(S.p[key])delete S.p[key];else S.p[key]=1}
   if(v===2){/* Wunschziel für Listen-Orte: als eigener Ort merken */const p=PI[key];if(p){let m=S.my.find(x=>x.name===p.name&&hav(x.ll,p.ll)<0.3);if(!m){m=normP({name:p.name,t:p.t,iso:p.iso,ll:p.ll,v:2});S.my.push(m)}else m.v=m.v===2?0:2}}
   return key}
 
@@ -381,14 +390,41 @@ function inPoly(p,ll){if(!p.g||!p.bb)return false;const[x,y]=ll;if(x<p.bb[0]||x>
 /* Stadt zum Ort: Photon nennt eine Stadt, bestätigt wird sie nur, wenn es dazu in der Nähe einen echten
    Stadt- oder Ortseintrag (place=city/town) gibt. Name auf Deutsch, sonst Englisch; ohne lateinische Schrift kein Eintrag. */
 const latin=s=>/[a-zÀ-ɏ]/i.test(s||'');
-async function cityOf(ll,rev){const x=rev||await geoReverse(ll);if(!x||!x.city)return null;
+async function cityOf(ll,rev,dry){const x=rev||await geoReverse(ll);if(!x||!x.city)return null;
   const find=async lang=>{const r=await fetch(`https://photon.komoot.io/api/?lang=${lang}&limit=10&osm_tag=place&q=${encodeURIComponent(x.city)}&lat=${ll[1]}&lon=${ll[0]}`);if(!r.ok)throw 0;const j=await r.json();
     for(const f of j.features||[]){const pr=f.properties||{};if(!['city','town'].includes(pr.osm_value))continue;const y=fromPhoton(f);if(y&&hav(y.ll,ll)<40)return y}return null};
   let y=await find('de');if(!y)return null;
   if(!latin(y.name)){const e=await find('en');if(e&&latin(e.name))y=e;else return null}
   let m=S.my.find(p=>p.t==='c'&&nrm(p.name)&&nrm(p.name)===nrm(y.name)&&hav(p.ll,y.ll)<40);if(m)return m;
-  m=normP({name:y.name,t:'c',iso:CBY[y.iso]?y.iso:(CBY[x.iso]?x.iso:''),ll:y.ll,v:0,chk:1,auto:1});S.my.push(m);return m}
-async function alsoTick(ll,prev,first,fromList,quiet,rev){const got=[],ids=[];let ok=true;const tick=p=>{if(!S.p[p.id]){S.p[p.id]=1;ids.push(p.id);got.push(p.t==='p'&&!/park|parque|parc/i.test(p.name)?'Nationalpark '+p.name:p.name);if(p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}};
+  m=normP({name:y.name,t:'c',iso:CBY[y.iso]?y.iso:(CBY[x.iso]?x.iso:''),ll:y.ll,v:0,chk:1,auto:1});if(dry){m._new=1;return m}S.my.push(m);return m}
+/* Nach dem Abhaken eines Ortes: Land, Stadt, Parks, Welterbe und Sehenswürdigkeiten am selben Ort.
+   Einstellung „Mit abhaken“: on = automatisch (Übersicht über „Ansehen“), ask = vorher auswählen, off = nichts */
+let ALSO=null;
+async function alsoFind(ll,kind,rev){const pl=[];let city=null,ok=true;
+  if(kind!=='p'){PL.forEach(p=>{if(S.p[p.id])return;if((p.t==='s'&&hav(p.ll,ll)<0.3)||(p.t==='u'&&hav(p.ll,ll)<1.5)||(p.t==='p'&&inPoly(p,ll)))pl.push(p)});
+    try{city=await cityOf(ll,rev,true)}catch(e){ok=false}}
+  return{pl,city,ok}}
+function setItem(x,on){if(x.iso){if(on){S.c[x.iso]=1;partUp(x.iso)}else if(x.was)S.c[x.iso]=x.was;else delete S.c[x.iso];return}
+  if(x.id){if(on)S.p[x.id]=1;else delete S.p[x.id];return}
+  const m=x.m;if(on){if(!S.my.includes(m))S.my.push(m);m.v=1}else if(x.isNew&&!S.routes.some(r=>r.stops.includes('m:'+m.id)))S.my=S.my.filter(p=>p!==m);else m.v=x.was||0}
+const nameList=a=>a.length>3?a.slice(0,2).join(', ')+' und '+(a.length-2)+' weitere':a.length>1?a.slice(0,-1).join(', ')+' und '+a[a.length-1]:a[0];
+async function tickedWith(ll,iso,kind,prev,label,rev){const mode=S.opt.auto;if(mode==='off'){toast(label+' abgehakt',prev);return{ok:true}}
+  if(mode==='ask')toast('Suche, was dazugehört …');
+  const f=await alsoFind(ll,kind,rev);const items=[];const city=f.city&&f.city.v!==1?f.city:null;
+  const isos=[...new Set([iso,iso==='GB'&&isoAt(ll[0],ll[1],1),city&&city.iso,...f.pl.map(p=>p.iso)])].filter(i=>i&&CBY[i]&&S.c[i]!==1);
+  isos.forEach(i=>items.push({iso:i,was:S.c[i]||0,name:CBY[i].de,sub:'Land',on:true}));
+  if(city){const isNew=!!city._new;delete city._new;items.push({m:city,isNew,was:city.v,name:city.name,sub:'Stadt',on:true})}
+  f.pl.forEach(p=>items.push({id:p.id,name:p.name,sub:TYPE[p.t],on:true}));
+  if(!items.length){toast(label+' abgehakt',prev);return{ok:f.ok}}
+  ALSO={items,mode,prev,label};
+  if(mode==='ask'){$('toast').classList.remove('on');showAlso();return{ok:f.ok}}
+  items.forEach(x=>setItem(x,true));save();ALSO.mode='done';
+  toast(label+' abgehakt, dazu '+nameList(items.map(x=>x.name)),null,{label:'Ansehen',fn:showAlso});return{ok:f.ok}}
+function showAlso(){const A=ALSO;if(!A)return;const ask=A.mode==='ask';
+  sh.innerHTML=`<h3>${ask?'Mit abhaken?':'Mit abgehakt'}</h3><p class="note" style="margin-top:0">${esc(A.label)} ist abgehakt. ${ask?'Das liegt am selben Ort. Wähle aus, was du mit abhaken möchtest.':'Das wurde automatisch mit abgehakt. Antippen zum Entfernen.'}</p>`
+  +A.items.map((x,i)=>`<div class="row"><div class="t"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></div><button class="tg${x.on?' v':''}" data-al="${i}">${x.on?'Besucht':'Abhaken'}</button></div>`).join('')
+  +`<div class="actions">${ask?`<button class="btn pe" data-act="alsoOk">Übernehmen</button><button class="btn" data-act="alsoNo">Nichts mit abhaken</button>`:'<button class="btn pe" data-act="closeSheet">Fertig</button>'}</div>`;ov.classList.add('on')}
+async function alsoTick(ll,prev,first,fromList,quiet,rev){const got=[],ids=[];let ok=true;if(S.opt.auto==='off')return{ok,got,ids};const tick=p=>{if(!S.p[p.id]){S.p[p.id]=1;ids.push(p.id);got.push(p.t==='p'&&!/park|parque|parc/i.test(p.name)?'Nationalpark '+p.name:p.name);if(p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}};
   if(first)toast(first,prev);
   if(!fromList){PL.forEach(p=>{if((p.t==='s'&&hav(p.ll,ll)<0.3)||(p.t==='u'&&hav(p.ll,ll)<1.5)||(p.t==='p'&&inPoly(p,ll)))tick(p)});
     try{const m=await cityOf(ll,rev);if(m&&m.v!==1){m.v=1;ids.push('m:'+m.id);got.push(m.name);if(m.iso&&CBY[m.iso]&&!S.c[m.iso])S.c[m.iso]=1}}catch(e){ok=false}}
@@ -514,7 +550,7 @@ async function loadParks(){let txt='';for(const u of PARK_SRC){try{const r=await
 
 /* ---------- Import: Fotos und Google Timeline ---------- */
 function inRing(x,y,r){let ins=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
-function isoAt(lon,lat){for(const f of countryFeats){if(lon<f.bb[0]||lon>f.bb[2]||lat<f.bb[1]||lat>f.bb[3])continue;
+function isoAt(lon,lat,part){for(const f of countryFeats){if(!!f.part!==!!part)continue;if(lon<f.bb[0]||lon>f.bb[2]||lat<f.bb[1]||lat>f.bb[3])continue;
   for(const poly of f.polys){if(inRing(lon,lat,poly[0])){let hole=false;for(let i=1;i<poly.length;i++)if(inRing(lon,lat,poly[i])){hole=true;break}if(!hole)return f.iso}}}return null}
 const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
 function prog(msg){sh.innerHTML=`<h3>Import</h3><p>${esc(msg)}</p>`;ov.classList.add('on')}
@@ -577,7 +613,7 @@ async function importTimeline(file){prog('Timeline wird gelesen …');let o;
 
 /* ---------- Länder-Steckbrief (Wikidata, 30 Tage zwischengespeichert) ---------- */
 let infoIso=null;
-function infoQ(iso){return `SELECT (GROUP_CONCAT(DISTINCT ?capL;separator=", ") AS ?cap) (GROUP_CONCAT(DISTINCT ?curL;separator=", ") AS ?cur) (GROUP_CONCAT(DISTINCT ?lanL;separator=", ") AS ?lan) (MAX(?pop) AS ?p) (MAX(?ar) AS ?a) (SAMPLE(?cc) AS ?call) (SAMPLE(?sd) AS ?side) WHERE { ?c wdt:P297 "${iso}". FILTER NOT EXISTS { ?c wdt:P576 ?x } OPTIONAL { ?c wdt:P36 ?cp. ?cp rdfs:label ?capL. FILTER(LANG(?capL)="de") } OPTIONAL { ?c wdt:P38 ?cu. ?cu rdfs:label ?curL. FILTER(LANG(?curL)="de") } OPTIONAL { ?c wdt:P37 ?la. ?la rdfs:label ?lanL. FILTER(LANG(?lanL)="de") } OPTIONAL { ?c wdt:P1082 ?pop } OPTIONAL { ?c wdt:P2046 ?ar } OPTIONAL { ?c wdt:P474 ?cc } OPTIONAL { ?c wdt:P1622 ?sd } }`}
+function infoQ(iso){return `SELECT (GROUP_CONCAT(DISTINCT ?capL;separator=", ") AS ?cap) (GROUP_CONCAT(DISTINCT ?curL;separator=", ") AS ?cur) (GROUP_CONCAT(DISTINCT ?lanL;separator=", ") AS ?lan) (MAX(?pop) AS ?p) (MAX(?ar) AS ?a) (SAMPLE(?cc) AS ?call) (SAMPLE(?sd) AS ?side) WHERE { ?c wdt:${iso.length>2?'P300':'P297'} "${iso}". FILTER NOT EXISTS { ?c wdt:P576 ?x } OPTIONAL { ?c wdt:P36 ?cp. ?cp rdfs:label ?capL. FILTER(LANG(?capL)="de") } OPTIONAL { ?c wdt:P38 ?cu. ?cu rdfs:label ?curL. FILTER(LANG(?curL)="de") } OPTIONAL { ?c wdt:P37 ?la. ?la rdfs:label ?lanL. FILTER(LANG(?lanL)="de") } OPTIONAL { ?c wdt:P1082 ?pop } OPTIONAL { ?c wdt:P2046 ?ar } OPTIONAL { ?c wdt:P474 ?cc } OPTIONAL { ?c wdt:P1622 ?sd } }`}
 async function countryInfo(iso){let all={};try{all=JSON.parse(localStorage.getItem('globetick_info')||'{}')}catch(e){}
   if(all[iso]&&Date.now()-all[iso].at<30*864e5)return all[iso].d;
   const r=await fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(infoQ(iso)),{headers:{Accept:'application/sparql-results+json'}});if(!r.ok)throw 0;const j=await r.json();const b=(j.results.bindings||[])[0]||{};const v=k=>b[k]?b[k].value:'';
@@ -594,15 +630,16 @@ function showInfo(iso){const c=CBY[iso];if(!c)return;infoIso=iso;
   .catch(()=>{if(infoIso===iso&&$('infoBody'))$('infoBody').innerHTML='<p class="note">Der Steckbrief konnte nicht geladen werden. Bist du online?</p>'})}
 
 /* ---------- Zustände ---------- */
-function cycle(iso){const st=S.c[iso]||0;const nx=S.opt.wish?(st===0?1:st===1?2:0):(st===1?0:1);if(nx)S.c[iso]=nx;else delete S.c[iso];save();toast((CBY[iso]||{de:iso}).de+': '+(nx===1?'besucht':nx===2?'Wunschziel':'Markierung entfernt'))}
-function setC(iso,v){if(S.c[iso]===v)delete S.c[iso];else S.c[iso]=v;save()}
+function cycle(iso){const st=S.c[iso]||0;const nx=S.opt.wish?(st===0?1:st===1?2:0):(st===1?0:1);if(nx)S.c[iso]=nx;else delete S.c[iso];partUp(iso);save();toast((CBY[iso]||{de:iso}).de+': '+(nx===1?'besucht':nx===2?'Wunschziel':'Markierung entfernt'))}
+const partUp=iso=>{const c=CBY[iso];if(c&&c.part&&S.c[iso]===1&&S.c[c.part]!==1)S.c[c.part]=1};
+function setC(iso,v){if(S.c[iso]===v)delete S.c[iso];else S.c[iso]=v;partUp(iso);save()}
 
 /* ---------- Ansichten ---------- */
 const cntT=t=>PL.filter(p=>p.t===t&&S.p[p.id]).length+S.my.filter(p=>p.t===t&&p.v===1&&!(PL.find(x=>x.name===p.name&&S.p[x.id]))).length;
 /* Kennzahlen: besuchte Punkte (Orte und Landesmitten), Landfläche, Extrempunkte, Zeitzonen */
 function visitedPts(){const pts=[];PL.forEach(p=>{if(S.p[p.id])pts.push({name:p.name,ll:p.ll})});S.my.forEach(p=>{if(p.v===1)pts.push({name:p.name,ll:p.ll})});
   COUNTRIES.forEach(c=>{if(S.c[c.iso]===1&&centers[c.iso])pts.push({name:c.de,ll:centers[c.iso]})});return pts}
-function kpis(){const vis=COUNTRIES.filter(c=>S.c[c.iso]===1);const set=new Set(vis.map(c=>c.iso));let area=0;countryFeats.forEach(f=>{if(set.has(f.iso))area+=f.area||0});
+function kpis(){const vis=COUNTRIES.filter(c=>S.c[c.iso]===1);const set=new Set(vis.map(c=>c.iso));let area=0;countryFeats.forEach(f=>{if(set.has(f.iso)&&!f.part)area+=f.area||0});
   const pts=visitedPts();let N=null,Sd=null;pts.forEach(p=>{if(!N||p.ll[1]>N.ll[1])N=p;if(!Sd||p.ll[1]<Sd.ll[1])Sd=p});
   const tz=new Set(pts.map(p=>Math.round(p.ll[0]/15)%24));
   return{area,share:area/148940000*100,N,S:Sd,tz:tz.size,hemN:pts.some(p=>p.ll[1]>0),hemS:pts.some(p=>p.ll[1]<0),hemE:pts.some(p=>p.ll[0]>0),hemW:pts.some(p=>p.ll[0]<0),n:vis.filter(c=>!c.extra).length,conts:new Set(vis.map(c=>c.cont)).size}}
@@ -635,7 +672,7 @@ function renderStats(){const vis=COUNTRIES.filter(c=>S.c[c.iso]===1);const n=vis
   $('routeSel').innerHTML=`<option value="">Keine Route anzeigen</option>`+S.routes.map(r=>`<option value="${esc(r.id)}"${r.id===showRoute?' selected':''}>Route: ${esc(r.name)}</option>`).join('')}
 function vLand(){const qq=nrm(q);const list=COUNTRIES.filter(c=>!qq||cMatch(c,qq)).filter(c=>!onlyV||(S.opt.wish?S.c[c.iso]:S.c[c.iso]===1));
   const prog=Object.entries(CONT).map(([k,l])=>{const all=COUNTRIES.filter(c=>c.cont===k&&(!c.extra||k==='AN'));const v=all.filter(c=>S.c[c.iso]===1).length;return `<div class="prog"><span>${l}</span><div class="track"><div class="fill" style="width:${v/all.length*100}%"></div></div><span class="num">${v} / ${all.length}</span></div>`}).join('');
-  let h='';for(const[k,l]of Object.entries(CONT)){const g=list.filter(c=>c.cont===k);if(!g.length)continue;h+=`<h3>${l}</h3>`+g.map(c=>`<div class="row"><img class="fl" loading="lazy" alt="" src="${flagUrl(c.iso,80)}"><div class="t"><button class="nm" data-info="${c.iso}">${esc(c.de)} <span>ⓘ</span></button>${c.extra?(c.iso==='AQ'?'<small>Zählt für den Kontinent, nicht zu den 195 Ländern</small>':'<small>Gebiet, zählt nicht zu den 195</small>'):''}</div><button class="lk" data-flyc="${c.iso}">Karte</button><button class="tg${S.c[c.iso]===1?' v':''}" data-cv="${c.iso}">Besucht</button>${S.opt.wish?`<button class="tg${S.c[c.iso]===2?' w':''}" data-cw="${c.iso}">Wunsch</button>`:''}</div>`).join('')}
+  let h='';for(const[k,l]of Object.entries(CONT)){const g=list.filter(c=>c.cont===k);if(!g.length)continue;h+=`<h3>${l}</h3>`+g.map(c=>`<div class="row"><img class="fl" loading="lazy" alt="" src="${flagUrl(c.iso,80)}"><div class="t"><button class="nm" data-info="${c.iso}">${esc(c.de)} <span>ⓘ</span></button>${c.extra?(c.iso==='AQ'?'<small>Zählt für den Kontinent, nicht zu den 195 Ländern</small>':(c.part?'<small>Landesteil des Vereinigten Königreichs, zählt nicht zu den 195</small>':'<small>Gebiet, zählt nicht zu den 195</small>')):''}</div><button class="lk" data-flyc="${c.iso}">Karte</button><button class="tg${S.c[c.iso]===1?' v':''}" data-cv="${c.iso}">Besucht</button>${S.opt.wish?`<button class="tg${S.c[c.iso]===2?' w':''}" data-cw="${c.iso}">Wunsch</button>`:''}</div>`).join('')}
   const mine=COUNTRIES.filter(c=>S.c[c.iso]===1);const wish=COUNTRIES.filter(c=>S.c[c.iso]===2);
   const grid=arr=>`<div class="flags">${arr.map(c=>`<button data-flyc="${c.iso}"><img loading="lazy" alt="" src="${flagUrl(c.iso,160)}">${esc(c.de)}</button>`).join('')}</div>`;
   return `<h2>Länder</h2><div class="card">${prog}</div>
@@ -646,7 +683,7 @@ function vOrte(){const segs=`<div class="seg">${[['my','Meine Orte'],['s','Sehen
     const lr=LAST?`<div class="actions" style="margin:4px 0 10px"><button class="btn${LAST.ok?'':' pe'}" data-act="showRep">Zuletzt nachgetragen · ${new Date(LAST.at).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${LAST.ok?'':' · offen'}</button></div>`:'';
     return `<h2>Orte</h2>${segs}<p class="note">Alles, was du über die Suche oder per Tippen auf die Karte gespeichert hast.</p>${lr}
     ${S.my.length?`<input class="search" id="q" type="search" placeholder="Meine Orte durchsuchen" value="${esc(q)}">`+hits(list.length,qq)+list.map(p=>`<div class="row mine"><div class="t"><b>${esc(p.name)}</b>${p.pend?'<small>Name folgt, sobald du online bist</small>':''}<select class="ty" data-mt="${esc(p.id)}" aria-label="Kategorie">${['c','a','p','u','s','o'].map(k=>`<option value="${k}"${p.t===k?' selected':''}>${TYPE[k]}</option>`).join('')}</select>${CBY[p.iso]?'<small> · '+esc(CBY[p.iso].de)+'</small>':''}</div><button class="lk" data-fly="m:${esc(p.id)}">Karte</button><button class="tg${p.v===1?' v':''}" data-mv="${esc(p.id)}">Besucht</button><button class="tg${p.v===2?' w':''}" data-mw="${esc(p.id)}">Wunsch</button><button class="mini" data-mdel="${esc(p.id)}" aria-label="Löschen">×</button></div>`).join(''):`<div class="empty">Such oben in der Karte nach einem Ort oder zoom rein und tippe auf die Karte. So speicherst du jeden Ort der Welt.</div>`}`}
-  const all=PL.filter(p=>p.t===sub);const ex=cExact(qq);const list=all.filter(p=>sightOk(p)||S.p[p.id]).filter(p=>!qq||(ex?p.iso===ex.iso||p.cc===ex.iso:nrm(p.name).includes(qq)||cMatch(CBY[p.iso],qq))).filter(p=>!onlyV||S.p[p.id]);const v=all.filter(p=>S.p[p.id]).length;
+  const all=PL.filter(p=>p.t===sub);const ex=cExact(qq);const list=all.filter(p=>sightOk(p)||S.p[p.id]).filter(p=>!qq||(ex?(ex.part?p.iso===ex.part&&isoAt(p.ll[0],p.ll[1],1)===ex.iso:p.iso===ex.iso||p.cc===ex.iso):nrm(p.name).includes(qq)||cMatch(CBY[p.iso],qq))).filter(p=>!onlyV||S.p[p.id]);const v=all.filter(p=>S.p[p.id]).length;
   const info=sub==='p'?(parkN?`${v} von ${parkN.toLocaleString('de-DE')} besucht. Alle Nationalparks von Wikidata, sortiert nach Bekanntheit. Liegt ein besuchter Ort in einem Park, wird er automatisch mit abgehakt.`:`${v} besucht. Die vollständige Liste wird gerade geladen oder ist nicht erreichbar, bis dahin siehst du eine Auswahl.`):sub==='s'?(sightN?`${v} von ${sightN.toLocaleString('de-DE')} besucht. Die bekanntesten Sehenswürdigkeiten der Welt, sortiert nach Fotos auf Wikimedia Commons und Wikipedia-Artikeln.${S.opt.mus?'':' Museen sind ausgeblendet (Optionen).'}`:'Die Liste wird geladen oder ist gerade nicht erreichbar.'):sub==='u'?(whN?`${v} von ${whN.toLocaleString('de-DE')} Welterbestätten besucht. Die vollständige Liste kommt von Wikidata.`:`${v} besucht. Weltweit gibt es über 1.200 Welterbestätten. Die vollständige Liste wird gerade geladen oder ist nicht erreichbar, bis dahin siehst du eine Auswahl.`):`${v} besucht. Die Liste ist eine Auswahl bekannter Orte. Fehlt einer, such ihn auf der Karte.`;
   return `<h2>Orte</h2>${segs}<p class="note">${info}</p>
   <input class="search" id="q" type="search" placeholder="Name oder Land suchen" value="${esc(q)}"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur besuchte</button></div>${ex?'':csug(qq)}${hits(list.length,qq)}
@@ -679,6 +716,9 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <label class="sw"><input type="checkbox" id="optReg"${S.opt.regions?' checked':''}><span>Bundesstaaten und Regionen<small>Für USA, Kanada, Australien, Brasilien, Indien und Deutschland. Weit herausgezoomt hakt Antippen dann die Region ab statt des Landes. Die Übersicht steht unter Länder. Lädt einmalig etwa 2,5 MB.</small></span></label>
   <label class="sw"><input type="checkbox" id="optDe"${S.opt.de?' checked':''}><span>Kartenbeschriftung auf Deutsch<small>Orte stehen auf der Karte mit deutschem Namen, zum Beispiel Kairo, darunter der Name in Landessprache. Kartenstil von openstreetmap.de.</small></span></label>
   <label class="sw"><input type="checkbox" id="optMus"${S.opt.mus?' checked':''}><span>Museen bei Sehenswürdigkeiten zeigen<small>Ausgeschaltet blendet die Liste reine Museen aus, etwa Louvre oder British Museum. Orte wie Schloss Versailles oder das Kolosseum bleiben, ebenso Museen, die du schon abgehakt hast.</small></span></label></div>
+  <div class="card"><b>Mit abhaken</b><p class="note" style="margin:6px 0 10px">Hakst du einen Ort ab, gehören oft Land, Stadt, Nationalpark, Welterbe oder Sehenswürdigkeiten am selben Ort dazu.</p>
+  <select class="f" id="optAuto" aria-label="Mit abhaken">${[['on','Automatisch'],['ask','Mit Bestätigung'],['off','Aus']].map(([k,l])=>`<option value="${k}"${S.opt.auto===k?' selected':''}>${l}</option>`).join('')}</select>
+  <p class="note" style="margin:8px 0 0">${S.opt.auto==='ask'?'Vor dem Abhaken siehst du eine Liste und wählst aus.':S.opt.auto==='off'?'Es wird nur der Ort abgehakt, den du antippst.':'Alles wird sofort mit abgehakt. Über „Ansehen“ siehst du die Liste und kannst Einzelnes entfernen.'}</p></div>
   <div class="card"><b>Import</b>
   <p class="note" style="margin:6px 0 10px"><b style="font-size:inherit;color:var(--ink)">Aus Fotos:</b> Wähle Reisefotos aus deiner Mediathek, gern viele auf einmal. Wichtig: Tippe in der Fotoauswahl oben auf „Optionen“ und schalte den Standort ein, sonst entfernt das iPhone die Koordinaten. Die Fotos werden nur auf deinem Handy gelesen und nirgends hochgeladen.</p>
   <label class="btn solid" style="margin:0">Fotos auswählen<input type="file" id="impPhotos" accept="image/*" multiple hidden></label>
@@ -691,7 +731,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-11d. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-11f. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -702,7 +742,7 @@ function render(noMap){renderStats();document.querySelectorAll('#tabs button').f
 
 /* ---------- Routen-Editor ---------- */
 const ov=$('ov'),sh=$('sheet');let R=null;
-function closeSheet(){ov.classList.remove('on');R=null;infoIso=null}
+function closeSheet(){ov.classList.remove('on');R=null;infoIso=null;ALSO=null}
 function editRoute(r,firstStop){const isNew=!r;R=r?JSON.parse(JSON.stringify(r)):{id:uid(),name:'',start:'',end:'',note:'',stops:firstStop?[firstStop]:[],modes:firstStop?['car']:[],nights:firstStop?[0]:[],sn:firstStop?['']:[]};R._new=isNew;openN.clear();
   sh.innerHTML=`<h3>${isNew?'Neue Route':'Route bearbeiten'}</h3>
   <label for="rn">Name</label><input class="f" id="rn" value="${esc(R.name)}" placeholder="z. B. Patagonien im März">
@@ -816,12 +856,12 @@ function act(b){const d=b.dataset;
   if(d.cv||d.cw){const iso=d.cv||d.cw;setC(iso,d.cv?1:2);if(ov.classList.contains('on')&&infoIso===iso)showInfo(iso);return}
   if(d.flyc){if(ov.classList.contains('on'))closeSheet();const c=centers[d.flyc];if(c){showMap();const l=isoLayers[d.flyc];l?map.flyToBounds(l.getBounds(),{maxZoom:6}):map.flyTo([c[1],c[0]],5)}return}
   if(d.fly){const p=resolve(d.fly);if(p.ll)flyTo(p.ll,d.fly[0]==='p'?9:d.fly[0]==='s'?15:'auw'.includes(d.fly[0])?13:11);return}
-  if(d.lv){const prev=JSON.stringify(S);keyPlace(d.lv,1);save();if(S.p[d.lv])alsoTick(PI[d.lv].ll,prev,'',true);return}
-  if(d.mv||d.mw){const prev=JSON.stringify(S);const p=S.my.find(x=>x.id===(d.mv||d.mw));if(p){const v=d.mv?1:2;p.v=p.v===v?0:v;if(p.v===1&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1}save();if(p&&p.v===1&&!p.pend)alsoTick(p.ll,prev,'').then(r=>{if(r&&r.ok){p.chk=1;save()}});return}
+  if(d.lv){const prev=JSON.stringify(S);keyPlace(d.lv,1);save();const p=PI[d.lv];if(S.p[d.lv])tickedWith(p.ll,p.iso,p.t,prev,p.name);else toast(p.name+': Haken entfernt',prev);return}
+  if(d.mv||d.mw){const prev=JSON.stringify(S);const p=S.my.find(x=>x.id===(d.mv||d.mw));if(p){const v=d.mv?1:2;p.v=p.v===v?0:v}save();if(p&&p.v===1)tickedWith(p.ll,p.iso,'m',prev,p.name).then(r=>{if(r&&r.ok&&!p.pend){p.chk=1;save()}});return}
   if(d.mdel){const prev=JSON.stringify(S);const used=S.routes.some(r=>r.stops.includes('m:'+d.mdel));if(used)return toast('Dieser Ort ist Teil einer Route. Entferne ihn zuerst dort.');S.my=S.my.filter(x=>x.id!==d.mdel);save();return toast('Ort gelöscht',prev)}
   if(d.pv||d.pw){const key=d.pv||d.pw,prev=JSON.stringify(S);const id=keyPlace(key,d.pv?1:2);map.closePopup();save();
     const r=id?resolve(id):{},on=id&&(id[0]==='m'?r.my&&r.my.v===1:S.p[id]);
-    if(d.pv&&on&&r.ll&&!(r.my&&r.my.pend))return alsoTick(r.ll,prev,'Als besucht gespeichert.').then(x=>{if(x&&x.ok&&r.my){r.my.chk=1;save()}});
+    if(d.pv&&on&&r.ll)return tickedWith(r.ll,r.iso,id[0]==='m'?'m':(PI[id]||{}).t,prev,r.name).then(x=>{if(x&&x.ok&&r.my&&!r.my.pend){r.my.chk=1;save()}});
     return toast(d.pv?(on?(r.my&&r.my.pend?'Gespeichert. Der Name wird nachgetragen, sobald du online bist.':'Als besucht gespeichert'):'Markierung entfernt'):'Als Wunschziel gespeichert',prev)}
   if(d.pr){const id=keyPlace(d.pr);return addToRoute(id,d.rid)}
   if(d.sl!==undefined||d.so!==undefined){const x=found[+(d.sl??d.so)];$('sres').innerHTML='';$('sq').blur();if(!x)return;
@@ -847,7 +887,10 @@ function act(b){const d=b.dataset;
   if(d.rc){readRen();if(S.c[d.rc]===1)delete S.c[d.rc];else S.c[d.rc]=1;save();return showReport()}
   if(d.rp){readRen();if(d.rp.startsWith('m:')){const m=S.my.find(p=>p.id===d.rp.slice(2));if(m&&m.auto&&m.v===1&&!S.routes.some(r=>r.stops.includes('m:'+m.id))){S.my=S.my.filter(p=>p!==m);LAST.ids=LAST.ids.filter(i=>i!==d.rp);storeLast()}else if(m)m.v=m.v===1?0:1}else if(S.p[d.rp])delete S.p[d.rp];else S.p[d.rp]=1;save();return showReport()}
   if(d.rfly){readRen();closeSheet();const p=resolve(d.rfly);if(p.ll)flyTo(p.ll,d.rfly[0]==='p'?9:14);return}
+  if(d.al!==undefined&&ALSO){const x=ALSO.items[+d.al];if(!x)return;x.on=!x.on;if(ALSO.mode==='done'){setItem(x,x.on);save()}return showAlso()}
   const a=d.act;if(!a)return;
+  if(a==='alsoOk'&&ALSO){const A=ALSO,sel=A.items.filter(x=>x.on);sel.forEach(x=>setItem(x,true));closeSheet();save();toast(A.label+' abgehakt'+(sel.length?', dazu '+nameList(sel.map(x=>x.name)):''),A.prev);return}
+  if(a==='alsoNo'&&ALSO){const A=ALSO;closeSheet();toast(A.label+' abgehakt',A.prev);return}
   if(a==='repOk'){readRen();if(LAST){LAST.ok=1;storeLast()}closeSheet();render(true)}
   if(a==='repLater'){readRen();closeSheet();toast('Du findest es später unter Orte.')}
   if(a==='showRep')showReport();
@@ -889,6 +932,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='optWish'){S.opt.wish=t.checked;save()}
   if(t.id==='optDe'){S.opt.de=t.checked;save();setTiles()}
   if(t.id==='optMus'){S.opt.mus=t.checked;save()}
+  if(t.id==='optAuto'){S.opt.auto=t.value;save()}
   if(t.id==='optReg'){S.opt.regions=t.checked;save();showRegions(t.checked)}
   if(t.id==='impPhotos'&&t.files.length){importPhotos([...t.files]);t.value=''}
   if(t.id==='impTimeline'&&t.files[0]){importTimeline(t.files[0]);t.value=''}
