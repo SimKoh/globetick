@@ -79,9 +79,9 @@ det = details(ranked)
 
 
 # 2b) Doppelte und Unterteile entfernen (der bekanntere Eintrag bleibt)
-GEN = re.compile(r'parque nacional natural|parque nacional|parc national|parco nazionale|national park complex|national ?park|nationalpark|nacional|national|precinct|complex|park')
+GEN = re.compile(r'taman nasional|nationaal park|nasjonalpark|parque nacional natural|parque nacional|parc national|parco nazionale|national park complex|national ?park|nationalpark|nacional|national|precinct|complex|park')
 DIR = re.compile(r'north|south|east|west|upper|lower|nord|sud|ost|west')  # Nord- und Südteil sind verschiedene Parks
-DROP = re.compile(r'unnamed|project|kernzone|au(ss|ß)enzone', re.I)
+DROP = re.compile(r'unnamed|project|kernzone|au(ss|ß)enzone|conservation (park|area|unit)|tiger reserve|forest reserve|nature reserve', re.I)
 
 
 def corn(s):
@@ -126,7 +126,7 @@ for i in ranked:
                 dd = km(p, ll_of(k)); same = cc == dk.get('cc', '')
                 if dd < 1.5 and same and ci and ck and (ci in ck or ck in ci):
                     hit = k
-                elif dd < 60 and same and ci and ck and (ci == ck or (difflib.SequenceMatcher(None, ci, ck).ratio() >= 0.85
+                elif dd < 60 and same and ci and ck and (ci == ck or (difflib.SequenceMatcher(None, ci, ck).ratio() >= 0.9
                         and DIR.sub('', ci) != DIR.sub('', ck))):
                     hit = k
                 elif dd < 60 and conj and len(ck) > 3 and ck in ci:
