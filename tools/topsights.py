@@ -6,7 +6,7 @@ JOB wählt, was berechnet wird; RUN wird hochgezählt, um einen weiteren Durchla
   'parks':  Nationalparks mit Grenzen (tools/parks.py -> parks.json, parks.txt)
 """
 JOB = 'parks'
-RUN = 8
+RUN = 9
 import runpy
 
 runpy.run_path('tools/sights_build.py' if JOB == 'sights' else 'tools/parks.py', run_name='__main__')
