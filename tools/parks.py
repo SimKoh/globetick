@@ -52,6 +52,17 @@ for b in res:
     c = cand.setdefault(i, {'links': int(b['s']['value']), 'co': b['co']['value'], 'osm': ''})
     if 'osm' in b and not c['osm'] and b['osm']['value'].isdigit():
         c['osm'] = b['osm']['value']
+# Nationalparks, die Wikidata unter einer anderen Art führt (z. B. „National Park and Preserve“)
+FORCE = ['Lake Clark National Park and Preserve', 'New River Gorge National Park and Preserve', 'Virgin Islands National Park',
+         'Gates of the Arctic National Park and Preserve', 'Glacier Bay National Park and Preserve', 'Katmai National Park and Preserve',
+         'Wrangell–St. Elias National Park and Preserve', 'Denali National Park and Preserve', 'Great Sand Dunes National Park and Preserve']
+q2 = ('SELECT ?i ?s ?co ?osm WHERE { VALUES ?l { %s } ?i rdfs:label ?l; wikibase:sitelinks ?s; wdt:P625 ?co. '
+      'OPTIONAL { ?i wdt:P402 ?osm } }') % ' '.join('"%s"@en' % x for x in FORCE)
+for b in (post(WD, {'query': q2, 'format': 'json'}) or {}).get('results', {}).get('bindings', []):
+    i = qid(b['i']['value'])
+    if i not in cand:
+        cand[i] = {'links': int(b['s']['value']), 'co': b['co']['value'], 'osm': b['osm']['value'] if 'osm' in b and b['osm']['value'].isdigit() else ''}
+        log.append('ergänzt: ' + i)
 log.append(f'Kandidaten: {len(cand)}, davon mit OSM-Relation: {sum(1 for c in cand.values() if c["osm"])}')
 print(log[-1], flush=True)
 ranked = sorted(cand, key=lambda i: cand[i]['links'], reverse=True)
@@ -81,7 +92,7 @@ det = details(ranked)
 # 2b) Doppelte und Unterteile entfernen (der bekanntere Eintrag bleibt)
 GEN = re.compile(r'taman nasional|nationaal park|nasjonalpark|parque nacional natural|parque nacional|parc national|parco nazionale|national park complex|national ?park|nationalpark|nacional|national|precinct|complex|park')
 DIR = re.compile(r'north|south|east|west|upper|lower|nord|sud|ost|west')  # Nord- und Südteil sind verschiedene Parks
-DROP = re.compile(r'unnamed|project|kernzone|au(ss|ß)enzone|conservation (park|area|unit)|tiger reserve|forest reserve|nature reserve', re.I)
+DROP = re.compile(r'unnamed|project|kernzone|au(ss|ß)enzone|conservation (park|area|unit)|national monument|tiger reserve|forest reserve|nature reserve', re.I)
 
 
 def corn(s):
@@ -109,7 +120,8 @@ for i in ranked:
         dups.append([i, '', '', 'manuell']); continue
     d = det.get(i, {})
     name = d.get('de') or d.get('en') or ''
-    if not name or DROP.search(name) or DROP.search(d.get('en', '')):
+    us_other = d.get('cc') == 'US' and 'national park' not in d.get('en', '').lower() and 'nationalpark' not in name.lower()
+    if not name or us_other or DROP.search(name) or DROP.search(d.get('en', '')):
         dups.append([i, name, '', 'Name']); continue
     try:
         p = ll_of(i)
