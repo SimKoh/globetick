@@ -1,18 +1,19 @@
 """Erzeugt eine Rangliste der Nationalparks mit vereinfachten Grenzen.
 
-Kandidaten: alle Wikidata-Objekte, die ein Nationalpark sind (P31 Q46169),
+Kandidaten: alle Wikidata-Objekte, die ein Nationalpark sind (P31/P279* Q46169, also auch
+„Nationalpark der USA“, „Nationalpark Südafrikas“ usw.),
 mit Koordinaten und nicht aufgelöst. Rangfolge: Zahl der Wikipedia-Sprachversionen.
 Grenzen: OpenStreetMap-Relation aus Wikidata (P402), geladen über Overpass
 (hier auf GitHub mit beliebig vielen Versuchen, nicht in der App), dann
 zu Ringen zusammengesetzt und vereinfacht (etwa 300 m Genauigkeit).
 """
-import json, math, os, subprocess, time, urllib.parse, urllib.request
+import difflib, json, math, os, re, subprocess, time, unicodedata, urllib.parse, urllib.request
 
 WD = 'https://query.wikidata.org/sparql'
 OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
        'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
 UA = 'GlobetickBot/1.3 (https://simkoh.github.io/globetick; github.com/SimKoh/globetick)'
-BOUNDS = 3000      # Grenzen für die bekanntesten n Parks laden
+BOUNDS = 9000      # Grenzen für die bekanntesten n Parks laden
 TOL = 0.003        # Vereinfachung in Grad (etwa 300 m)
 log = []
 T0 = time.time()
@@ -42,7 +43,7 @@ def post(url, params, tries=4, timeout=200):
 qid = lambda u: u.rsplit('/', 1)[1]
 
 # 1) Kandidaten
-q = ('SELECT ?i ?s ?co ?osm WHERE { ?i wdt:P31 wd:Q46169; wikibase:sitelinks ?s; wdt:P625 ?co. '
+q = ('SELECT ?i ?s ?co ?osm WHERE { ?t wdt:P279* wd:Q46169. ?i wdt:P31 ?t; wikibase:sitelinks ?s; wdt:P625 ?co. '
      'FILTER NOT EXISTS { ?i wdt:P576 [] } OPTIONAL { ?i wdt:P402 ?osm } }')
 res = post(WD, {'query': q, 'format': 'json'})['results']['bindings']
 cand = {}
@@ -75,6 +76,76 @@ def details(ids):
 
 
 det = details(ranked)
+
+
+# 2b) Doppelte und Unterteile entfernen (der bekanntere Eintrag bleibt)
+GEN = re.compile(r'parque nacional natural|parque nacional|parc national|parco nazionale|national park complex|national ?park|nationalpark|nacional|national|precinct|complex|park')
+DIR = re.compile(r'north|south|east|west|upper|lower|nord|sud|ost|west')  # Nord- und Südteil sind verschiedene Parks
+DROP = re.compile(r'unnamed|project|kernzone|au(ss|ß)enzone', re.I)
+
+
+def corn(s):
+    s = unicodedata.normalize('NFD', (s or '').lower())
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    s = GEN.sub('', re.sub(r'\(.*?\)', '', s))
+    return re.sub(r'[^a-z0-9]', '', s)
+
+
+def ll_of(i):
+    a = cand[i]['co'].replace('Point(', '').replace(')', '').split()
+    return float(a[0]), float(a[1])
+
+
+def km(a, b):
+    r = math.pi / 180
+    h = math.sin((b[1] - a[1]) * r / 2) ** 2 + math.cos(a[1] * r) * math.cos(b[1] * r) * math.sin((b[0] - a[0]) * r / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+MANUAL = {'Q80344'}  # Berg Olymp: der Berg selbst, der Park ist „Nationalpark Olympos“
+kept, grid, dups = [], {}, []
+for i in ranked:
+    if i in MANUAL:
+        dups.append([i, '', '', 'manuell']); continue
+    d = det.get(i, {})
+    name = d.get('de') or d.get('en') or ''
+    if not name or DROP.search(name) or DROP.search(d.get('en', '')):
+        dups.append([i, name, '', 'Name']); continue
+    try:
+        p = ll_of(i)
+    except Exception:
+        continue
+    ci, cc = corn(name), d.get('cc', '')
+    conj = bool(re.search(r' und | and |, ', name))
+    key = (round(p[0]), round(p[1]))
+    hit = None
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for k in grid.get((key[0] + dx, key[1] + dy), []):
+                dk = det.get(k, {}); ck = corn(dk.get('de') or dk.get('en') or '')
+                dd = km(p, ll_of(k)); same = cc == dk.get('cc', '')
+                if dd < 1.5 and same and ci and ck and (ci in ck or ck in ci):
+                    hit = k
+                elif dd < 60 and same and ci and ck and (ci == ck or (difflib.SequenceMatcher(None, ci, ck).ratio() >= 0.85
+                        and DIR.sub('', ci) != DIR.sub('', ck))):
+                    hit = k
+                elif dd < 60 and conj and len(ck) > 3 and ck in ci:
+                    hit = k
+                if hit:
+                    break
+            if hit:
+                break
+        if hit:
+            break
+    if hit:
+        dups.append([i, name, hit, (det.get(hit, {}).get('de') or det.get(hit, {}).get('en') or '')])
+        if not cand[hit]['osm'] and cand[i]['osm']:
+            cand[hit]['osm'] = cand[i]['osm']
+        continue
+    kept.append(i); grid.setdefault(key, []).append(i)
+log.append(f'Doppelte/Unterteile entfernt: {len(dups)}, bleiben: {len(kept)}')
+print(log[-1], flush=True)
+ranked = kept
 
 
 # 3) Grenzen: Wege einer Relation zu Ringen zusammensetzen
@@ -255,7 +326,7 @@ for rank, i in enumerate(ranked, 1):
                 'osm': c['osm'], 'km2': round(sum(area_km2(r) for r in g)) if g else 0,
                 'pts': sum(len(r) for r in g) if g else 0, 'rings': g or []})
 json.dump({'generated': time.strftime('%Y-%m-%d %H:%M'), 'complete': all(i in geo or i in NOGEO for i in top),
-           'log': log, 'nogeo': sorted(NOGEO), 'items': out},
+           'log': log, 'nogeo': sorted(NOGEO), 'dups': dups, 'items': out},
           open('parks.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('fertig:', len(out), 'mit Grenzen:', sum(1 for o in out if o['rings']))
 
