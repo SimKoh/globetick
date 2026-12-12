@@ -231,7 +231,7 @@ function migCities(){let ch=false;const mk=(id,v)=>{const c=OLDC[id];let p=S.my.
   S.routes.forEach(r=>{r.stops=r.stops.map(x=>{if(x.startsWith('c:')&&OLDC[x]){ch=true;return 'm:'+mk(x,0).id}return x})});return ch}
 S.my.forEach(p=>{if(p.t==='c'&&p.chk&&!/[a-zÀ-ɏ]/i.test(p.name))p.auto=1});
 if(migCities())try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}
-function save(){migCities();S.at=Date.now();try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){toast('Speichern fehlgeschlagen: Speicher voll?')}render()}
+function save(){migCities();S.at=Date.now();try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){toast('Speichern fehlgeschlagen: Speicher voll?')}render();schedSync()}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 const centers={};
@@ -629,6 +629,55 @@ function showInfo(iso){const c=CBY[iso];if(!c)return;infoIso=iso;
     $('infoBody').innerHTML=`<dl>${row('Hauptstadt',d.cap)}${row('Sprache',d.lan)}${row('Währung',d.cur)}${row('Einwohner',d.pop?d.pop.toLocaleString('de-DE'):'')}${row('Fläche',d.area?Math.round(d.area).toLocaleString('de-DE')+' km²':'')}${row('Vorwahl',d.call?(d.call[0]==='+'?d.call:'+'+d.call):'')}${row('Verkehr',d.side?d.side+' fahren':'')}</dl>`})
   .catch(()=>{if(infoIso===iso&&$('infoBody'))$('infoBody').innerHTML='<p class="note">Der Steckbrief konnte nicht geladen werden. Bist du online?</p>'})}
 
+/* ---------- Konto und Abgleich (optional, eigener Cloudflare Worker, Code in server/worker.js) ----------
+   Das Passwort verlässt das Gerät nie: daraus wird mit PBKDF2 ein Schlüssel abgeleitet, nur der geht an den Server.
+   Abgleich: Versionsnummer vom Server; haben sich beide Seiten geändert, werden die Daten zusammengeführt. */
+const SYNC_API='https://globetick-api.kohlruss-simon.workers.dev';
+let SY=null;try{SY=JSON.parse(localStorage.getItem('globetick_sync')||'null')}catch(e){}
+const storeSY=()=>{try{SY?localStorage.setItem('globetick_sync',JSON.stringify(SY)):localStorage.removeItem('globetick_sync')}catch(e){}};
+let syBusy=false,syT=null,syErr='';
+async function deriveKey(user,pass){const te=new TextEncoder();const k=await crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('auth-v1:'+user),iterations:310000},k,256);return btoa(String.fromCharCode(...new Uint8Array(bits)))}
+async function api(method,path,body){const r=await fetch(SYNC_API.replace(/\/$/,'')+path,{method,headers:{'Content-Type':'application/json',...(SY&&SY.token?{Authorization:'Bearer '+SY.token}:{})},body:body?JSON.stringify(body):undefined});
+  let j=null;try{j=await r.json()}catch(e){}j=j||{};
+  if(r.status===401&&SY&&path!=='/login'&&path!=='/signup'){SY=null;storeSY();render(true);toast('Du wurdest abgemeldet. Bitte unter Optionen neu anmelden.')}return{s:r.status,j}}
+function mergeS(a,b){const m=normS(JSON.parse(JSON.stringify(a))),o=normS(b);
+  Object.entries(o.c).forEach(([k,v])=>{if(m.c[k]!==1)m.c[k]=v});Object.assign(m.p,o.p);Object.assign(m.r,o.r);
+  o.my.forEach(p=>{const x=m.my.find(y=>y.id===p.id);if(!x)m.my.push(p);else if(p.v===1&&x.v!==1)x.v=1});
+  o.routes.forEach(r=>{if(!m.routes.some(x=>x.id===r.id))m.routes.push(r)});m.bak=Math.max(m.bak||0,o.bak||0);return m}
+function schedSync(){if(!SYNC_API||!SY||syBusy)return;clearTimeout(syT);syT=setTimeout(()=>syncNow(),4000)}
+async function syncNow(manual){if(!SYNC_API||!SY||syBusy)return;if(!navigator.onLine){if(manual)toast('Keine Verbindung. Der Abgleich folgt, sobald du online bist.');return}
+  syBusy=true;clearTimeout(syT);if(tab==='optionen')render(true);let changedLocal=false;
+  try{for(let i=0;i<3;i++){const g=await api('GET','/data/globetick');if(!SY)return;if(g.s!==200||typeof g.j.ver!=='number')throw g;
+      const mine=S.at>(SY.lastAt||0);
+      if(g.j.ver===SY.ver&&!mine)break;
+      if(g.j.doc&&g.j.ver!==SY.ver){if(!mine&&SY.ver!==null){S=normS(g.j.doc);changedLocal=true;SY.ver=g.j.ver;save();SY.lastAt=S.at;storeSY();break}
+        S=mergeS(S,g.j.doc);changedLocal=true;save()}
+      const u=await api('PUT','/data/globetick',{ifVer:g.j.ver,doc:S});if(!SY)return;
+      if(u.s===409)continue;if(u.s!==200)throw u;
+      SY.ver=u.j.ver;SY.lastAt=S.at;storeSY();break}
+    SY.at=Date.now();syErr='';storeSY();if(changedLocal){drawRoute()}if(manual)toast('Abgeglichen')}
+  catch(e){syErr=(e&&e.j&&e.j.message)||'Server nicht erreichbar';if(manual)toast('Abgleich fehlgeschlagen: '+syErr)}
+  finally{syBusy=false;if(tab==='optionen')render(true);if(SY&&S.at>(SY.lastAt||0))schedSync()}}
+async function syLogin(signup){const user=($('syUser').value||'').trim().toLowerCase(),pass=$('syPass').value||'';
+  if(!/^[a-z0-9._-]{3,40}$/.test(user))return toast('Benutzername: 3 bis 40 Zeichen, nur a bis z, Ziffern, Punkt, Strich oder Unterstrich.');
+  if(pass.length<8)return toast('Das Passwort braucht mindestens 8 Zeichen.');
+  if(signup&&pass!==$('syPass2').value)return toast('Die beiden Passwörter stimmen nicht überein.');
+  toast(signup?'Konto wird erstellt …':'Anmeldung läuft …');
+  try{const key=await deriveKey(user,pass);const r=await api('POST',signup?'/signup':'/login',{user,key});
+    if(r.s!==200||!r.j.token)return toast(r.j.message||'Der Server antwortet nicht wie erwartet. Ist der neue Server-Code schon mit „Deploy“ veröffentlicht?');
+    SY={user:r.j.user,token:r.j.token,ver:null,lastAt:0,at:0};storeSY();render(true);toast(signup?'Konto erstellt. Deine Daten werden hochgeladen.':'Angemeldet. Deine Daten werden abgeglichen.');await syncNow(true)}
+  catch(e){toast('Der Server ist nicht erreichbar. Bist du online?')}}
+function vSync(){if(!SYNC_API)return'';
+  if(!SY)return `<div class="card"><b>Konto und Abgleich</b><p class="note" style="margin:6px 0 0">Freiwillig: Mit einem Konto liegen deine Daten zusätzlich auf deinem eigenen Server und werden zwischen deinen Geräten abgeglichen. Ohne Konto bleibt alles nur auf diesem Gerät.</p>
+  <label for="syUser">Benutzername</label><input class="f" id="syUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+  <label for="syPass">Passwort</label><input class="f" id="syPass" type="password" autocomplete="current-password">
+  <label for="syPass2">Passwort wiederholen <span style="font-weight:400;color:var(--mut)">(nur für ein neues Konto)</span></label><input class="f" id="syPass2" type="password" autocomplete="new-password">
+  <p class="note">Es gibt keine E-Mail-Adresse und kein Zurücksetzen. Ein vergessenes Passwort kann niemand wiederherstellen, auch du nicht. Die Daten auf diesem Gerät bleiben davon unberührt.</p>
+  <div class="actions" style="margin-bottom:0"><button class="btn pe" data-act="syLogin">Anmelden</button><button class="btn" data-act="sySignup">Konto erstellen</button></div></div>`;
+  return `<div class="card"><b>Konto und Abgleich</b><p class="note" style="margin:6px 0 0">Angemeldet als <b style="font-size:inherit;color:var(--ink)">${esc(SY.user)}</b>. ${syBusy?'Wird gerade abgeglichen …':SY.at?'Zuletzt abgeglichen am '+new Date(SY.at).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' Uhr.':'Noch nicht abgeglichen.'}${syErr?' Letzter Versuch fehlgeschlagen: '+esc(syErr)+'.':''} Änderungen werden automatisch abgeglichen, sobald du online bist.</p>
+  <div class="actions" style="margin-bottom:0"><button class="btn pe" data-act="sySync">Jetzt abgleichen</button><button class="btn" data-act="syLogout">Abmelden</button><button class="btn red" data-act="syDel">Konto löschen</button></div></div>`}
+
 /* ---------- Zustände ---------- */
 function cycle(iso){const st=S.c[iso]||0;const nx=S.opt.wish?(st===0?1:st===1?2:0):(st===1?0:1);if(nx)S.c[iso]=nx;else delete S.c[iso];partUp(iso);save();toast((CBY[iso]||{de:iso}).de+': '+(nx===1?'besucht':nx===2?'Wunschziel':'Markierung entfernt'))}
 const partUp=iso=>{const c=CBY[iso];if(c&&c.part&&S.c[iso]===1&&S.c[c.part]!==1)S.c[c.part]=1};
@@ -725,18 +774,20 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <p class="note" style="margin:16px 0 10px"><b style="font-size:inherit;color:var(--ink)">Aus Google Maps Timeline:</b> In Google Maps auf dein Profilbild, dann Einstellungen → Persönliche Inhalte → Timeline-Daten exportieren und die Datei speichern. Hier öffnen.</p>
   <label class="btn" style="margin:0">Timeline-Datei öffnen<input type="file" id="impTimeline" accept=".json,application/json" hidden></label>
   <p class="note" style="margin:12px 0 0">Vor dem Übernehmen siehst du, was gefunden wurde. Danach kannst du alles mit „Rückgängig“ zurücknehmen.</p></div>
-  <div class="card"><b>Daten</b>${standalone?'':`<p class="note" style="margin:6px 0 0"><b style="font-size:inherit;color:var(--ink)">Als App installieren:</b> Am iPhone in Safari das Teilen-Symbol, dann „Zum Home-Bildschirm“.</p>`}
-  <p class="note">Deine Daten liegen nur auf diesem Gerät. ${S.bak?'Zuletzt gesichert am '+new Date(S.bak).toLocaleDateString('de-DE')+'.':'Noch nie gesichert.'} Ist die letzte Sicherung älter als einen Monat, erinnert dich die App.</p>
+  ${vSync()}<div class="card"><b>Daten</b>${standalone?'':`<p class="note" style="margin:6px 0 0"><b style="font-size:inherit;color:var(--ink)">Als App installieren:</b> Am iPhone in Safari das Teilen-Symbol, dann „Zum Home-Bildschirm“.</p>`}
+  <p class="note">${SY&&SYNC_API?'Deine Daten liegen auf diesem Gerät und auf deinem Server.':'Deine Daten liegen nur auf diesem Gerät.'} ${S.bak?'Zuletzt gesichert am '+new Date(S.bak).toLocaleDateString('de-DE')+'.':'Noch nie gesichert.'} Ist die letzte Sicherung älter als einen Monat, erinnert dich die App.</p>
   <p class="note"><b style="font-size:inherit;color:var(--ink)">In iCloud oder Google Drive sichern:</b> Tippe auf „Sichern“ und wähle im Teilen-Menü „In Dateien sichern“, dann iCloud Drive oder Google Drive. Zum Wiederherstellen öffnest du die Datei unten mit „Datei öffnen“.</p>
   <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
   <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
   <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-11g. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-12. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
   const a=document.activeElement&&document.activeElement.id==='q';const pos=a?document.activeElement.selectionStart:0;
+  const keep=['syUser','syPass','syPass2'].map(id=>[id,$(id)?$(id).value:null,document.activeElement&&document.activeElement.id===id]);
   $('view').innerHTML={karte:()=>'',land:vLand,orte:vOrte,routen:vRouten,optionen:vOpt}[tab]();
+  keep.forEach(([id,v,f])=>{const el=$(id);if(el&&v!==null){el.value=v;if(f)el.focus()}});
   if(a&&$('q')){$('q').focus();try{$('q').setSelectionRange(pos,pos)}catch(e){}}
   if(!noMap){countryLayer&&countryLayer.setStyle(cStyle);regLayer&&regLayer.setStyle(regStyle);drawPlaces()}}
 
@@ -913,6 +964,12 @@ function act(b){const d=b.dataset;
   if(a==='shareImg')shareImage();
   if(a==='exportFile')doExport();
   if(a==='importAll')importText($('impAll').value);
+  if(a==='syLogin')syLogin(false);
+  if(a==='sySignup')syLogin(true);
+  if(a==='sySync')syncNow(true);
+  if(a==='syLogout'){api('POST','/logout').catch(()=>{});SY=null;syErr='';storeSY();render(true);toast('Abgemeldet. Deine Daten bleiben auf diesem Gerät.')}
+  if(a==='syDel'){sh.innerHTML=`<h3>Konto löschen?</h3><p>Dein Konto <b>${esc(SY?SY.user:'')}</b> und alle Daten darin werden vom Server gelöscht. Die Daten auf diesem Gerät bleiben erhalten.</p><div class="actions"><button class="btn red" data-act="syDelOk">Endgültig löschen</button><button class="btn" data-act="closeSheet">Abbrechen</button></div>`;ov.classList.add('on')}
+  if(a==='syDelOk'){closeSheet();api('DELETE','/account').then(r=>{if(r.s===200){SY=null;storeSY();render(true);toast('Konto gelöscht. Die Daten auf diesem Gerät sind noch da.')}else toast(r.j.message||'Löschen fehlgeschlagen.')}).catch(()=>toast('Der Server ist nicht erreichbar.'))}
   if(a==='wipe'){const prev=JSON.stringify(S);S=blank();showRoute='';save();drawRoute();toast('Alles gelöscht',prev)}
 }
 function doExport(){S.bak=Date.now();save();saveFile('globetick-'+new Date().toLocaleDateString('sv')+'.json','application/json',JSON.stringify(S,null,1))}
@@ -948,7 +1005,8 @@ map.on('movestart',()=>{$('sres').innerHTML=''});
 
 render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();const parksReady=loadParks().catch(()=>{});/* erst prüfen, wenn die Parkgrenzen da sind */const bg=()=>parksReady.then(resolvePending).then(()=>setTimeout(checkVisited,3000));countriesReady.then(()=>setTimeout(bg,1500));window.addEventListener('online',()=>setTimeout(bg,1500));if(S.opt.regions)showRegions(true);setTimeout(()=>{if(LAST&&!LAST.ok&&!ov.classList.contains('on'))showReport();else backupReminder()},2500);
 window.addEventListener('hashchange',checkHash);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(SY)setTimeout(()=>syncNow(),2000);window.addEventListener('online',()=>setTimeout(()=>syncNow(),1000));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY)syncNow()});
 }
 </script>
 </body>

@@ -1,0 +1,11 @@
+// Cloudflare-Einstellungen für den Sync-Server. Cloudflare baut den Worker bei jedem Push auf main
+// aus diesem Ordner (Root directory: server) und veröffentlicht ihn mit "npx wrangler deploy".
+{
+  "name": "globetick-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "globetick" }
+  ]
+}
