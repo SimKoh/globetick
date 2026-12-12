@@ -1007,6 +1007,7 @@ render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();
 window.addEventListener('hashchange',checkHash);
 if(SY)setTimeout(()=>syncNow(),2000);window.addEventListener('online',()=>setTimeout(()=>syncNow(),1000));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY)syncNow()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
