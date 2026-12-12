@@ -1,0 +1,12 @@
+// Cloudflare-Einstellungen für den Sync-Server (Code in server/worker.js).
+// Cloudflare baut bei jedem Push auf main und veröffentlicht mit "npx wrangler deploy".
+// Die App selbst läuft weiter über GitHub Pages, nicht über Cloudflare.
+{
+  "name": "globetick-api",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "globetick" }
+  ]
+}
