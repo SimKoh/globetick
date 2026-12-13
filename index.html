@@ -478,7 +478,7 @@ function localHits(text,n){const qq=nrm(text);if(!qq)return[];const rk=(...ns)=>
 let found=[];
 $('sq').addEventListener('input',e=>{const h=localHits(e.target.value,5);found=h;$('sres').innerHTML=h.map((x,i)=>`<button data-sl="${i}">${esc(x.name)} <small>${esc(x.sub)}</small></button>`).join('')+(e.target.value.trim()?'<div class="hint2">Bestätigen, um weltweit zu suchen</div>':'')});
 $('sform').addEventListener('submit',e=>{e.preventDefault();$('sq').blur();onlineSearch()});
-document.addEventListener('submit',e=>{if(e.target.id==='rform'){e.preventDefault();$('rq').blur();rOnline()}});
+document.addEventListener('submit',e=>{if(e.target.id==='rform'){e.preventDefault();$('rq').blur();rOnline()}if(e.target.id==='authForm'){e.preventDefault();document.activeElement&&document.activeElement.blur();syLogin(authMode==='signup')}});
 async function onlineSearch(){const t=$('sq').value.trim();if(!t)return;$('sres').innerHTML='<button disabled>Suche läuft …</button>';
   try{const res=await geoSearch(t);found=res;$('sres').innerHTML=res.length?res.map((x,i)=>`<button data-so="${i}">${esc(x.name)} <small>${esc([TYPE[x.t],x.where].filter(Boolean).join(' · '))}</small></button>`).join(''):'<button disabled>Nichts gefunden</button>'}
   catch(err){$('sres').innerHTML='<button disabled>Keine Verbindung zur Ortssuche</button>'}}
@@ -666,17 +666,23 @@ async function syLogin(signup){const user=($('syUser').value||'').trim().toLower
   toast(signup?'Konto wird erstellt …':'Anmeldung läuft …');
   try{const key=await deriveKey(user,pass);const r=await api('POST',signup?'/signup':'/login',{user,key});
     if(r.s!==200||!r.j.token)return toast(r.j.message||'Der Server antwortet nicht wie erwartet. Ist der neue Server-Code schon mit „Deploy“ veröffentlicht?');
-    SY={user:r.j.user,token:r.j.token,ver:null,lastAt:0,at:0};storeSY();render(true);toast(signup?'Konto erstellt. Deine Daten werden hochgeladen.':'Angemeldet. Deine Daten werden abgeglichen.');await syncNow(true)}
+    SY={user:r.j.user,token:r.j.token,ver:null,lastAt:0,at:0};storeSY();closeSheet();render(true);toast(signup?'Konto erstellt. Deine Daten werden hochgeladen.':'Angemeldet. Deine Daten werden abgeglichen.');await syncNow(true)}
   catch(e){toast('Der Server ist nicht erreichbar. Bist du online?')}}
 function vSync(){if(!SYNC_API)return'';
-  if(!SY)return `<div class="card"><b>Konto und Abgleich</b><p class="note" style="margin:6px 0 0">Freiwillig: Mit einem Konto liegen deine Daten zusätzlich auf deinem eigenen Server und werden zwischen deinen Geräten abgeglichen. Ohne Konto bleibt alles nur auf diesem Gerät.</p>
-  <label for="syUser">Benutzername</label><input class="f" id="syUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
-  <label for="syPass">Passwort</label><input class="f" id="syPass" type="password" autocomplete="current-password">
-  <label for="syPass2">Passwort wiederholen <span style="font-weight:400;color:var(--mut)">(nur für ein neues Konto)</span></label><input class="f" id="syPass2" type="password" autocomplete="new-password">
-  <p class="note">Es gibt keine E-Mail-Adresse und kein Zurücksetzen. Ein vergessenes Passwort kann niemand wiederherstellen, auch du nicht. Die Daten auf diesem Gerät bleiben davon unberührt.</p>
-  <div class="actions" style="margin-bottom:0"><button class="btn pe" data-act="syLogin">Anmelden</button><button class="btn" data-act="sySignup">Konto erstellen</button></div></div>`;
-  return `<div class="card"><b>Konto und Abgleich</b><p class="note" style="margin:6px 0 0">Angemeldet als <b style="font-size:inherit;color:var(--ink)">${esc(SY.user)}</b>. ${syBusy?'Wird gerade abgeglichen …':SY.at?'Zuletzt abgeglichen am '+new Date(SY.at).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' Uhr.':'Noch nicht abgeglichen.'}${syErr?' Letzter Versuch fehlgeschlagen: '+esc(syErr)+'.':''} Änderungen werden automatisch abgeglichen, sobald du online bist.</p>
+  if(!SY)return `<div class="card"><b>Konto</b><p class="note" style="margin:6px 0 0">Freiwillig. Mit einem Konto werden deine Daten zusätzlich online gespeichert und zwischen deinen Geräten abgeglichen. Ohne Konto bleibt alles nur auf diesem Gerät.</p>
+  <div class="actions" style="margin-bottom:0"><button class="btn pe" data-auth="login">Anmelden</button><button class="btn" data-auth="signup">Konto erstellen</button></div></div>`;
+  return `<div class="card"><b>Konto</b><p class="note" style="margin:6px 0 0">Angemeldet als <b style="font-size:inherit;color:var(--ink)">${esc(SY.user)}</b>. ${syBusy?'Wird gerade abgeglichen …':SY.at?'Zuletzt abgeglichen am '+new Date(SY.at).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' Uhr.':'Noch nicht abgeglichen.'}${syErr?' Letzter Versuch fehlgeschlagen: '+esc(syErr)+'.':''} Änderungen werden automatisch abgeglichen, sobald du online bist.</p>
   <div class="actions" style="margin-bottom:0"><button class="btn pe" data-act="sySync">Jetzt abgleichen</button><button class="btn" data-act="syLogout">Abmelden</button><button class="btn red" data-act="syDel">Konto löschen</button></div></div>`}
+/* Dialog zum Anmelden oder Konto erstellen; oben umschaltbar, Eingaben bleiben beim Wechsel erhalten */
+let authMode='login';
+function showAuth(mode){const v=id=>$(id)?$(id).value:'';const u=v('syUser'),pw=v('syPass'),pw2=v('syPass2');authMode=mode;const up=mode==='signup';
+  sh.innerHTML=`<h3>${up?'Konto erstellen':'Anmelden'}</h3><div class="seg" role="tablist"><button type="button" data-auth="login" aria-pressed="${!up}">Anmelden</button><button type="button" data-auth="signup" aria-pressed="${up}">Konto erstellen</button></div>
+  <form id="authForm"><label for="syUser">Benutzername</label><input class="f" id="syUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
+  <label for="syPass">Passwort</label><input class="f" id="syPass" type="password" autocomplete="${up?'new-password':'current-password'}" enterkeyhint="${up?'next':'go'}">
+  ${up?`<label for="syPass2">Passwort wiederholen</label><input class="f" id="syPass2" type="password" autocomplete="new-password" enterkeyhint="go">
+  <p class="note">Benutzername: 3 bis 40 Zeichen, nur a bis z, Ziffern, Punkt, Strich oder Unterstrich. Passwort: mindestens 8 Zeichen. Es gibt keine E-Mail-Adresse und kein Zurücksetzen: Ein vergessenes Passwort kann niemand wiederherstellen.</p>`:`<p class="note">Melde dich mit dem Konto an, das du auf einem anderen Gerät erstellt hast. Die Daten beider Geräte werden zusammengeführt.</p>`}
+  <div class="actions"><button type="submit" class="btn pe">${up?'Konto erstellen':'Anmelden'}</button><button type="button" class="btn" data-act="closeSheet">Abbrechen</button></div></form>`;
+  ov.classList.add('on');$('syUser').value=u;$('syPass').value=pw;if($('syPass2'))$('syPass2').value=pw2;($('syUser').value?$('syPass'):$('syUser')).focus()}
 
 /* ---------- Zustände ---------- */
 function cycle(iso){const st=S.c[iso]||0;const nx=S.opt.wish?(st===0?1:st===1?2:0):(st===1?0:1);if(nx)S.c[iso]=nx;else delete S.c[iso];partUp(iso);save();toast((CBY[iso]||{de:iso}).de+': '+(nx===1?'besucht':nx===2?'Wunschziel':'Markierung entfernt'))}
@@ -774,13 +780,17 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <p class="note" style="margin:16px 0 10px"><b style="font-size:inherit;color:var(--ink)">Aus Google Maps Timeline:</b> In Google Maps auf dein Profilbild, dann Einstellungen → Persönliche Inhalte → Timeline-Daten exportieren und die Datei speichern. Hier öffnen.</p>
   <label class="btn" style="margin:0">Timeline-Datei öffnen<input type="file" id="impTimeline" accept=".json,application/json" hidden></label>
   <p class="note" style="margin:12px 0 0">Vor dem Übernehmen siehst du, was gefunden wurde. Danach kannst du alles mit „Rückgängig“ zurücknehmen.</p></div>
-  ${vSync()}<div class="card"><b>Daten</b>${standalone?'':`<p class="note" style="margin:6px 0 0"><b style="font-size:inherit;color:var(--ink)">Als App installieren:</b> Am iPhone in Safari das Teilen-Symbol, dann „Zum Home-Bildschirm“.</p>`}
-  <p class="note">${SY&&SYNC_API?'Deine Daten liegen auf diesem Gerät und auf deinem Server.':'Deine Daten liegen nur auf diesem Gerät.'} ${S.bak?'Zuletzt gesichert am '+new Date(S.bak).toLocaleDateString('de-DE')+'.':'Noch nie gesichert.'} Ist die letzte Sicherung älter als einen Monat, erinnert dich die App.</p>
-  <p class="note"><b style="font-size:inherit;color:var(--ink)">In iCloud oder Google Drive sichern:</b> Tippe auf „Sichern“ und wähle im Teilen-Menü „In Dateien sichern“, dann iCloud Drive oder Google Drive. Zum Wiederherstellen öffnest du die Datei unten mit „Datei öffnen“.</p>
-  <div class="actions"><button class="btn solid" data-act="exportFile">Sichern</button><button class="btn" data-act="copyAll">Daten kopieren</button></div>
-  <label for="impAll">Gesicherte Daten einfügen</label><textarea id="impAll" class="search" rows="3"></textarea>
-  <div class="actions" style="margin-bottom:0"><button class="btn" data-act="importAll">Übernehmen</button><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-12. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  ${vSync()}<div class="card"><b>Daten</b>
+  <p class="note" style="margin:6px 0 0">${SY&&SYNC_API?`Gespeichert auf diesem Gerät und in deinem Konto <b style="font-size:inherit;color:var(--ink)">${esc(SY.user)}</b>.`:'Gespeichert nur auf diesem Gerät.'} ${S.bak?'Letzte Sicherung als Datei am '+new Date(S.bak).toLocaleDateString('de-DE')+'.':'Noch keine Sicherung als Datei.'}</p>
+  <h3>Sichern</h3><p class="note" style="margin:0">Speichert alles als Datei. Im Teilen-Menü „In Dateien sichern“ wählen, dann iCloud Drive oder Google Drive. Ist die letzte Sicherung älter als einen Monat, erinnert dich die App.</p>
+  <div class="actions" style="margin:10px 0 0"><button class="btn solid" data-act="exportFile">Als Datei sichern</button><button class="btn" data-act="copyAll">Als Text kopieren</button></div>
+  <h3>Wiederherstellen</h3><p class="note" style="margin:0">Gesicherte Daten werden mit den vorhandenen zusammengeführt, nichts wird überschrieben.</p>
+  <div class="actions" style="margin:10px 0 0"><label class="btn" style="margin:0">Datei öffnen<input type="file" accept=".json,application/json" id="impFile" hidden></label></div>
+  <details class="rg" style="border:0;margin-top:4px"><summary style="font-weight:600;color:var(--pe)">Kopierten Text einfügen</summary><textarea id="impAll" class="search" rows="3" aria-label="Gesicherte Daten"></textarea><div class="actions" style="margin:10px 0 0"><button class="btn" data-act="importAll">Übernehmen</button></div></details>
+  <h3>Zurücksetzen</h3><p class="note" style="margin:0">${SY&&SYNC_API?'Löscht alles auf diesem Gerät und beim nächsten Abgleich auch in deinem Konto. Direkt danach lässt es sich noch rückgängig machen.':'Löscht alles auf diesem Gerät. Direkt danach lässt es sich noch rückgängig machen.'}</p>
+  <div class="actions" style="margin:10px 0 0"><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
+  ${standalone?'':`<div class="card"><b>Als App installieren</b><p class="note" style="margin:6px 0 0">Am iPhone in Safari auf das Teilen-Symbol tippen, dann „Zum Home-Bildschirm“.</p></div>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-12b. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -942,6 +952,7 @@ function act(b){const d=b.dataset;
   if(d.rc){readRen();if(S.c[d.rc]===1)delete S.c[d.rc];else S.c[d.rc]=1;save();return showReport()}
   if(d.rp){readRen();if(d.rp.startsWith('m:')){const m=S.my.find(p=>p.id===d.rp.slice(2));if(m&&m.auto&&m.v===1&&!S.routes.some(r=>r.stops.includes('m:'+m.id))){S.my=S.my.filter(p=>p!==m);LAST.ids=LAST.ids.filter(i=>i!==d.rp);storeLast()}else if(m)m.v=m.v===1?0:1}else if(S.p[d.rp])delete S.p[d.rp];else S.p[d.rp]=1;save();return showReport()}
   if(d.rfly){readRen();closeSheet();const p=resolve(d.rfly);if(p.ll)flyTo(p.ll,d.rfly[0]==='p'?9:14);return}
+  if(d.auth)return showAuth(d.auth);
   if(d.al!==undefined&&ALSO){const x=ALSO.items[+d.al];if(!x)return;x.on=!x.on;if(ALSO.mode==='done'){setItem(x,x.on);save()}return showAlso()}
   const a=d.act;if(!a)return;
   if(a==='alsoOk'&&ALSO){const A=ALSO,sel=A.items.filter(x=>x.on);sel.forEach(x=>setItem(x,true));closeSheet();save();toast(A.label+' abgehakt'+(sel.length?', dazu '+nameList(sel.map(x=>x.name)):''),A.prev);return}
@@ -964,8 +975,6 @@ function act(b){const d=b.dataset;
   if(a==='shareImg')shareImage();
   if(a==='exportFile')doExport();
   if(a==='importAll')importText($('impAll').value);
-  if(a==='syLogin')syLogin(false);
-  if(a==='sySignup')syLogin(true);
   if(a==='sySync')syncNow(true);
   if(a==='syLogout'){api('POST','/logout').catch(()=>{});SY=null;syErr='';storeSY();render(true);toast('Abgemeldet. Deine Daten bleiben auf diesem Gerät.')}
   if(a==='syDel'){sh.innerHTML=`<h3>Konto löschen?</h3><p>Dein Konto <b>${esc(SY?SY.user:'')}</b> und alle Daten darin werden vom Server gelöscht. Die Daten auf diesem Gerät bleiben erhalten.</p><div class="actions"><button class="btn red" data-act="syDelOk">Endgültig löschen</button><button class="btn" data-act="closeSheet">Abbrechen</button></div>`;ov.classList.add('on')}
