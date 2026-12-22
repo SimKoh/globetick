@@ -202,7 +202,7 @@ const MODES={car:'Auto',bike:'Fahrrad',foot:'Zu Fuß',flight:'Flug'};
 
 /* ---------- Helfer ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
 const uid=()=>Math.random().toString(36).slice(2,10);
 const $=i=>document.getElementById(i);
 const fmtD=d=>d?d.split('-').reverse().join('.'):'';
@@ -229,7 +229,7 @@ function migCities(){let ch=false;const mk=(id,v)=>{const c=OLDC[id];let p=S.my.
     if(!p){p=normP({name:c.name,t:'c',iso:c.iso,ll:c.ll,v:0,chk:1});S.my.push(p)}if(v)p.v=1;return p};
   Object.keys(S.p).forEach(k=>{if(k.startsWith('c:')){if(OLDC[k])mk(k,1);delete S.p[k];ch=true}});
   S.routes.forEach(r=>{r.stops=r.stops.map(x=>{if(x.startsWith('c:')&&OLDC[x]){ch=true;return 'm:'+mk(x,0).id}return x})});return ch}
-S.my.forEach(p=>{if(p.t==='c'&&p.chk&&!/[a-zÀ-ɏ]/i.test(p.name))p.auto=1});
+S.my.forEach(p=>{if(p.t==='c'&&p.chk&&!/[a-z\u00c0-\u024f]/i.test(p.name))p.auto=1});
 if(migCities())try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}
 function save(){migCities();S.at=Date.now();try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){toast('Speichern fehlgeschlagen: Speicher voll?')}render();schedSync()}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -245,17 +245,21 @@ function hav(a,b){const R=6371,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r;c
 
 /* ---------- Online-Dienste ---------- */
 function ptype(pr){const k=pr.osm_key,v=pr.osm_value;if(k==='aeroway'&&v==='aerodrome')return'a';if(v==='national_park'||(k==='boundary'&&v==='protected_area'))return'p';if(k==='place'&&['city','town','village','hamlet','suburb','locality','island'].includes(v))return'c';return'o'}
+/* Land zu einem Punkt: Angabe der Ortssuche, sonst Ländergrenzen, sonst südlich von 60° S die Antarktis (Antarktisvertrag) */
+function isoGuess(ll,given){const g=String(given||'').toUpperCase();if(CBY[g])return g;let i=null;try{i=countryFeats.length?isoAt(ll[0],ll[1]):null}catch(e){}return i||(ll[1]<-60?'AQ':'')}
 function fromPhoton(f){const pr=f.properties||{};const c=f.geometry&&f.geometry.coordinates;if(!c)return null;
-  const name=pr.name||pr.city||pr.town||pr.village||pr.county||pr.state||'Ort';const iso=(pr.countrycode||'').toUpperCase();
+  const name=pr.name||pr.city||pr.town||pr.village||pr.county||pr.state||'Ort';const iso=isoGuess(c,pr.countrycode);
   const where=[pr.city&&pr.city!==name?pr.city:'',pr.state&&pr.state!==name?pr.state:'',CBY[iso]?CBY[iso].de:pr.country||''].filter(Boolean).join(', ');
   return{name,t:ptype(pr),iso,ll:[c[0],c[1]],where,city:ptype(pr)==='c'&&pr.osm_key==='place'?name:(pr.city||''),adm:pr.osm_key==='boundary'||(pr.osm_key==='place'&&['municipality','county','district','state','region','province'].includes(pr.osm_value))}}
 /* Doppelte zusammenfassen: gleicher Name und bis 2 km, oder bis 25 km wenn einer davon eine Verwaltungsgrenze ist oder die Art abweicht (Stadt und Ort). Behalten wird der Eintrag mit der genauesten Art. */
 const gRank=x=>(x.t==='o'?2:0)+(x.adm?1:0);
 function dedupGeo(list){const out=[];list.forEach(x=>{const k=nrm(x.name);const i=out.findIndex(o=>{if(nrm(o.name)!==k)return false;const d=hav(o.ll,x.ll);return d<2||((o.adm||x.adm||o.t!==x.t)&&d<25)});
   if(i<0)out.push(x);else if(gRank(x)<gRank(out[i]))out[i]=x});return out}
+/* Abfragen mit Zeitlimit: über Satelliten-Internet (Schiff, Antarktis) hängen Anfragen sonst minutenlang */
+function fetchT(url,ms,o){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(url,{...(o||{}),signal:c.signal}).finally(()=>clearTimeout(t))}
 async function geoSearch(text){let bias='';if(map.getZoom()>=4){const c=map.getCenter();bias=`&lat=${c.lat.toFixed(3)}&lon=${c.lng.toFixed(3)}`}
-  const r=await fetch('https://photon.komoot.io/api/?lang=de&limit=10&q='+encodeURIComponent(text)+bias);if(!r.ok)throw 0;const j=await r.json();return dedupGeo((j.features||[]).map(fromPhoton).filter(Boolean)).slice(0,8)}
-async function geoReverse(ll){const r=await fetch(`https://photon.komoot.io/reverse?lang=de&lat=${ll[1]}&lon=${ll[0]}`);if(!r.ok)throw 0;const j=await r.json();const f=(j.features||[])[0];return f?fromPhoton(f):null}
+  const r=await fetchT('https://photon.komoot.io/api/?lang=de&limit=10&q='+encodeURIComponent(text)+bias,12000);if(!r.ok)throw 0;const j=await r.json();return dedupGeo((j.features||[]).map(fromPhoton).filter(Boolean)).slice(0,8)}
+async function geoReverse(ll){const r=await fetchT(`https://photon.komoot.io/reverse?lang=de&lat=${ll[1]}&lon=${ll[0]}`,10000);if(!r.ok)throw 0;const j=await r.json();const f=(j.features||[])[0];return f?fromPhoton(f):null}
 
 /* Routing: FOSSGIS-OSRM, höchstens eine Anfrage pro Sekunde, Ergebnisse werden gemerkt */
 let RC={};try{RC=JSON.parse(localStorage.getItem('reiseblick_routes')||'{}')}catch(e){}
@@ -342,7 +346,7 @@ async function placeTap(latlng){const ll=[latlng.lng,latlng.lat];const p=L.popup
   try{const c=await geoReverse(ll);const x=c||{name:'Markierter Punkt',t:'o',iso:'',where:''};x.ll=ll;if(map.hasLayer(p)){map.closePopup(p);showCand(x,ll)}}
   catch(e){if(map.hasLayer(p)){map.closePopup(p);showCand(offlineCand(ll,'Markierter Punkt'),ll)}}}
 /* Ohne Internet: Punkt trotzdem speicherbar, der Name wird nachgetragen, sobald wieder Netz da ist */
-const offlineCand=(ll,base)=>({name:base+' '+new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),t:'o',iso:isoAt(ll[0],ll[1])||'',where:'Ohne Internet gespeichert, Name folgt',ll,pend:1});
+const offlineCand=(ll,base)=>({name:base+' '+new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),t:'o',iso:isoGuess(ll),where:'Ohne Internet gespeichert, Name folgt',ll,pend:1});
 map.on('popupopen',e=>{const el=e.popup.getElement();if(el&&!el._wired){el._wired=1;el.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){act(b);}})}});
 
 function keyPlace(key,v){/* Ort aus Popup übernehmen; liefert Stopp-ID */
@@ -368,19 +372,23 @@ function flyTo(ll,z){showMap();map.flyTo([ll[1],ll[0]],z||11)}
 
 /* ---------- Aktueller Standort: blauer Punkt, Ort ermitteln, Popup wie bei einem getippten Ort ---------- */
 let meMark=null,meAcc=null;
-function myLocation(){const b=document.querySelector('.msearch .loc');if(!navigator.geolocation)return toast('Dieses Gerät kann den Standort nicht bestimmen.');
+function myLocation(retry){const b=document.querySelector('.msearch .loc');if(!navigator.geolocation)return toast('Dieses Gerät kann den Standort nicht bestimmen.');
   b&&b.classList.add('busy');$('sres').innerHTML='';$('sq').blur();
   navigator.geolocation.getCurrentPosition(async pos=>{b&&b.classList.remove('busy');const{latitude:la,longitude:lo,accuracy:acc}=pos.coords;const ll=[lo,la];
     if(meMark)map.removeLayer(meMark);if(meAcc)map.removeLayer(meAcc);
     meAcc=acc>30&&acc<5000?L.circle([la,lo],{radius:acc,color:'#2f7cf6',weight:1,fillColor:'#2f7cf6',fillOpacity:.1,interactive:false}).addTo(map):null;
     meMark=L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="me-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000}).addTo(map);
-    showMap();map.flyTo([la,lo],Math.max(map.getZoom(),15));
-    let x=null;try{x=await geoReverse(ll)}catch(e){}
-    const c=x?{...x,ll,where:['Dein Standort',x.where].filter(Boolean).join(' · ')}:offlineCand(ll,'Standort');
-    map.once('moveend',()=>showCand(c,ll));if(!map._animatingZoom&&map.getCenter().distanceTo([la,lo])<5)showCand(c,ll)},
+    showMap();
+    /* Flug und Ortssuche laufen gleichzeitig; das Popup kommt, wenn beides fertig ist (Flug höchstens 2 s abwarten) */
+    const moved=new Promise(ok=>{map.once('moveend',ok);setTimeout(ok,2000)});map.flyTo([la,lo],Math.max(map.getZoom(),15));
+    const look=geoReverse(ll).catch(()=>null);const slow=setTimeout(()=>toast('Standort gefunden, Ort wird gesucht …'),2500);
+    const[x]=await Promise.all([look,moved]);clearTimeout(slow);$('toast').classList.remove('on');
+    const c=x?{...x,ll,where:['Dein Standort',x.where].filter(Boolean).join(' · ')}:offlineCand(ll,'Standort');showCand(c,ll)},
   err=>{b&&b.classList.remove('busy');
-    toast(err.code===1?'Standort nicht erlaubt. Am iPhone: Einstellungen → Datenschutz & Sicherheit → Ortungsdienste → Safari-Websites → „Beim Verwenden“.':err.code===3?'Der Standort hat zu lange gedauert. Versuch es noch einmal, am besten im Freien.':'Der Standort konnte nicht bestimmt werden.')},
-  {enableHighAccuracy:true,timeout:15000,maximumAge:30000})}
+    /* Ohne Mobilfunk (Schiff, Antarktis) braucht das GPS für den ersten Fix oft länger: einmal mit mehr Zeit wiederholen */
+    if(err.code!==1&&!retry){toast('GPS sucht noch Satelliten, das kann ohne Mobilfunk bis zu einer Minute dauern …');return myLocation(true)}
+    toast(err.code===1?'Standort nicht erlaubt. Am iPhone: Einstellungen → Datenschutz & Sicherheit → Ortungsdienste → Safari-Websites → „Beim Verwenden“.':err.code===3?'Der Standort hat zu lange gedauert. Versuch es im Freien noch einmal, mit freier Sicht zum Himmel.':'Der Standort konnte nicht bestimmt werden.')},
+  {enableHighAccuracy:true,timeout:retry?60000:20000,maximumAge:retry?600000:30000})}
 
 /* ---------- Mit abhaken: was am selben Ort liegt ----------
    Alles ohne Overpass: Sehenswürdigkeiten (bis 300 m) und Welterbe (bis 1,5 km) nach Entfernung,
@@ -684,6 +692,10 @@ function showAuth(mode){const v=id=>$(id)?$(id).value:'';const u=v('syUser'),pw=
   <div class="actions"><button type="submit" class="btn pe">${up?'Konto erstellen':'Anmelden'}</button><button type="button" class="btn" data-act="closeSheet">Abbrechen</button></div></form>`;
   ov.classList.add('on');$('syUser').value=u;$('syPass').value=pw;if($('syPass2'))$('syPass2').value=pw2;($('syUser').value?$('syPass'):$('syUser')).focus()}
 
+/* Eigene Orte ohne Land (z. B. Port Lockroy, die Ortssuche nennt dort keins) nachträglich zuordnen; besuchte haken das Land ab */
+function fixIso(){const got=[];let ch=false;S.my.forEach(p=>{if(CBY[p.iso])return;const i=isoGuess(p.ll);if(!i)return;p.iso=i;ch=true;if(p.v===1&&S.opt.auto!=='off'&&S.c[i]!==1){S.c[i]=1;partUp(i);got.push(CBY[i].de)}});
+  if(ch&&!got.length){try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}}if(got.length){save();toast('Nachträglich abgehakt: '+nameList([...new Set(got)]))}}
+
 /* ---------- Zustände ---------- */
 function cycle(iso){const st=S.c[iso]||0;const nx=S.opt.wish?(st===0?1:st===1?2:0):(st===1?0:1);if(nx)S.c[iso]=nx;else delete S.c[iso];partUp(iso);save();toast((CBY[iso]||{de:iso}).de+': '+(nx===1?'besucht':nx===2?'Wunschziel':'Markierung entfernt'))}
 const partUp=iso=>{const c=CBY[iso];if(c&&c.part&&S.c[iso]===1&&S.c[c.part]!==1)S.c[c.part]=1};
@@ -790,7 +802,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <h3>Zurücksetzen</h3><p class="note" style="margin:0">${SY&&SYNC_API?'Löscht alles auf diesem Gerät und beim nächsten Abgleich auch in deinem Konto. Direkt danach lässt es sich noch rückgängig machen.':'Löscht alles auf diesem Gerät. Direkt danach lässt es sich noch rückgängig machen.'}</p>
   <div class="actions" style="margin:10px 0 0"><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
   ${standalone?'':`<div class="card"><b>Als App installieren</b><p class="note" style="margin:6px 0 0">Am iPhone in Safari auf das Teilen-Symbol tippen, dann „Zum Home-Bildschirm“.</p></div>`}
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-12b. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-22. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -1012,7 +1024,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('sre
 ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});
 map.on('movestart',()=>{$('sres').innerHTML=''});
 
-render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();const parksReady=loadParks().catch(()=>{});/* erst prüfen, wenn die Parkgrenzen da sind */const bg=()=>parksReady.then(resolvePending).then(()=>setTimeout(checkVisited,3000));countriesReady.then(()=>setTimeout(bg,1500));window.addEventListener('online',()=>setTimeout(bg,1500));if(S.opt.regions)showRegions(true);setTimeout(()=>{if(LAST&&!LAST.ok&&!ov.classList.contains('on'))showReport();else backupReminder()},2500);
+render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();const parksReady=loadParks().catch(()=>{});/* erst prüfen, wenn die Parkgrenzen da sind */countriesReady.then(fixIso);const bg=()=>parksReady.then(resolvePending).then(()=>setTimeout(checkVisited,3000));countriesReady.then(()=>setTimeout(bg,1500));window.addEventListener('online',()=>setTimeout(bg,1500));if(S.opt.regions)showRegions(true);setTimeout(()=>{if(LAST&&!LAST.ok&&!ov.classList.contains('on'))showReport();else backupReminder()},2500);
 window.addEventListener('hashchange',checkHash);
 if(SY)setTimeout(()=>syncNow(),2000);window.addEventListener('online',()=>setTimeout(()=>syncNow(),1000));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY)syncNow()});
