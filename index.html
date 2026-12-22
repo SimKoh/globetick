@@ -213,13 +213,13 @@ const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').repl
 const flagUrl=(iso,w)=>`https://flagcdn.com/${w?'w'+w+'/':''}${iso.toLowerCase()}.${w?'png':'svg'}`;
 const okLL=ll=>Array.isArray(ll)&&ll.length===2&&isFinite(ll[0])&&isFinite(ll[1])&&Math.abs(ll[1])<=90&&Math.abs(ll[0])<=360;
 const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuws]:/.test(s);
-const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true,auto:'on'},c:{},p:{},r:{},my:[],routes:[]});
+const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true,auto:'on',air:true},c:{},p:{},r:{},my:[],routes:[]});
 const okReg=k=>/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(k);
 function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0,...(p.pend?{pend:1}:{}),...(p.chk?{chk:1}:{}),...(p.auto?{auto:1}:{})}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car'),
     nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300)),done:+r.done>0?+r.done:0}}
-function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false),mus:!(d.opt&&d.opt.mus===false),auto:['on','ask','off'].includes(d.opt&&d.opt.auto)?d.opt.auto:'on'},
+function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false),mus:!(d.opt&&d.opt.mus===false),auto:['on','ask','off'].includes(d.opt&&d.opt.auto)?d.opt.auto:'on',air:!(d.opt&&d.opt.air===false)},
   r:d.r&&typeof d.r==='object'?Object.fromEntries(Object.entries(d.r).filter(([k,v])=>okReg(k)&&v===1)):{},c:d.c&&typeof d.c==='object'?d.c:{},p:d.p&&typeof d.p==='object'?d.p:{},my:Array.isArray(d.my)?d.my.map(normP).filter(Boolean):[],routes:Array.isArray(d.routes)?d.routes.map(normR).filter(Boolean):[]}}
 
 let S=blank(),tab='karte',sub='my',q='',onlyV=false,showRoute='';
@@ -415,8 +415,10 @@ async function alsoFind(ll,kind,rev){const pl=[];let city=null,ok=true;
 function setItem(x,on){if(x.iso){if(on){S.c[x.iso]=1;partUp(x.iso)}else if(x.was)S.c[x.iso]=x.was;else delete S.c[x.iso];return}
   if(x.id){if(on)S.p[x.id]=1;else delete S.p[x.id];return}
   const m=x.m;if(on){if(!S.my.includes(m))S.my.push(m);m.v=1}else if(x.isNew&&!S.routes.some(r=>r.stops.includes('m:'+m.id)))S.my=S.my.filter(p=>p!==m);else m.v=x.was||0}
+/* Flughafen ohne Land (Option): nur Umsteigen oder Zwischenlandung zählt nicht als Besuch des Landes */
+const airOk=t=>t!=='a'||S.opt.air;
 const nameList=a=>a.length>3?a.slice(0,2).join(', ')+' und '+(a.length-2)+' weitere':a.length>1?a.slice(0,-1).join(', ')+' und '+a[a.length-1]:a[0];
-async function tickedWith(ll,iso,kind,prev,label,rev){const mode=S.opt.auto;if(mode==='off'){toast(label+' abgehakt',prev);return{ok:true}}
+async function tickedWith(ll,iso,kind,prev,label,rev){const mode=S.opt.auto;if(mode==='off'||!airOk(kind)){toast(label+' abgehakt',prev);return{ok:true}}
   if(mode==='ask')toast('Suche, was dazugehört …');
   const f=await alsoFind(ll,kind,rev);const items=[];const city=f.city&&f.city.v!==1?f.city:null;
   const isos=[...new Set([iso,iso==='GB'&&isoAt(ll[0],ll[1],1),city&&city.iso,...f.pl.map(p=>p.iso)])].filter(i=>i&&CBY[i]&&S.c[i]!==1);
@@ -443,7 +445,7 @@ async function alsoTick(ll,prev,first,fromList,quiet,rev){const got=[],ids=[];le
   return{ok,got,ids}}
 /* Bereits besuchte eigene Orte einmal nachprüfen (auch solche von vor diesem Update), höchstens 15 pro Start */
 let chkBusy=false;
-async function checkVisited(){if(chkBusy||!navigator.onLine)return;const list=S.my.filter(p=>p.v===1&&!p.pend&&!p.chk).slice(0,15);if(!list.length)return;chkBusy=true;
+async function checkVisited(){if(chkBusy||!navigator.onLine)return;const list=S.my.filter(p=>p.v===1&&!p.pend&&!p.chk&&airOk(p.t)).slice(0,15);if(!list.length)return;chkBusy=true;
   const prev=JSON.stringify(S);const ids=[];
   try{for(const p of list){const r=await alsoTick(p.ll,prev,'',false,true);if(!r.ok)break;p.chk=1;ids.push(...r.ids);await sleep(1200)}}finally{chkBusy=false}
   try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}
@@ -452,10 +454,10 @@ async function checkVisited(){if(chkBusy||!navigator.onLine)return;const list=S.
 let pendBusy=false;
 async function resolvePending(){if(pendBusy||!navigator.onLine)return;const list=S.my.filter(p=>p.pend||p.name==='Mein Standort'||p.name==='Markierter Punkt');if(!list.length)return;pendBusy=true;const prev=JSON.stringify(S);const names=[];
   try{for(const p of list){let x=null;try{x=await geoReverse(p.ll)}catch(e){break}
-    const old=p.name;if(x){p.name=x.name;if(p.t==='o')p.t=x.t;if(!p.iso&&CBY[x.iso])p.iso=x.iso}delete p.pend;names.push({id:p.id,old});if(p.v===1&&p.iso&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1;await sleep(400)}}
+    const old=p.name;if(x){p.name=x.name;if(p.t==='o')p.t=x.t;if(!p.iso&&CBY[x.iso])p.iso=x.iso}delete p.pend;names.push({id:p.id,old});if(p.v===1&&p.iso&&CBY[p.iso]&&!S.c[p.iso]&&airOk(p.t))S.c[p.iso]=1;await sleep(400)}}
   finally{pendBusy=false}
   if(!names.length)return;save();const ids=[];
-  for(const p of list)if(!p.pend&&p.v===1){const r=await alsoTick(p.ll,prev,'',false,true);if(r.ok){p.chk=1;ids.push(...r.ids)}}save();addReport(names,ids,prev)}
+  for(const p of list)if(!p.pend&&p.v===1&&airOk(p.t)){const r=await alsoTick(p.ll,prev,'',false,true);if(r.ok){p.chk=1;ids.push(...r.ids)}}save();addReport(names,ids,prev)}
 /* Bericht „Nachgetragen“: Namen und automatisch Abgehaktes zum Prüfen. Gespeichert wird nur der letzte;
    solange er nicht bestätigt ist, kommen neue Funde dazu und er erscheint beim nächsten Start wieder. */
 let LAST=null;try{const o=JSON.parse(localStorage.getItem('globetick_last')||'null');if(o&&Array.isArray(o.names)&&Array.isArray(o.ids)&&Array.isArray(o.cs))LAST=o}catch(e){}
@@ -597,11 +599,11 @@ async function applyImport(){const r=IMP;if(!r)return;const doC=$('ixC').checked
   /* Für die Meldung: nur was wirklich neu abgehakt wird */
   const nC=doC?r.isos.filter(i=>S.c[i]!==1).map(i=>CBY[i].de):[],nL=doL?r.hits.filter(id=>!S.p[id]).map(id=>PI[id].name):[];
   if(doC)r.isos.forEach(i=>{S.c[i]=1});
-  if(doL)r.hits.forEach(id=>{S.p[id]=1;const p=PI[id];if(p&&CBY[p.iso]&&!S.c[p.iso])S.c[p.iso]=1});
+  if(doL)r.hits.forEach(id=>{S.p[id]=1;const p=PI[id];if(p&&CBY[p.iso]&&!S.c[p.iso]&&airOk(p.t))S.c[p.iso]=1});
   let made=0;if(doM){const list=r.rest.slice(0,100);for(let i=0;i<list.length;i++){prog(`Orte werden benannt … ${i+1} von ${list.length}`);const c=list[i];let x=null;
       if(!c.name){try{x=await geoReverse(c.ll)}catch(e){}await sleep(300)}
       const p=normP({name:(x&&x.name)||c.name||'Ort',t:x?x.t:'o',iso:(x&&CBY[x.iso]&&x.iso)||isoAt(c.ll[0],c.ll[1])||'',ll:c.ll,v:1});
-      if(p&&!S.my.some(m=>hav(m.ll,p.ll)<3)){S.my.push(p);made++;nL.push(p.name);if(p.iso&&doC&&!S.c[p.iso])S.c[p.iso]=1}}}
+      if(p&&!S.my.some(m=>hav(m.ll,p.ll)<3)){S.my.push(p);made++;nL.push(p.name);if(p.iso&&doC&&!S.c[p.iso]&&airOk(p.t))S.c[p.iso]=1}}}
   closeSheet();save();toast(importMsg(nC,nL),prev)}
 /* Kurze Meldung: bis 3 Namen ausschreiben, sonst zählen; Einzahl/Mehrzahl beachten */
 function importMsg(c,o){if(!c.length&&!o.length)return'Nichts Neues gefunden, alles war schon abgehakt.';
@@ -693,7 +695,7 @@ function showAuth(mode){const v=id=>$(id)?$(id).value:'';const u=v('syUser'),pw=
   ov.classList.add('on');$('syUser').value=u;$('syPass').value=pw;if($('syPass2'))$('syPass2').value=pw2;($('syUser').value?$('syPass'):$('syUser')).focus()}
 
 /* Eigene Orte ohne Land (z. B. Port Lockroy, die Ortssuche nennt dort keins) nachträglich zuordnen; besuchte haken das Land ab */
-function fixIso(){const got=[];let ch=false;S.my.forEach(p=>{if(CBY[p.iso])return;const i=isoGuess(p.ll);if(!i)return;p.iso=i;ch=true;if(p.v===1&&S.opt.auto!=='off'&&S.c[i]!==1){S.c[i]=1;partUp(i);got.push(CBY[i].de)}});
+function fixIso(){const got=[];let ch=false;S.my.forEach(p=>{if(CBY[p.iso])return;const i=isoGuess(p.ll);if(!i)return;p.iso=i;ch=true;if(p.v===1&&S.opt.auto!=='off'&&airOk(p.t)&&S.c[i]!==1){S.c[i]=1;partUp(i);got.push(CBY[i].de)}});
   if(ch&&!got.length){try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}}if(got.length){save();toast('Nachträglich abgehakt: '+nameList([...new Set(got)]))}}
 
 /* ---------- Zustände ---------- */
@@ -774,7 +776,7 @@ function vRouten(){const plan=S.routes.filter(r=>!r.done),done=S.routes.filter(r
   <div class="actions"><button class="btn pe" data-act="newRoute">+ Neue Route</button></div>
   ${done.length?`<h2 style="margin-top:26px">Gefahrene Routen · ${done.length}</h2>`+done.map(routeCard).join(''):''}`}
 /* Route als gefahren markieren: alle Stopps abhaken (Orte, Länder), Route wandert in „Gefahrene Routen“ */
-function markRouteDone(r){r.stops.forEach(s=>{const p=resolve(s);if(s[0]==='m'){if(p.my)p.my.v=1}else if(s[0]!=='t'&&s[0]!=='k')S.p[s]=1;if(p.iso&&CBY[p.iso])S.c[p.iso]=1});r.done=Date.now();rtOpen.delete(r.id)}
+function markRouteDone(r){r.stops.forEach(s=>{const p=resolve(s);if(s[0]==='m'){if(p.my)p.my.v=1}else if(s[0]!=='t'&&s[0]!=='k')S.p[s]=1;if(p.iso&&CBY[p.iso]&&airOk(p.my?p.my.t:(PI[s]||{}).t))S.c[p.iso]=1});r.done=Date.now();rtOpen.delete(r.id)}
 function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   return `<h2>Optionen</h2>
   <div class="card"><b>Anzeige</b>
@@ -785,7 +787,8 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <label class="sw"><input type="checkbox" id="optMus"${S.opt.mus?' checked':''}><span>Museen bei Sehenswürdigkeiten zeigen<small>Ausgeschaltet blendet die Liste reine Museen aus, etwa Louvre oder British Museum. Orte wie Schloss Versailles oder das Kolosseum bleiben, ebenso Museen, die du schon abgehakt hast.</small></span></label></div>
   <div class="card"><b>Mit abhaken</b><p class="note" style="margin:6px 0 10px">Hakst du einen Ort ab, gehören oft Land, Stadt, Nationalpark, Welterbe oder Sehenswürdigkeiten am selben Ort dazu.</p>
   <select class="f" id="optAuto" aria-label="Mit abhaken">${[['on','Automatisch'],['ask','Mit Bestätigung'],['off','Aus']].map(([k,l])=>`<option value="${k}"${S.opt.auto===k?' selected':''}>${l}</option>`).join('')}</select>
-  <p class="note" style="margin:8px 0 0">${S.opt.auto==='ask'?'Vor dem Abhaken siehst du eine Liste und wählst aus.':S.opt.auto==='off'?'Es wird nur der Ort abgehakt, den du antippst.':'Alles wird sofort mit abgehakt. Über „Ansehen“ siehst du die Liste und kannst Einzelnes entfernen.'}</p></div>
+  <p class="note" style="margin:8px 0 0">${S.opt.auto==='ask'?'Vor dem Abhaken siehst du eine Liste und wählst aus.':S.opt.auto==='off'?'Es wird nur der Ort abgehakt, den du antippst.':'Alles wird sofort mit abgehakt. Über „Ansehen“ siehst du die Liste und kannst Einzelnes entfernen.'}</p>
+  <label class="sw"><input type="checkbox" id="optAir"${S.opt.air?' checked':''}><span>Bei Flughäfen auch Land und Stadt abhaken<small>Ausgeschaltet zählt ein Flughafen nur als Flughafen, etwa beim Umsteigen oder bei einer Zwischenlandung. Das Land hakst du dann selbst ab, wenn du wirklich dort warst. Gilt auch für den Import und für gefahrene Routen.</small></span></label></div>
   <div class="card"><b>Import</b>
   <p class="note" style="margin:6px 0 10px"><b style="font-size:inherit;color:var(--ink)">Aus Fotos:</b> Wähle Reisefotos aus deiner Mediathek, gern viele auf einmal. Wichtig: Tippe in der Fotoauswahl oben auf „Optionen“ und schalte den Standort ein, sonst entfernt das iPhone die Koordinaten. Die Fotos werden nur auf deinem Handy gelesen und nirgends hochgeladen.</p>
   <label class="btn solid" style="margin:0">Fotos auswählen<input type="file" id="impPhotos" accept="image/*" multiple hidden></label>
@@ -802,7 +805,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <h3>Zurücksetzen</h3><p class="note" style="margin:0">${SY&&SYNC_API?'Löscht alles auf diesem Gerät und beim nächsten Abgleich auch in deinem Konto. Direkt danach lässt es sich noch rückgängig machen.':'Löscht alles auf diesem Gerät. Direkt danach lässt es sich noch rückgängig machen.'}</p>
   <div class="actions" style="margin:10px 0 0"><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
   ${standalone?'':`<div class="card"><b>Als App installieren</b><p class="note" style="margin:6px 0 0">Am iPhone in Safari auf das Teilen-Symbol tippen, dann „Zum Home-Bildschirm“.</p></div>`}
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-22. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-22b. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -930,11 +933,11 @@ function act(b){const d=b.dataset;
   if(d.flyc){if(ov.classList.contains('on'))closeSheet();const c=centers[d.flyc];if(c){showMap();const l=isoLayers[d.flyc];l?map.flyToBounds(l.getBounds(),{maxZoom:6}):map.flyTo([c[1],c[0]],5)}return}
   if(d.fly){const p=resolve(d.fly);if(p.ll)flyTo(p.ll,d.fly[0]==='p'?9:d.fly[0]==='s'?15:'auw'.includes(d.fly[0])?13:11);return}
   if(d.lv){const prev=JSON.stringify(S);keyPlace(d.lv,1);save();const p=PI[d.lv];if(S.p[d.lv])tickedWith(p.ll,p.iso,p.t,prev,p.name);else toast(p.name+': Haken entfernt',prev);return}
-  if(d.mv||d.mw){const prev=JSON.stringify(S);const p=S.my.find(x=>x.id===(d.mv||d.mw));if(p){const v=d.mv?1:2;p.v=p.v===v?0:v}save();if(p&&p.v===1)tickedWith(p.ll,p.iso,'m',prev,p.name).then(r=>{if(r&&r.ok&&!p.pend){p.chk=1;save()}});return}
+  if(d.mv||d.mw){const prev=JSON.stringify(S);const p=S.my.find(x=>x.id===(d.mv||d.mw));if(p){const v=d.mv?1:2;p.v=p.v===v?0:v}save();if(p&&p.v===1)tickedWith(p.ll,p.iso,p.t==='a'?'a':'m',prev,p.name).then(r=>{if(r&&r.ok&&!p.pend){p.chk=1;save()}});return}
   if(d.mdel){const prev=JSON.stringify(S);const used=S.routes.some(r=>r.stops.includes('m:'+d.mdel));if(used)return toast('Dieser Ort ist Teil einer Route. Entferne ihn zuerst dort.');S.my=S.my.filter(x=>x.id!==d.mdel);save();return toast('Ort gelöscht',prev)}
   if(d.pv||d.pw){const key=d.pv||d.pw,prev=JSON.stringify(S);const id=keyPlace(key,d.pv?1:2);map.closePopup();save();
     const r=id?resolve(id):{},on=id&&(id[0]==='m'?r.my&&r.my.v===1:S.p[id]);
-    if(d.pv&&on&&r.ll)return tickedWith(r.ll,r.iso,id[0]==='m'?'m':(PI[id]||{}).t,prev,r.name).then(x=>{if(x&&x.ok&&r.my&&!r.my.pend){r.my.chk=1;save()}});
+    if(d.pv&&on&&r.ll)return tickedWith(r.ll,r.iso,id[0]==='m'?(r.my.t==='a'?'a':'m'):(PI[id]||{}).t,prev,r.name).then(x=>{if(x&&x.ok&&r.my&&!r.my.pend){r.my.chk=1;save()}});
     return toast(d.pv?(on?(r.my&&r.my.pend?'Gespeichert. Der Name wird nachgetragen, sobald du online bist.':'Als besucht gespeichert'):'Markierung entfernt'):'Als Wunschziel gespeichert',prev)}
   if(d.pr){const id=keyPlace(d.pr);return addToRoute(id,d.rid)}
   /* Nur die Stadt abhaken, in der der Ort liegt (der Ort selbst wird nicht gespeichert) */
@@ -1015,6 +1018,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='optDe'){S.opt.de=t.checked;save();setTiles()}
   if(t.id==='optMus'){S.opt.mus=t.checked;save()}
   if(t.id==='optAuto'){S.opt.auto=t.value;save()}
+  if(t.id==='optAir'){S.opt.air=t.checked;save()}
   if(t.id==='optReg'){S.opt.regions=t.checked;save();showRegions(t.checked)}
   if(t.id==='impPhotos'&&t.files.length){importPhotos([...t.files]);t.value=''}
   if(t.id==='impTimeline'&&t.files[0]){importTimeline(t.files[0]);t.value=''}
