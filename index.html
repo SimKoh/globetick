@@ -65,6 +65,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:800}
 .pop .pb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pop button{border:2px solid #0d1f22;background:#fff;color:#0d1f22;border-radius:8px;padding:5px 10px;min-height:36px;font-weight:600;font-size:14px}
 .pop button.on{background:#ff6b4a;border-color:#ff6b4a}.pop button.w{background:#ffc93c;border-color:#ffc93c}
+.near-ic{width:16px;height:16px;border-radius:50%;border:3px solid #0e7c86;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}.near-ic.v{background:#ff6b4a;border-color:#fff}
 .num-ic{background:var(--pe);color:#fff;border:2px solid #fff;border-radius:50%;font-weight:800;font-size:12px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 @media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(3n){border-right:0}.stats div:nth-child(-n+3){border-bottom:2px solid var(--ink)}.mapbar select{margin-left:0;width:100%}}
 </style>
@@ -77,7 +78,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:800}
     <div id="map"></div>
     <div class="msearch"><form id="sform"><input id="sq" type="search" enterkeyhint="search" placeholder="Ort weltweit suchen" aria-label="Ort weltweit suchen" autocomplete="off"><button type="button" class="loc" data-act="myLoc" aria-label="Aktuellen Standort verwenden" title="Mein Standort"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="submit">Suchen</button></form><div class="mres" id="sres"></div></div>
   </div>
-  <div class="mapbar"><span><i style="background:var(--co)"></i>Besucht</span><span id="lgWish"><i style="background:var(--ye)"></i>Wunschziel</span><span id="hint">Weit weg: Land antippen. Nah dran: Ort antippen.</span><button class="mb" data-act="shareImg">Als Bild teilen</button>
+  <div class="mapbar"><span><i style="background:var(--co)"></i>Besucht</span><span id="lgWish"><i style="background:var(--ye)"></i>Wunschziel</span><span id="hint">Weit weg: Land antippen. Nah dran: Ort antippen.</span><button class="mb" data-act="near">In der Nähe</button><button class="mb" data-act="nearOff" id="nearOff" hidden>Nähe ausblenden</button><button class="mb" data-act="shareImg">Als Bild teilen</button>
     <select id="routeSel" aria-label="Route auf der Karte zeigen"></select></div>
 </section>
 
@@ -334,9 +335,30 @@ map.on('click',e=>{if(map.getZoom()>=5)placeTap(e.latlng)});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTiles();countryLayer&&countryLayer.setStyle(cStyle)});
 
 const placeLayer=L.layerGroup().addTo(map),routeLayer=L.layerGroup().addTo(map);
-function drawPlaces(){placeLayer.clearLayers();const add=(ll,col,html)=>L.circleMarker([ll[1],ll[0]],{radius:7,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).bindPopup(html).addTo(placeLayer);
+function drawPlaces(){placeLayer.clearLayers();if(NEAR)drawNearMarks();const add=(ll,col,html)=>L.circleMarker([ll[1],ll[0]],{radius:7,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).bindPopup(html).addTo(placeLayer);
   PL.filter(p=>S.p[p.id]).forEach(p=>add(p.ll,'#ff6b4a',popHtml({key:p.id,name:p.name,sub:TYPE[p.t]+' · '+((CBY[p.iso]||{}).de||''),v:1})));
   S.my.filter(p=>p.v).forEach(p=>add(p.ll,p.v===1?'#ff6b4a':'#ffc93c',popHtml({key:'m:'+p.id,name:p.name,sub:TYPE[p.t]+(CBY[p.iso]?' · '+CBY[p.iso].de:''),v:p.v})))}
+/* ---------- In der Nähe: bekannte Nationalparks, Sehenswürdigkeiten und Welterbe um die Kartenmitte oder den eigenen Standort ----------
+   Umkreis nach Zoom (25 bis 300 km). Parks und Sehenswürdigkeiten nach Bekanntheit, Welterbe nach Entfernung; je Art höchstens 12. */
+const nearLayer=L.layerGroup().addTo(map);let NEAR=null;
+function nearCenter(){let ll=null,me=false;try{const c=map.getCenter();ll=[c.lng,c.lat];if(meMark){const m=meMark.getLatLng();if(map.getBounds().contains(m)){ll=[m.lng,m.lat];me=true}}}catch(e){}
+  let km=NaN;try{const c=map.getCenter(),ne=map.getBounds().getNorthEast();km=hav([c.lng,c.lat],[ne.lng,ne.lat])}catch(e){}
+  if(!isFinite(km))km=100;return{ll:ll&&isFinite(ll[0])?ll:[0,0],me,km:Math.round(Math.min(300,Math.max(25,km)))}}
+function nearFind(){const{ll,me,km}=nearCenter();const by={p:[],s:[],u:[]};
+  PL.forEach(p=>{if(!by[p.t]||!sightOk(p))return;const d=p.t==='p'&&inPoly(p,ll)?0:hav(ll,p.ll);if(d<=km)by[p.t].push({p,d})});
+  const rk=x=>x.p.rk||1e9;by.p.sort((a,b)=>rk(a)-rk(b)||a.d-b.d);by.s.sort((a,b)=>rk(a)-rk(b)||a.d-b.d);by.u.sort((a,b)=>a.d-b.d);
+  Object.keys(by).forEach(k=>by[k]=by[k].slice(0,12));return{ll,me,km,by}}
+function drawNearMarks(){nearLayer.clearLayers();if(!NEAR)return;$('nearOff').hidden=false;
+  Object.values(NEAR.by).flat().forEach(({p})=>{const v=S.p[p.id]?1:0;L.marker([p.ll[1],p.ll[0]],{icon:L.divIcon({className:'',html:`<div class="near-ic${v?' v':''}"></div>`,iconSize:[16,16],iconAnchor:[8,8]})})
+    .bindPopup(()=>popHtml({key:p.id,name:p.name,sub:TYPE[p.t]+(CBY[p.iso]?' · '+CBY[p.iso].de:''),v:S.p[p.id]?1:0})).addTo(nearLayer)})}
+function showNear(again){if(!again)NEAR=nearFind();const N=NEAR;drawNearMarks();
+  const fd=d=>d<1?'direkt hier':d<10?d.toFixed(1).replace('.',',')+' km':Math.round(d)+' km';
+  const sec=(k,title,how)=>{const l=N.by[k];if(!l.length)return'';return `<label>${title} · ${l.length}<span class="note" style="font-weight:400"> · ${how}</span></label>`+l.map(({p,d})=>`<div class="row"><div class="t"><b>${p.rk&&k!=='u'?`<span class="rk">${p.rk}</span>`:''}${esc(p.name)}</b><small>${fd(d)}${CBY[p.iso]?' · '+esc(CBY[p.iso].de):''}</small></div><button class="lk" data-nfly="${esc(p.id)}">Karte</button><button class="tg${S.p[p.id]?' v':''}" data-nv="${esc(p.id)}">${S.p[p.id]?'Besucht':'Abhaken'}</button></div>`).join('')};
+  const body=sec('s','Sehenswürdigkeiten','die bekanntesten zuerst')+sec('p','Nationalparks','die bekanntesten zuerst')+sec('u','Welterbe','die nächsten zuerst');
+  sh.innerHTML=`<h3>In der Nähe</h3><p class="note" style="margin-top:0">Im Umkreis von ${N.km} km um ${N.me?'deinen Standort':'die Kartenmitte'}. ${N.me?'':'Verschieb oder zoom die Karte und öffne die Liste neu, um woanders zu suchen.'} Auf der Karte sind die Orte als Kreise markiert.</p>
+  ${body||'<p class="note">Hier wurde nichts gefunden. Zoom heraus, dann wird der Umkreis größer.</p>'}
+  <div class="actions"><button class="btn pe" data-act="closeSheet">Fertig</button><button class="btn" data-act="nearOff">Markierungen ausblenden</button></div>`;ov.classList.add('on')}
+function nearOff(){NEAR=null;nearLayer.clearLayers();$('nearOff').hidden=true}
 function popHtml(o){const k=o.key,t=o.t||(k==='cand'?cand&&cand.t:k.startsWith('m:')?(S.my.find(x=>x.id===k.slice(2))||{}).t:(PI[k]||{}).t);const rs=S.routes.map(r=>`<button data-pr="${esc(o.key)}" data-rid="${esc(r.id)}">+ ${esc(r.name)}</button>`).join('');
   return `<div class="pop"><b>${esc(o.name)}</b><small>${esc(o.sub||'')}</small><div class="pb"><button data-pv="${esc(o.key)}" class="${o.v===1?'on':''}">Besucht</button><button data-pw="${esc(o.key)}" class="${o.v===2?'w':''}">Wunschziel</button>${t==='c'?'':`<button data-pc="${esc(o.key)}">Nur Stadt abhaken</button>`}</div>
   <div class="pb" style="margin-top:6px"><small style="width:100%">Zu Route hinzufügen:</small>${rs}<button data-pr="${esc(o.key)}" data-rid="new">+ Neue Route</button></div></div>`}
@@ -805,7 +827,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <h3>Zurücksetzen</h3><p class="note" style="margin:0">${SY&&SYNC_API?'Löscht alles auf diesem Gerät und beim nächsten Abgleich auch in deinem Konto. Direkt danach lässt es sich noch rückgängig machen.':'Löscht alles auf diesem Gerät. Direkt danach lässt es sich noch rückgängig machen.'}</p>
   <div class="actions" style="margin:10px 0 0"><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
   ${standalone?'':`<div class="card"><b>Als App installieren</b><p class="note" style="margin:6px 0 0">Am iPhone in Safari auf das Teilen-Symbol tippen, dann „Zum Home-Bildschirm“.</p></div>`}
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-22b. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-26. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -932,6 +954,8 @@ function act(b){const d=b.dataset;
   if(d.cv||d.cw){const iso=d.cv||d.cw;setC(iso,d.cv?1:2);if(ov.classList.contains('on')&&infoIso===iso)showInfo(iso);return}
   if(d.flyc){if(ov.classList.contains('on'))closeSheet();const c=centers[d.flyc];if(c){showMap();const l=isoLayers[d.flyc];l?map.flyToBounds(l.getBounds(),{maxZoom:6}):map.flyTo([c[1],c[0]],5)}return}
   if(d.fly){const p=resolve(d.fly);if(p.ll)flyTo(p.ll,d.fly[0]==='p'?9:d.fly[0]==='s'?15:'auw'.includes(d.fly[0])?13:11);return}
+  if(d.nv){const prev=JSON.stringify(S);const id=d.nv,p=PI[id];if(!p)return;keyPlace(id,1);save();showNear(true);if(S.p[id])tickedWith(p.ll,p.iso,p.t,prev,p.name);else toast(p.name+': Haken entfernt',prev);return}
+  if(d.nfly){const p=PI[d.nfly];closeSheet();if(p)flyTo(p.ll,p.t==='p'?9:p.t==='s'?15:13);return}
   if(d.lv){const prev=JSON.stringify(S);keyPlace(d.lv,1);save();const p=PI[d.lv];if(S.p[d.lv])tickedWith(p.ll,p.iso,p.t,prev,p.name);else toast(p.name+': Haken entfernt',prev);return}
   if(d.mv||d.mw){const prev=JSON.stringify(S);const p=S.my.find(x=>x.id===(d.mv||d.mw));if(p){const v=d.mv?1:2;p.v=p.v===v?0:v}save();if(p&&p.v===1)tickedWith(p.ll,p.iso,p.t==='a'?'a':'m',prev,p.name).then(r=>{if(r&&r.ok&&!p.pend){p.chk=1;save()}});return}
   if(d.mdel){const prev=JSON.stringify(S);const used=S.routes.some(r=>r.stops.includes('m:'+d.mdel));if(used)return toast('Dieser Ort ist Teil einer Route. Entferne ihn zuerst dort.');S.my=S.my.filter(x=>x.id!==d.mdel);save();return toast('Ort gelöscht',prev)}
@@ -988,6 +1012,8 @@ function act(b){const d=b.dataset;
     if(r.done){r.done=0;rtOpen.delete(r.id);save();toast('Zurück bei den geplanten Routen',prev)}else{markRouteDone(r);save();toast('Als gefahren markiert, alle Stopps abgehakt',prev)}}
   if(a==='copyAll'){S.bak=Date.now();save();copy(JSON.stringify(S),'Daten kopiert')}
   if(a==='shareImg')shareImage();
+  if(a==='near')showNear();
+  if(a==='nearOff'){nearOff();closeSheet()}
   if(a==='exportFile')doExport();
   if(a==='importAll')importText($('impAll').value);
   if(a==='sySync')syncNow(true);
