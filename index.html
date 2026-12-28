@@ -747,15 +747,19 @@ function showCity(id){const m=S.my.find(x=>x.id===id);if(!m)return closeSheet();
 
 /* ---------- Größe prüfen: gespeicherte Städte, die in OpenStreetMap nur Dorf, Weiler oder Stadtteil sind, werden nach Bestätigung zu „Ort“ ---------- */
 let CT=null,ctBusy=false;
+/* Als zu klein gilt nur, was eindeutig kein Stadtgebiet ist (keine Stadtteile, Bundesstaaten oder Bezirke) */
+const CTS=['village','hamlet','isolated_dwelling','farm','locality','island','islet'];
 const CTN={village:'Dorf',hamlet:'Weiler',suburb:'Stadtteil',quarter:'Stadtteil',neighbourhood:'Stadtteil',borough:'Stadtbezirk',locality:'Ortschaft',isolated_dwelling:'Einzelsiedlung',island:'Insel',islet:'Insel',farm:'Hof'};
 async function checkCityTypes(manual){if(ctBusy||!navigator.onLine){if(manual&&!navigator.onLine)toast('Dafür brauchst du Internet.');return}
   const list=S.my.filter(p=>p.t==='c'&&!p.cs);if(!list.length){if(manual)toast('Alle Städte sind schon geprüft.');return}
   ctBusy=true;if(tab==='orte')render(true);const small=(CT||[]).slice();let done=0;
   try{for(const p of list.slice(0,60)){let typ=null;
       try{const r=await fetchT(`https://photon.komoot.io/api/?lang=de&limit=6&osm_tag=place&q=${encodeURIComponent(p.name)}&lat=${p.ll[1]}&lon=${p.ll[0]}`,10000);if(!r.ok)throw 0;const j=await r.json();
-        for(const f of j.features||[]){const pr=f.properties||{},c=f.geometry&&f.geometry.coordinates;if(!c)continue;const d=hav([c[0],c[1]],p.ll);if(d<2||(d<15&&nrm(pr.name)===nrm(p.name))){typ=pr.osm_value;break}}}
+        /* nur Einträge gleichen Namens in der Nähe; ist einer davon Stadt oder Kleinstadt, bleibt es eine Stadt */
+        const same=(j.features||[]).filter(f=>{const c=f.geometry&&f.geometry.coordinates;return c&&nrm((f.properties||{}).name)===nrm(p.name)&&hav([c[0],c[1]],p.ll)<15}).map(f=>f.properties.osm_value);
+        typ=same.some(v=>['city','town','municipality'].includes(v))?'city':same[0]||null}
       catch(e){break}
-      p.cs=1;done++;if(typ&&!['city','town','municipality'].includes(typ)&&!small.some(x=>x.id===p.id))small.push({id:p.id,typ,on:true});await sleep(450)}}
+      p.cs=1;done++;if(typ&&CTS.includes(typ)&&!small.some(x=>x.id===p.id))small.push({id:p.id,typ,on:true});await sleep(450)}}
   finally{ctBusy=false}
   try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}
   CT=small.filter(x=>S.my.some(p=>p.id===x.id&&p.t==='c'));if(tab==='orte')render(true);
@@ -784,8 +788,8 @@ const grp=a=>()=>{const l=a.split(' ');return[l.filter(i=>S.c[i]===1).length,l.l
 const TIER=['Bronze','Silber','Gold'];
 const BADGES=[
   ['Erste Schritte','1 Land',k=>[k.n,1]],['Ländersammler','Länder',k=>k.n,[10,50,100]],['Kontinente','Kontinente',k=>k.conts,[3,5,7]],['Antarktis','Die Antarktis besucht',()=>[S.c.AQ===1?1:0,1]],
-  ['Kulturerbe','Welterbestätten',()=>cntT('u'),[10,25,50]],['Naturfreund','Nationalparks',()=>cntT('p'),[5,10,25]],['Sightseeing','Sehenswürdigkeiten',()=>cntT('s'),[10,50,100]],
-  ['Städtesammler','Städte',()=>cntT('c'),[10,25,50]],['Vielflieger','Flughäfen',()=>cntT('a'),[5,10,25]],
+  ['Kulturerbe','Welterbestätten',()=>cntT('u'),[10,50,100]],['Naturfreund','Nationalparks',()=>cntT('p'),[5,20,50]],['Sightseeing','Sehenswürdigkeiten',()=>cntT('s'),[10,50,100]],
+  ['Städtesammler','Städte',()=>cntT('c'),[25,100,500]],['Vielflieger','Flughäfen',()=>cntT('a'),[5,20,50]],
   ['Nordlichter','Dänemark, Norwegen, Schweden, Finnland, Island',grp('DK NO SE FI IS')],['Benelux','Belgien, Niederlande, Luxemburg',grp('BE NL LU')],
   ['DACH','Deutschland, Österreich, Schweiz',grp('DE AT CH')],['Iberien','Spanien, Portugal, Andorra',grp('ES PT AD')],['Baltikum','Estland, Lettland, Litauen',grp('EE LV LT')],
   ['Zwergstaaten','Andorra, Liechtenstein, Malta, Monaco, San Marino, Vatikanstadt',grp('AD LI MT MC SM VA')],
@@ -881,7 +885,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <h3>Zurücksetzen</h3><p class="note" style="margin:0">${SY&&SYNC_API?'Löscht alles auf diesem Gerät und beim nächsten Abgleich auch in deinem Konto. Direkt danach lässt es sich noch rückgängig machen.':'Löscht alles auf diesem Gerät. Direkt danach lässt es sich noch rückgängig machen.'}</p>
   <div class="actions" style="margin:10px 0 0"><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
   ${standalone?'':`<div class="card"><b>Als App installieren</b><p class="note" style="margin:6px 0 0">Am iPhone in Safari auf das Teilen-Symbol tippen, dann „Zum Home-Bildschirm“.</p></div>`}
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-28b. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-28c. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -1119,7 +1123,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('sre
 ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});
 map.on('movestart',()=>{$('sres').innerHTML=''});
 
-render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();const parksReady=loadParks().catch(()=>{});/* erst prüfen, wenn die Parkgrenzen da sind */countriesReady.then(fixIso);countriesReady.then(()=>setTimeout(()=>checkCityTypes(),9000));const bg=()=>parksReady.then(resolvePending).then(()=>setTimeout(checkVisited,3000));countriesReady.then(()=>setTimeout(bg,1500));window.addEventListener('online',()=>setTimeout(bg,1500));if(S.opt.regions)showRegions(true);setTimeout(()=>{if(LAST&&!LAST.ok&&!ov.classList.contains('on'))showReport();else backupReminder()},2500);
+render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();const parksReady=loadParks().catch(()=>{});/* erst prüfen, wenn die Parkgrenzen da sind */countriesReady.then(fixIso);try{if(!localStorage.getItem('globetick_ct2')){S.my.forEach(p=>{if(p.t==='c'&&!p.auto)delete p.cs});localStorage.setItem('globetick_ct2','1')}}catch(e){}countriesReady.then(()=>setTimeout(()=>checkCityTypes(),9000));const bg=()=>parksReady.then(resolvePending).then(()=>setTimeout(checkVisited,3000));countriesReady.then(()=>setTimeout(bg,1500));window.addEventListener('online',()=>setTimeout(bg,1500));if(S.opt.regions)showRegions(true);setTimeout(()=>{if(LAST&&!LAST.ok&&!ov.classList.contains('on'))showReport();else backupReminder()},2500);
 window.addEventListener('hashchange',checkHash);
 if(SY)setTimeout(()=>syncNow(),2000);window.addEventListener('online',()=>setTimeout(()=>syncNow(),1000));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY)syncNow()});
