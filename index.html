@@ -222,13 +222,13 @@ const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').repl
 const flagUrl=(iso,w)=>`https://flagcdn.com/${w?'w'+w+'/':''}${iso.toLowerCase()}.${w?'png':'svg'}`;
 const okLL=ll=>Array.isArray(ll)&&ll.length===2&&isFinite(ll[0])&&isFinite(ll[1])&&Math.abs(ll[1])<=90&&Math.abs(ll[0])<=360;
 const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuws]:/.test(s);
-const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true,auto:'on',air:true},c:{},p:{},r:{},my:[],routes:[]});
+const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true,auto:'on',air:true,tap:true},c:{},p:{},r:{},my:[],routes:[]});
 const okReg=k=>/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(k);
 function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0,...(p.pend?{pend:1}:{}),...(p.chk?{chk:1}:{}),...(p.auto?{auto:1}:{}),...(p.cs?{cs:1}:{})}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car'),
     nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300)),done:+r.done>0?+r.done:0}}
-function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false),mus:!(d.opt&&d.opt.mus===false),auto:['on','ask','off'].includes(d.opt&&d.opt.auto)?d.opt.auto:'on',air:!(d.opt&&d.opt.air===false)},
+function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false),mus:!(d.opt&&d.opt.mus===false),auto:['on','ask','off'].includes(d.opt&&d.opt.auto)?d.opt.auto:'on',air:!(d.opt&&d.opt.air===false),tap:!(d.opt&&d.opt.tap===false)},
   r:d.r&&typeof d.r==='object'?Object.fromEntries(Object.entries(d.r).filter(([k,v])=>okReg(k)&&v===1)):{},c:d.c&&typeof d.c==='object'?d.c:{},p:d.p&&typeof d.p==='object'?d.p:{},my:Array.isArray(d.my)?d.my.map(normP).filter(Boolean):[],routes:Array.isArray(d.routes)?d.routes.map(normR).filter(Boolean):[]}}
 
 let S=blank(),tab='karte',sub='my',q='',onlyV=false,showRoute='',cf='';
@@ -310,7 +310,7 @@ async function loadCountries(){try{const r=await fetch('https://cdn.jsdelivr.net
   feats.forEach(f=>{if(!f.iso)return;const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;let best=null;polys.forEach(p=>{if(!best||p[0].length>best.length)best=p[0]});
     if(best){let x=0,y=0;best.forEach(c=>{x+=c[0];y+=c[1]});centers[f.iso]=[x/best.length,y/best.length]}
     const bb=[180,90,-180,-90];polys.forEach(p=>p[0].forEach(c=>{if(c[0]<bb[0])bb[0]=c[0];if(c[1]<bb[1])bb[1]=c[1];if(c[0]>bb[2])bb[2]=c[0];if(c[1]>bb[3])bb[3]=c[1]}));countryFeats.push({iso:f.iso,polys,bb,area:polys.reduce((a,p)=>a+ringArea(p[0])-p.slice(1).reduce((h,r)=>h+ringArea(r),0),0)})});
-  countryLayer=L.geoJSON(feats,{renderer:svgR,style:cStyle,onEachFeature:(f,l)=>{if(f.iso)isoLayers[f.iso]=l;l.on('click',e=>{L.DomEvent.stopPropagation(e);if(map.getZoom()<5){if(f.iso)cycle(f.iso);else toast(f.properties.name+' ist nicht in der Länderliste.')}else placeTap(e.latlng)})}}).addTo(map);
+  countryLayer=L.geoJSON(feats,{renderer:svgR,style:cStyle,onEachFeature:(f,l)=>{if(f.iso)isoLayers[f.iso]=l;l.on('click',e=>{L.DomEvent.stopPropagation(e);if(map.getZoom()<5){if(f.iso)S.opt.tap?cycle(f.iso):showInfo(f.iso);else toast(f.properties.name+' ist nicht in der Länderliste.')}else placeTap(e.latlng)})}}).addTo(map);
   countryLayer.bringToBack();if(showRoute)drawRoute();loadParts();
 }catch(e){toast('Ländergrenzen konnten nicht geladen werden.')}}
 async function loadParts(){const feats=[];await Promise.all(PARTS.map(async([iso,,,file])=>{try{const r=await fetch('https://cdn.jsdelivr.net/npm/world-geojson@3.5.3/areas/united_kingdom/'+file+'.json');if(!r.ok)return;const j=await r.json();
@@ -334,7 +334,7 @@ function loadRegions(){if(regLoading)return regLoading;regLoading=(async()=>{try
   if(!feats.length)throw 0;
   regFeats=feats.map(f=>{const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;const bb=[180,90,-180,-90];polys.forEach(p=>p[0].forEach(c=>{if(c[0]<bb[0])bb[0]=c[0];if(c[1]<bb[1])bb[1]=c[1];if(c[0]>bb[2])bb[2]=c[0];if(c[1]>bb[3])bb[3]=c[1]}));return{code:f.code,name:f.name,iso:f.iso,polys,bb}});
   regFeats.sort((x,y)=>x.name.localeCompare(y.name,'de'));
-  regLayer=L.geoJSON(feats,{renderer:svgR,style:regStyle,onEachFeature:(f,l)=>{l.on('click',e=>{L.DomEvent.stopPropagation(e);if(map.getZoom()<6)toggleReg(f.code);else placeTap(e.latlng)})}});
+  regLayer=L.geoJSON(feats,{renderer:svgR,style:regStyle,onEachFeature:(f,l)=>{l.on('click',e=>{L.DomEvent.stopPropagation(e);if(map.getZoom()<6){if(S.opt.tap)toggleReg(f.code);else showInfo(f.iso)}else placeTap(e.latlng)})}});
   if(S.opt.regions)regLayer.addTo(map);countryLayer&&countryLayer.setStyle(cStyle);render(true)}
   catch(e){regLoading=null;toast('Regionen konnten nicht geladen werden. Bist du online?')}})();return regLoading}
 function showRegions(on){if(on)loadRegions().then(()=>{if(regLayer&&S.opt.regions&&!map.hasLayer(regLayer))regLayer.addTo(map);countryLayer&&countryLayer.setStyle(cStyle)});else if(regLayer&&map.hasLayer(regLayer)){map.removeLayer(regLayer);countryLayer&&countryLayer.setStyle(cStyle)}}
@@ -813,7 +813,7 @@ function renderStats(){const vis=COUNTRIES.filter(c=>S.c[c.iso]===1);const n=vis
   const cnt=cntT;
   const allN=vis.filter(c=>!c.part).length;
   $('stats').innerHTML=`<div class="hi"><b>${allN}</b><small>Alle Länder<br>${n} von ${TOTAL} Ländern</small></div><div><b>${conts}<span style="font-size:15px;color:var(--mut)">/7</span></b><small>Kontinente</small></div><div><b>${cnt('c')}</b><small>Städte</small></div><div><b>${cnt('a')}</b><small>Flughäfen</small></div><div><b>${cnt('p')}</b><small>Nationalparks</small></div><div><b>${cnt('u')}</b><small>Welterbe</small></div>`;
-  $('lgWish').hidden=!S.opt.wish;
+  $('lgWish').hidden=!S.opt.wish;$('hint').textContent=S.opt.tap?'Weit weg: Land antippen. Nah dran: Ort antippen.':'Weit weg: Land antippen zeigt den Steckbrief. Nah dran: Ort antippen.';
   $('routeSel').innerHTML=`<option value="">Keine Route anzeigen</option>`+S.routes.map(r=>`<option value="${esc(r.id)}"${r.id===showRoute?' selected':''}>Route: ${esc(r.name)}</option>`).join('')}
 function vLand(){const qq=nrm(q);const list=COUNTRIES.filter(c=>!qq||cMatch(c,qq)).filter(c=>!onlyV||(S.opt.wish?S.c[c.iso]:S.c[c.iso]===1));
   const prog=Object.entries(CONT).map(([k,l])=>{const all=COUNTRIES.filter(c=>c.cont===k&&(!c.extra||k==='AN'));const v=all.filter(c=>S.c[c.iso]===1).length;return `<div class="prog"><span>${l}</span><div class="track"><div class="fill" style="width:${v/all.length*100}%"></div></div><span class="num">${v} / ${all.length}</span></div>`}).join('');
@@ -861,7 +861,8 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   return `<h2>Optionen</h2>
   <div class="card"><b>Anzeige</b>
   <label class="sw"><input type="checkbox" id="optFlags"${S.opt.flags?' checked':''}><span>Länder als Flaggen anzeigen<small>Besuchte Länder auf der Karte mit ihrer Flagge füllen statt einfarbig.</small></span></label>
-  <label class="sw"><input type="checkbox" id="optWish"${S.opt.wish?' checked':''}><span>Wunschländer per Klick auswählen<small>Antippen eines Landes wechselt dann zwischen besucht, Wunschziel und nicht markiert. Wunschländer erscheinen gelb auf der Karte und in der Länderübersicht.</small></span></label>
+  <label class="sw"><input type="checkbox" id="optTap"${S.opt.tap?' checked':''}><span>Länder per Klick auf der Karte abhaken<small>Weit herausgezoomt hakt Antippen ein Land ab oder entfernt den Haken. Ausgeschaltet öffnet Antippen nur den Steckbrief des Landes, abhaken kannst du dann dort oder in der Länderliste. So passiert nichts aus Versehen. Gilt auch für Bundesstaaten und Regionen.</small></span></label>
+  <label class="sw"><input type="checkbox" id="optWish"${S.opt.wish?' checked':''}><span>Wunschländer per Klick auswählen<small>${S.opt.tap?'Antippen eines Landes wechselt dann zwischen besucht, Wunschziel und nicht markiert.':'Wunschziele setzt du im Steckbrief oder in der Länderliste.'} Wunschländer erscheinen gelb auf der Karte und in der Länderübersicht.</small></span></label>
   <label class="sw"><input type="checkbox" id="optReg"${S.opt.regions?' checked':''}><span>Bundesstaaten und Regionen<small>Für USA, Kanada, Australien, Brasilien, Indien und Deutschland. Weit herausgezoomt hakt Antippen dann die Region ab statt des Landes. Die Übersicht steht unter Länder. Lädt einmalig etwa 2,5 MB.</small></span></label>
   <label class="sw"><input type="checkbox" id="optDe"${S.opt.de?' checked':''}><span>Kartenbeschriftung auf Deutsch<small>Orte stehen auf der Karte mit deutschem Namen, zum Beispiel Kairo, darunter der Name in Landessprache. Kartenstil von openstreetmap.de.</small></span></label>
   <label class="sw"><input type="checkbox" id="optMus"${S.opt.mus?' checked':''}><span>Museen bei Sehenswürdigkeiten zeigen<small>Ausgeschaltet blendet die Liste reine Museen aus, etwa Louvre oder British Museum. Orte wie Schloss Versailles oder das Kolosseum bleiben, ebenso Museen, die du schon abgehakt hast.</small></span></label></div>
@@ -885,7 +886,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <h3>Zurücksetzen</h3><p class="note" style="margin:0">${SY&&SYNC_API?'Löscht alles auf diesem Gerät und beim nächsten Abgleich auch in deinem Konto. Direkt danach lässt es sich noch rückgängig machen.':'Löscht alles auf diesem Gerät. Direkt danach lässt es sich noch rückgängig machen.'}</p>
   <div class="actions" style="margin:10px 0 0"><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
   ${standalone?'':`<div class="card"><b>Als App installieren</b><p class="note" style="margin:6px 0 0">Am iPhone in Safari auf das Teilen-Symbol tippen, dann „Zum Home-Bildschirm“.</p></div>`}
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-28c. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-28d. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -1109,6 +1110,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset&&t.dataset.mt){const p=S.my.find(x=>x.id===t.dataset.mt);if(p){p.t=t.value;p.cs=1;save()}}
   if(t.id==='optFlags'){S.opt.flags=t.checked;save()}
   if(t.id==='optWish'){S.opt.wish=t.checked;save()}
+  if(t.id==='optTap'){S.opt.tap=t.checked;save()}
   if(t.id==='optDe'){S.opt.de=t.checked;save();setTiles()}
   if(t.id==='optMus'){S.opt.mus=t.checked;save()}
   if(t.id==='optAuto'){S.opt.auto=t.value;save()}
