@@ -216,14 +216,14 @@ const okLL=ll=>Array.isArray(ll)&&ll.length===2&&isFinite(ll[0])&&isFinite(ll[1]
 const okStop=s=>typeof s==='string'&&s.length<200&&/^[cakptmuws]:/.test(s);
 const blank=()=>({v:2,at:0,me:'',bak:0,opt:{flags:false,wish:false,regions:false,de:true,mus:true,auto:'on',air:true},c:{},p:{},r:{},my:[],routes:[]});
 const okReg=k=>/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(k);
-function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0,...(p.pend?{pend:1}:{}),...(p.chk?{chk:1}:{}),...(p.auto?{auto:1}:{})}}
+function normP(p){if(!p||typeof p!=='object'||!okLL(p.ll))return null;return{id:String(p.id||uid()).slice(0,20),name:String(p.name||'Ort').slice(0,100),t:['c','a','p','u','s','o'].includes(p.t)?p.t:'o',iso:/^[A-Z]{2}$/.test(p.iso)?p.iso:'',ll:[+p.ll[0],+p.ll[1]],v:[0,1,2].includes(p.v)?p.v:0,...(p.pend?{pend:1}:{}),...(p.chk?{chk:1}:{}),...(p.auto?{auto:1}:{}),...(p.cs?{cs:1}:{})}}
 function normR(r){if(!r||typeof r!=='object')return null;const stops=Array.isArray(r.stops)?r.stops.filter(okStop).slice(0,60):[];
   return{id:String(r.id||uid()).slice(0,20),name:String(r.name||'Route').slice(0,80),start:String(r.start||'').slice(0,10),end:String(r.end||'').slice(0,10),note:String(r.note||'').slice(0,500),stops,modes:stops.map((_,i)=>MODES[(r.modes||[])[i]]?r.modes[i]:'car'),
     nights:stops.map((_,i)=>{const n=parseInt((r.nights||[])[i]);return n>0&&n<366?n:0}),sn:stops.map((_,i)=>String((r.sn||[])[i]||'').slice(0,300)),done:+r.done>0?+r.done:0}}
 function normS(d){const b=blank();if(!d||typeof d!=='object')return b;return{...b,at:+d.at||0,bak:+d.bak||0,me:String(d.me||''),opt:{flags:!!(d.opt&&d.opt.flags),wish:!!(d.opt&&d.opt.wish),regions:!!(d.opt&&d.opt.regions),de:!(d.opt&&d.opt.de===false),mus:!(d.opt&&d.opt.mus===false),auto:['on','ask','off'].includes(d.opt&&d.opt.auto)?d.opt.auto:'on',air:!(d.opt&&d.opt.air===false)},
   r:d.r&&typeof d.r==='object'?Object.fromEntries(Object.entries(d.r).filter(([k,v])=>okReg(k)&&v===1)):{},c:d.c&&typeof d.c==='object'?d.c:{},p:d.p&&typeof d.p==='object'?d.p:{},my:Array.isArray(d.my)?d.my.map(normP).filter(Boolean):[],routes:Array.isArray(d.routes)?d.routes.map(normR).filter(Boolean):[]}}
 
-let S=blank(),tab='karte',sub='my',q='',onlyV=false,showRoute='';
+let S=blank(),tab='karte',sub='my',q='',onlyV=false,showRoute='',cf='';
 try{const raw=localStorage.getItem('reiseblick');if(raw)S=normS(JSON.parse(raw))}catch(e){}
 /* Alte Haken der festen Städteliste (c:Name) werden zu eigenen Orten vom Typ Stadt, auch in Routen */
 function migCities(){let ch=false;const mk=(id,v)=>{const c=OLDC[id];let p=S.my.find(x=>x.t==='c'&&x.name===c.name&&hav(x.ll,c.ll)<5);
@@ -245,7 +245,7 @@ function resolve(id){const k=id[0],v=id.slice(2);
 function hav(a,b){const R=6371,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r;const h=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 
 /* ---------- Online-Dienste ---------- */
-function ptype(pr){const k=pr.osm_key,v=pr.osm_value;if(k==='aeroway'&&v==='aerodrome')return'a';if(v==='national_park'||(k==='boundary'&&v==='protected_area'))return'p';if(k==='place'&&['city','town','village','hamlet','suburb','locality','island'].includes(v))return'c';return'o'}
+function ptype(pr){const k=pr.osm_key,v=pr.osm_value;if(k==='aeroway'&&v==='aerodrome')return'a';if(v==='national_park'||(k==='boundary'&&v==='protected_area'))return'p';if(k==='place'&&['city','town'].includes(v))return'c';return'o'}
 /* Land zu einem Punkt: Angabe der Ortssuche, sonst Ländergrenzen, sonst südlich von 60° S die Antarktis (Antarktisvertrag) */
 function isoGuess(ll,given){const g=String(given||'').toUpperCase();if(CBY[g])return g;let i=null;try{i=countryFeats.length?isoAt(ll[0],ll[1]):null}catch(e){}return i||(ll[1]<-60?'AQ':'')}
 function fromPhoton(f){const pr=f.properties||{};const c=f.geometry&&f.geometry.coordinates;if(!c)return null;
@@ -360,7 +360,7 @@ function showNear(again){if(!again)NEAR=nearFind();const N=NEAR;drawNearMarks();
   <div class="actions"><button class="btn pe" data-act="closeSheet">Fertig</button><button class="btn" data-act="nearOff">Markierungen ausblenden</button></div>`;ov.classList.add('on')}
 function nearOff(){NEAR=null;nearLayer.clearLayers();$('nearOff').hidden=true}
 function popHtml(o){const k=o.key,t=o.t||(k==='cand'?cand&&cand.t:k.startsWith('m:')?(S.my.find(x=>x.id===k.slice(2))||{}).t:(PI[k]||{}).t);const rs=S.routes.map(r=>`<button data-pr="${esc(o.key)}" data-rid="${esc(r.id)}">+ ${esc(r.name)}</button>`).join('');
-  return `<div class="pop"><b>${esc(o.name)}</b><small>${esc(o.sub||'')}</small><div class="pb"><button data-pv="${esc(o.key)}" class="${o.v===1?'on':''}">Besucht</button><button data-pw="${esc(o.key)}" class="${o.v===2?'w':''}">Wunschziel</button>${t==='c'?'':`<button data-pc="${esc(o.key)}">Nur Stadt abhaken</button>`}</div>
+  return `<div class="pop"><b>${esc(o.name)}</b><small>${esc(o.sub||'')}</small><div class="pb"><button data-pv="${esc(o.key)}" class="${o.v===1?'on':''}">Besucht</button><button data-pw="${esc(o.key)}" class="${o.v===2?'w':''}">Wunschziel</button>${t==='c'?(k.startsWith('m:')?`<button data-city="${esc(k.slice(2))}">Stadt ansehen</button>`:''):`<button data-pc="${esc(o.key)}">Nur Stadt abhaken</button>`}</div>
   <div class="pb" style="margin-top:6px"><small style="width:100%">Zu Route hinzufügen:</small>${rs}<button data-pr="${esc(o.key)}" data-rid="new">+ Neue Route</button></div></div>`}
 let cand=null;
 function showCand(c,ll){cand=c;const m=S.my.find(x=>x.name===c.name&&hav(x.ll,ll)<0.3);const v=m?m.v:0;/* schon gespeicherter Ort: Zustand anzeigen statt versehentlich umzuschalten */L.popup({maxWidth:300}).setLatLng([ll[1],ll[0]]).setContent(popHtml({key:'cand',name:c.name,sub:[TYPE[c.t],c.where].filter(Boolean).join(' · '),v})).openOn(map)}
@@ -426,7 +426,7 @@ async function cityOf(ll,rev,dry){const x=rev||await geoReverse(ll);if(!x||!x.ci
   let y=await find('de');if(!y)return null;
   if(!latin(y.name)){const e=await find('en');if(e&&latin(e.name))y=e;else return null}
   let m=S.my.find(p=>p.t==='c'&&nrm(p.name)&&nrm(p.name)===nrm(y.name)&&hav(p.ll,y.ll)<40);if(m)return m;
-  m=normP({name:y.name,t:'c',iso:CBY[y.iso]?y.iso:(CBY[x.iso]?x.iso:''),ll:y.ll,v:0,chk:1,auto:1});if(dry){m._new=1;return m}S.my.push(m);return m}
+  m=normP({name:y.name,t:'c',iso:CBY[y.iso]?y.iso:(CBY[x.iso]?x.iso:''),ll:y.ll,v:0,chk:1,auto:1,cs:1});if(dry){m._new=1;return m}S.my.push(m);return m}
 /* Nach dem Abhaken eines Ortes: Land, Stadt, Parks, Welterbe und Sehenswürdigkeiten am selben Ort.
    Einstellung „Mit abhaken“: on = automatisch (Übersicht über „Ansehen“), ask = vorher auswählen, off = nichts */
 let ALSO=null;
@@ -548,6 +548,9 @@ async function loadSights(){let txt='';for(const u of SIGHT_SRC){try{const r=awa
   const add=[];txt.split('\n').forEach(line=>{const x=line.split('|');if(x.length<5||!/^Q\d+$/.test(x[0]))return;const ll=[+x[4],+x[3]];if(!okLL(ll))return;
     const p={id:'s:'+x[0],t:'s',name:x[1].slice(0,120),iso:/^[A-Z]{2}$/.test(x[2])?x[2]:'',ll,rk:add.length+1,mus:x[5]==='m'};PI[p.id]=p;add.push(p)});
   if(!add.length)return;const rest=PL.filter(p=>p.t!=='s');PL.splice(0,PL.length,...rest,...add);sightN=add.length;render(tab!=='karte')}catch(e){}}
+/* Filter nach Land: nur Länder, die in der Liste vorkommen, mit Anzahl */
+const cSel=arr=>{const n={};arr.forEach(p=>{if(CBY[p.iso])n[p.iso]=(n[p.iso]||0)+1});const ks=Object.keys(n).sort((a,b)=>CBY[a].de.localeCompare(CBY[b].de,'de'));if(cf&&!n[cf]&&CBY[cf])ks.unshift(cf);
+  return ks.length>1||cf?`<select class="f" id="cf" aria-label="Nach Land filtern" style="margin-top:8px"><option value="">Alle Länder</option>${ks.map(i=>`<option value="${i}"${cf===i?' selected':''}>${esc(CBY[i].de)}${n[i]?' · '+n[i]:''}</option>`).join('')}</select>`:''};
 /* Trefferzahl über der Liste, sobald gesucht wird */
 const hits=(n,on)=>on?`<p class="note" style="margin:6px 0 2px;font-weight:600">${n?n.toLocaleString('de-DE')+' Treffer':'Keine Treffer'}</p>`:'';
 /* Vorschläge: Länder, die zur Eingabe passen; Antippen filtert genau nach diesem Land */
@@ -720,6 +723,39 @@ function showAuth(mode){const v=id=>$(id)?$(id).value:'';const u=v('syUser'),pw=
 function fixIso(){const got=[];let ch=false;S.my.forEach(p=>{if(CBY[p.iso])return;const i=isoGuess(p.ll);if(!i)return;p.iso=i;ch=true;if(p.v===1&&S.opt.auto!=='off'&&airOk(p.t)&&S.c[i]!==1){S.c[i]=1;partUp(i);got.push(CBY[i].de)}});
   if(ch&&!got.length){try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}}if(got.length){save();toast('Nachträglich abgehakt: '+nameList([...new Set(got)]))}}
 
+/* ---------- Stadt-Ansicht: Sehenswürdigkeiten (bis 12 km), Welterbe (bis 15 km) und Nationalparks (bis 30 km oder Stadt im Park) ---------- */
+let CITY=null,cityF='all',cityOpen=false;
+function cityItems(m){const out=[];PL.forEach(p=>{if(!'sup'.includes(p.t)||!p.t||!sightOk(p))return;const d=hav(m.ll,p.ll);const lim=p.t==='s'?12:p.t==='u'?15:30;if(d<=lim||(p.t==='p'&&inPoly(p,m.ll)))out.push({p,d})});
+  const rk=x=>x.p.rk||1e9;return out.sort((a,b)=>('sup'.indexOf(a.p.t)-'sup'.indexOf(b.p.t))||(a.p.t==='u'?a.d-b.d:rk(a)-rk(b))||a.d-b.d)}
+function showCity(id){const m=S.my.find(x=>x.id===id);if(!m)return closeSheet();if(CITY!==id){cityF='all';cityOpen=false}CITY=id;map.closePopup();
+  const all=cityItems(m),cnt=t=>all.filter(x=>x.p.t===t).length,vis=all.filter(x=>S.p[x.p.id]).length;
+  const l=all.filter(x=>(cityF==='all'||x.p.t===cityF)&&(!cityOpen||!S.p[x.p.id])).slice(0,80);
+  const fd=d=>d<1?'im Zentrum':d<10?d.toFixed(1).replace('.',',')+' km':Math.round(d)+' km';
+  const segs=[['all','Alle',all.length],['s','Sehenswürdigkeiten',cnt('s')],['u','Welterbe',cnt('u')],['p','Nationalparks',cnt('p')]].filter(([k,,n])=>k==='all'||n).map(([k,t,n])=>`<button data-cyf="${k}" aria-pressed="${cityF===k}">${t} · ${n}</button>`).join('');
+  sh.innerHTML=`<h3>${esc(m.name)}</h3><p class="note" style="margin-top:0">Stadt${CBY[m.iso]?' · '+esc(CBY[m.iso].de):''}${all.length?` · ${vis} von ${all.length} besucht`:''}</p>
+  <div class="actions" style="margin-top:4px"><button class="tg${m.v===1?' v':''}" data-cyv="${esc(m.id)}">${m.v===1?'Besucht':'Stadt abhaken'}</button><button class="lk" data-fly="m:${esc(m.id)}">Karte</button></div>
+  ${all.length?`<div class="seg">${segs}<button data-cyo="1" aria-pressed="${cityOpen}">Nur offene</button></div>`+(l.map(({p,d})=>`<div class="row"><div class="t"><b>${p.rk&&p.t!=='u'?`<span class="rk">${p.rk}</span>`:''}${esc(p.name)}</b><small>${TYPE[p.t]} · ${fd(d)}</small></div><button class="lk" data-nfly="${esc(p.id)}">Karte</button><button class="tg${S.p[p.id]?' v':''}" data-cyt="${esc(p.id)}">${S.p[p.id]?'Besucht':'Abhaken'}</button></div>`).join('')||'<p class="note">Alles abgehakt.</p>'):'<p class="note">In der Nähe dieser Stadt gibt es keine bekannten Sehenswürdigkeiten, Welterbestätten oder Nationalparks aus den Listen.</p>'}
+  <div class="actions"><button class="btn pe" data-act="closeSheet">Fertig</button></div>`;ov.classList.add('on')}
+
+/* ---------- Größe prüfen: gespeicherte Städte, die in OpenStreetMap nur Dorf, Weiler oder Stadtteil sind, werden nach Bestätigung zu „Ort“ ---------- */
+let CT=null,ctBusy=false;
+const CTN={village:'Dorf',hamlet:'Weiler',suburb:'Stadtteil',quarter:'Stadtteil',neighbourhood:'Stadtteil',borough:'Stadtbezirk',locality:'Ortschaft',isolated_dwelling:'Einzelsiedlung',island:'Insel',islet:'Insel',farm:'Hof'};
+async function checkCityTypes(manual){if(ctBusy||!navigator.onLine){if(manual&&!navigator.onLine)toast('Dafür brauchst du Internet.');return}
+  const list=S.my.filter(p=>p.t==='c'&&!p.cs);if(!list.length){if(manual)toast('Alle Städte sind schon geprüft.');return}
+  ctBusy=true;if(tab==='orte')render(true);const small=(CT||[]).slice();let done=0;
+  try{for(const p of list.slice(0,60)){let typ=null;
+      try{const r=await fetchT(`https://photon.komoot.io/api/?lang=de&limit=6&osm_tag=place&q=${encodeURIComponent(p.name)}&lat=${p.ll[1]}&lon=${p.ll[0]}`,10000);if(!r.ok)throw 0;const j=await r.json();
+        for(const f of j.features||[]){const pr=f.properties||{},c=f.geometry&&f.geometry.coordinates;if(!c)continue;const d=hav([c[0],c[1]],p.ll);if(d<2||(d<15&&nrm(pr.name)===nrm(p.name))){typ=pr.osm_value;break}}}
+      catch(e){break}
+      p.cs=1;done++;if(typ&&!['city','town','municipality'].includes(typ)&&!small.some(x=>x.id===p.id))small.push({id:p.id,typ,on:true});await sleep(450)}}
+  finally{ctBusy=false}
+  try{localStorage.setItem('reiseblick',JSON.stringify(S))}catch(e){}
+  CT=small.filter(x=>S.my.some(p=>p.id===x.id&&p.t==='c'));if(tab==='orte')render(true);
+  if(CT.length)toast(CT.length+(CT.length===1?' Stadt hat':' Städte haben')+' weniger als etwa 10.000 Einwohner.',null,{label:'Ansehen',fn:showCT});else if(manual)toast(done?'Alle geprüften Städte haben mindestens etwa 10.000 Einwohner.':'Die Prüfung hat nicht geklappt. Bist du online?')}
+function showCT(){if(!CT||!CT.length)return;const rows=CT.map((x,i)=>{const p=S.my.find(y=>y.id===x.id);if(!p)return'';return `<div class="row"><div class="t"><b>${esc(p.name)}</b><small>Laut OpenStreetMap: ${esc(CTN[x.typ]||'kleiner Ort')}${CBY[p.iso]?' · '+esc(CBY[p.iso].de):''}</small></div><button class="tg${x.on?' v':''}" data-ctt="${i}">${x.on?'Wird Ort':'Bleibt Stadt'}</button></div>`}).join('');
+  sh.innerHTML=`<h3>Kleiner als 10.000 Einwohner</h3><p class="note" style="margin-top:0">Diese Einträge sind bei dir als Stadt gespeichert, laut OpenStreetMap aber kleiner. Sie werden zu „Ort“, abgehakt bleiben sie. Antippen, um einzelne als Stadt zu behalten.</p>${rows}
+  <div class="actions"><button class="btn pe" data-act="ctOk">Übernehmen</button><button class="btn" data-act="ctNo">Alle bleiben Städte</button></div>`;ov.classList.add('on');$('toast').classList.remove('on')}
+
 /* ---------- Zustände ---------- */
 function cycle(iso){const st=S.c[iso]||0;const nx=S.opt.wish?(st===0?1:st===1?2:0):(st===1?0:1);if(nx)S.c[iso]=nx;else delete S.c[iso];partUp(iso);save();toast((CBY[iso]||{de:iso}).de+': '+(nx===1?'besucht':nx===2?'Wunschziel':'Markierung entfernt'))}
 const partUp=iso=>{const c=CBY[iso];if(c&&c.part&&S.c[iso]===1&&S.c[c.part]!==1)S.c[c.part]=1};
@@ -768,16 +804,20 @@ function vLand(){const qq=nrm(q);const list=COUNTRIES.filter(c=>!qq||cMatch(c,qq
   const grid=arr=>`<div class="flags">${arr.map(c=>`<button data-flyc="${c.iso}"><img loading="lazy" alt="" src="${flagUrl(c.iso,160)}">${esc(c.de)}</button>`).join('')}</div>`;
   return `<h2>Länder</h2><div class="card">${prog}</div>
   <div class="card"><b>Meine Flaggen · ${mine.length}</b>${mine.length?grid(mine):'<p class="note" style="margin:6px 0 0">Noch keine Länder besucht. Tippe auf der Karte ein Land an oder hake es unten ab.</p>'}${S.opt.wish&&wish.length?`<p style="margin:14px 0 4px;font-weight:600">Wunschziele · ${wish.length}</p>`+grid(wish):''}</div>${vKpi()}${vRegions()}<input class="search" id="q" type="search" placeholder="Land suchen" value="${esc(q)}" aria-label="Land suchen"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur markierte</button></div>${hits(list.length,qq)}${h||'<p class="note">Kein Land gefunden.</p>'}`}
-function vOrte(){const segs=`<div class="seg">${[['my','Meine Orte'],['s','Sehenswürdigkeiten'],['a','Flughäfen'],['p','Nationalparks'],['u','Welterbe']].map(([k,l])=>`<button data-sub="${k}" aria-pressed="${sub===k}">${l}</button>`).join('')}</div>`;
+function vOrte(){const segs=`<div class="seg">${[['my','Meine Orte'],['c','Städte'],['s','Sehenswürdigkeiten'],['a','Flughäfen'],['p','Nationalparks'],['u','Welterbe']].map(([k,l])=>`<button data-sub="${k}" aria-pressed="${sub===k}">${l}</button>`).join('')}</div>`;
   const qq=nrm(q);
-  if(sub==='my'){const list=S.my.filter(p=>!qq||nrm(p.name).includes(qq));
-    const lr=LAST?`<div class="actions" style="margin:4px 0 10px"><button class="btn${LAST.ok?'':' pe'}" data-act="showRep">Zuletzt nachgetragen · ${new Date(LAST.at).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${LAST.ok?'':' · offen'}</button></div>`:'';
-    return `<h2>Orte</h2>${segs}<p class="note">Alles, was du über die Suche oder per Tippen auf die Karte gespeichert hast.</p>${lr}
-    ${S.my.length?`<input class="search" id="q" type="search" placeholder="Meine Orte durchsuchen" value="${esc(q)}">`+hits(list.length,qq)+list.map(p=>`<div class="row mine"><div class="t"><b>${esc(p.name)}</b>${p.pend?'<small>Name folgt, sobald du online bist</small>':''}<select class="ty" data-mt="${esc(p.id)}" aria-label="Kategorie">${['c','a','p','u','s','o'].map(k=>`<option value="${k}"${p.t===k?' selected':''}>${TYPE[k]}</option>`).join('')}</select>${CBY[p.iso]?'<small> · '+esc(CBY[p.iso].de)+'</small>':''}</div><button class="lk" data-fly="m:${esc(p.id)}">Karte</button><button class="tg${p.v===1?' v':''}" data-mv="${esc(p.id)}">Besucht</button><button class="tg${p.v===2?' w':''}" data-mw="${esc(p.id)}">Wunsch</button><button class="mini" data-mdel="${esc(p.id)}" aria-label="Löschen">×</button></div>`).join(''):`<div class="empty">Such oben in der Karte nach einem Ort oder zoom rein und tippe auf die Karte. So speicherst du jeden Ort der Welt.</div>`}`}
-  const all=PL.filter(p=>p.t===sub);const ex=cExact(qq);const list=all.filter(p=>sightOk(p)||S.p[p.id]).filter(p=>!qq||(ex?(ex.part?p.iso===ex.part&&isoAt(p.ll[0],p.ll[1],1)===ex.iso:p.iso===ex.iso||p.cc===ex.iso):nrm(p.name).includes(qq)||cMatch(CBY[p.iso],qq))).filter(p=>!onlyV||S.p[p.id]);const v=all.filter(p=>S.p[p.id]).length;
+  if(sub==='my'||sub==='c'){const isC=sub==='c';const base=S.my.filter(p=>isC?p.t==='c':p.t!=='c');
+    const list=base.filter(p=>(!cf||p.iso===cf)&&(!qq||nrm(p.name).includes(qq)||cMatch(CBY[p.iso],qq)));
+    const lr=!isC&&LAST?`<div class="actions" style="margin:4px 0 10px"><button class="btn${LAST.ok?'':' pe'}" data-act="showRep">Zuletzt nachgetragen · ${new Date(LAST.at).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${LAST.ok?'':' · offen'}</button></div>`:'';
+    const ck=isC?((CT&&CT.length?`<button class="btn pe" data-act="ctShow">${CT.length} kleiner als 10.000 · ansehen</button>`:'')+(S.my.some(p=>p.t==='c'&&!p.cs)?`<button class="btn" data-act="ctCheck">${ctBusy?'Größe wird geprüft …':'Größe prüfen'}</button>`:'')):'';
+    const info=isC?'Städte ab etwa 10.000 Einwohnern. Antippen zeigt ihre Sehenswürdigkeiten, Welterbe und Nationalparks zum Abhaken.':'Orte, Dörfer und alles, was du über die Suche oder per Tippen auf die Karte gespeichert hast. Städte ab etwa 10.000 Einwohnern stehen unter „Städte“.';
+    const row=p=>`<div class="row mine"><div class="t">${isC?`<button class="nm" data-city="${esc(p.id)}">${esc(p.name)} <span>›</span></button>`:`<b>${esc(p.name)}</b>`}${p.pend?'<small>Name folgt, sobald du online bist</small>':''}<select class="ty" data-mt="${esc(p.id)}" aria-label="Kategorie">${['c','a','p','u','s','o'].map(k=>`<option value="${k}"${p.t===k?' selected':''}>${TYPE[k]}</option>`).join('')}</select>${CBY[p.iso]?'<small> · '+esc(CBY[p.iso].de)+'</small>':''}</div><button class="lk" data-fly="m:${esc(p.id)}">Karte</button><button class="tg${p.v===1?' v':''}" data-mv="${esc(p.id)}">Besucht</button><button class="tg${p.v===2?' w':''}" data-mw="${esc(p.id)}">Wunsch</button><button class="mini" data-mdel="${esc(p.id)}" aria-label="Löschen">×</button></div>`;
+    return `<h2>Orte</h2>${segs}<p class="note">${info}</p>${lr}${ck?`<div class="actions" style="margin:4px 0 10px">${ck}</div>`:''}
+    ${base.length?`<input class="search" id="q" type="search" placeholder="${isC?'Städte':'Meine Orte'} durchsuchen" value="${esc(q)}">`+cSel(base)+hits(list.length,qq||cf)+list.map(row).join('')+(!list.length?'<p class="note">Nichts gefunden.</p>':''):`<div class="empty">${isC?'Noch keine Städte. Hakst du auf der Karte einen Ort ab, kommt die Stadt dazu automatisch mit.':'Such oben in der Karte nach einem Ort oder zoom rein und tippe auf die Karte. So speicherst du jeden Ort der Welt.'}</div>`}`}
+  const all=PL.filter(p=>p.t===sub);const ex=cExact(qq);const list=all.filter(p=>sightOk(p)||S.p[p.id]).filter(p=>!cf||p.iso===cf||p.cc===cf).filter(p=>!qq||(ex?(ex.part?p.iso===ex.part&&isoAt(p.ll[0],p.ll[1],1)===ex.iso:p.iso===ex.iso||p.cc===ex.iso):nrm(p.name).includes(qq)||cMatch(CBY[p.iso],qq))).filter(p=>!onlyV||S.p[p.id]);const v=all.filter(p=>S.p[p.id]).length;
   const info=sub==='p'?(parkN?`${v} von ${parkN.toLocaleString('de-DE')} besucht. Alle Nationalparks von Wikidata, sortiert nach Bekanntheit. Liegt ein besuchter Ort in einem Park, wird er automatisch mit abgehakt.`:`${v} besucht. Die vollständige Liste wird gerade geladen oder ist nicht erreichbar, bis dahin siehst du eine Auswahl.`):sub==='s'?(sightN?`${v} von ${sightN.toLocaleString('de-DE')} besucht. Die bekanntesten Sehenswürdigkeiten der Welt, sortiert nach Fotos auf Wikimedia Commons und Wikipedia-Artikeln.${S.opt.mus?'':' Museen sind ausgeblendet (Optionen).'}`:'Die Liste wird geladen oder ist gerade nicht erreichbar.'):sub==='u'?(whN?`${v} von ${whN.toLocaleString('de-DE')} Welterbestätten besucht. Die vollständige Liste kommt von Wikidata.`:`${v} besucht. Weltweit gibt es über 1.200 Welterbestätten. Die vollständige Liste wird gerade geladen oder ist nicht erreichbar, bis dahin siehst du eine Auswahl.`):`${v} besucht. Die Liste ist eine Auswahl bekannter Orte. Fehlt einer, such ihn auf der Karte.`;
   return `<h2>Orte</h2>${segs}<p class="note">${info}</p>
-  <input class="search" id="q" type="search" placeholder="Name oder Land suchen" value="${esc(q)}"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur besuchte</button></div>${ex?'':csug(qq)}${hits(list.length,qq)}
+  <input class="search" id="q" type="search" placeholder="Name oder Land suchen" value="${esc(q)}"><div class="seg" style="margin-top:10px"><button data-only="1" aria-pressed="${onlyV}">Nur besuchte</button></div>${cSel(all.filter(sightOk))}${ex?'':csug(qq)}${hits(list.length,qq||cf)}
   ${list.slice(0,250).map(p=>`<div class="row"><div class="t"><b>${p.rk?`<span class="rk">${p.rk}</span>`:''}${esc(p.name)}</b><small>${esc((CBY[p.iso]||{}).de||p.iso)}</small></div><button class="lk" data-fly="${esc(p.id)}">Karte</button><button class="tg${S.p[p.id]?' v':''}" data-lv="${esc(p.id)}">${S.p[p.id]?'Besucht':'Abhaken'}</button></div>`).join('')||'<p class="note">Nichts gefunden.</p>'}${list.length>250?`<p class="note">Die ersten 250 von ${list.length.toLocaleString('de-DE')} Einträgen. Nutze die Suche, z. B. nach einem Land.</p>`:''}`}
 function gq(id){const p=resolve(id);return p.ll?p.ll[1].toFixed(5)+','+p.ll[0].toFixed(5):p.name}
 /* Google-Maps-Links: einer pro Abschnitt mit gleichem Verkehrsmittel, höchstens 5 Stopps je Link, Flüge ohne Link */
@@ -827,7 +867,7 @@ function vOpt(){const standalone=matchMedia('(display-mode: standalone)').matche
   <h3>Zurücksetzen</h3><p class="note" style="margin:0">${SY&&SYNC_API?'Löscht alles auf diesem Gerät und beim nächsten Abgleich auch in deinem Konto. Direkt danach lässt es sich noch rückgängig machen.':'Löscht alles auf diesem Gerät. Direkt danach lässt es sich noch rückgängig machen.'}</p>
   <div class="actions" style="margin:10px 0 0"><button class="btn red" data-act="wipe">Alles löschen</button></div></div>
   ${standalone?'':`<div class="card"><b>Als App installieren</b><p class="note" style="margin:6px 0 0">Am iPhone in Safari auf das Teilen-Symbol tippen, dann „Zum Home-Bildschirm“.</p></div>`}
-  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-26. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
+  <p class="note">Karten: © OpenStreetMap-Mitwirkende, deutscher Stil von openstreetmap.de. Ortssuche: Photon (Komoot). Routen: FOSSGIS OSRM. Ländergrenzen: Natural Earth. Welterbe: Wikidata. Sehenswürdigkeiten: Wikidata und Wikimedia Commons. Nationalparks: Wikidata, Grenzen OpenStreetMap. Flaggen: flagcdn.com. Fotos lesen: exifr. Version 2026-12-28. Regionen: Natural Earth, deutschlandGeoJSON.</p>`}
 function showMap(){if(tab!=='karte'){tab='karte';render(true)}map.invalidateSize();scrollTo({top:0})}
 function render(noMap){renderStats();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const mt=$('kartenTab');const wasHidden=mt.hidden;mt.hidden=tab!=='karte';if(wasHidden&&!mt.hidden)setTimeout(()=>map.invalidateSize(),0);
@@ -954,6 +994,12 @@ function act(b){const d=b.dataset;
   if(d.cv||d.cw){const iso=d.cv||d.cw;setC(iso,d.cv?1:2);if(ov.classList.contains('on')&&infoIso===iso)showInfo(iso);return}
   if(d.flyc){if(ov.classList.contains('on'))closeSheet();const c=centers[d.flyc];if(c){showMap();const l=isoLayers[d.flyc];l?map.flyToBounds(l.getBounds(),{maxZoom:6}):map.flyTo([c[1],c[0]],5)}return}
   if(d.fly){const p=resolve(d.fly);if(p.ll)flyTo(p.ll,d.fly[0]==='p'?9:d.fly[0]==='s'?15:'auw'.includes(d.fly[0])?13:11);return}
+  if(d.city)return showCity(d.city);
+  if(d.cyf){cityF=d.cyf;return showCity(CITY)}
+  if(d.cyo){cityOpen=!cityOpen;return showCity(CITY)}
+  if(d.cyv){const prev=JSON.stringify(S);const m=S.my.find(x=>x.id===d.cyv);if(!m)return;m.v=m.v===1?0:1;save();showCity(m.id);if(m.v===1)tickedWith(m.ll,m.iso,'m',prev,m.name);else toast(m.name+': Haken entfernt',prev);return}
+  if(d.cyt){const prev=JSON.stringify(S);const id=d.cyt,p=PI[id];if(!p)return;keyPlace(id,1);save();showCity(CITY);if(S.p[id])tickedWith(p.ll,p.iso,p.t,prev,p.name);else toast(p.name+': Haken entfernt',prev);return}
+  if(d.ctt!==undefined&&CT){const x=CT[+d.ctt];if(x)x.on=!x.on;return showCT()}
   if(d.nv){const prev=JSON.stringify(S);const id=d.nv,p=PI[id];if(!p)return;keyPlace(id,1);save();showNear(true);if(S.p[id])tickedWith(p.ll,p.iso,p.t,prev,p.name);else toast(p.name+': Haken entfernt',prev);return}
   if(d.nfly){const p=PI[d.nfly];closeSheet();if(p)flyTo(p.ll,p.t==='p'?9:p.t==='s'?15:13);return}
   if(d.lv){const prev=JSON.stringify(S);keyPlace(d.lv,1);save();const p=PI[d.lv];if(S.p[d.lv])tickedWith(p.ll,p.iso,p.t,prev,p.name);else toast(p.name+': Haken entfernt',prev);return}
@@ -1013,6 +1059,10 @@ function act(b){const d=b.dataset;
   if(a==='copyAll'){S.bak=Date.now();save();copy(JSON.stringify(S),'Daten kopiert')}
   if(a==='shareImg')shareImage();
   if(a==='near')showNear();
+  if(a==='ctCheck')checkCityTypes(true);
+  if(a==='ctShow')showCT();
+  if(a==='ctOk'&&CT){const prev=JSON.stringify(S);let n=0;CT.forEach(x=>{const p=S.my.find(y=>y.id===x.id);if(p&&x.on&&p.t==='c'){p.t='o';n++}});CT=null;closeSheet();save();toast(n?(n===1?'1 Eintrag ist jetzt ein Ort.':n+' Einträge sind jetzt Orte.'):'Alle bleiben Städte.',n?prev:null)}
+  if(a==='ctNo'){CT=null;closeSheet();render(true)}
   if(a==='nearOff'){nearOff();closeSheet()}
   if(a==='exportFile')doExport();
   if(a==='importAll')importText($('impAll').value);
@@ -1038,12 +1088,13 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='routeSel'){showRoute=t.value;drawRoute()}
   if(t.dataset&&t.dataset.mode!==undefined&&R){R.modes[+t.dataset.mode]=t.value;drawStops()}
   if(R&&(t.id==='rs'||(t.dataset&&t.dataset.ni!==undefined)))setTimeout(drawStops,0)
-  if(t.dataset&&t.dataset.mt){const p=S.my.find(x=>x.id===t.dataset.mt);if(p){p.t=t.value;save()}}
+  if(t.dataset&&t.dataset.mt){const p=S.my.find(x=>x.id===t.dataset.mt);if(p){p.t=t.value;p.cs=1;save()}}
   if(t.id==='optFlags'){S.opt.flags=t.checked;save()}
   if(t.id==='optWish'){S.opt.wish=t.checked;save()}
   if(t.id==='optDe'){S.opt.de=t.checked;save();setTiles()}
   if(t.id==='optMus'){S.opt.mus=t.checked;save()}
   if(t.id==='optAuto'){S.opt.auto=t.value;save()}
+  if(t.id==='cf'){cf=t.value;render(true)}
   if(t.id==='optAir'){S.opt.air=t.checked;save()}
   if(t.id==='optReg'){S.opt.regions=t.checked;save();showRegions(t.checked)}
   if(t.id==='impPhotos'&&t.files.length){importPhotos([...t.files]);t.value=''}
@@ -1054,7 +1105,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('sre
 ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});
 map.on('movestart',()=>{$('sres').innerHTML=''});
 
-render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();const parksReady=loadParks().catch(()=>{});/* erst prüfen, wenn die Parkgrenzen da sind */countriesReady.then(fixIso);const bg=()=>parksReady.then(resolvePending).then(()=>setTimeout(checkVisited,3000));countriesReady.then(()=>setTimeout(bg,1500));window.addEventListener('online',()=>setTimeout(bg,1500));if(S.opt.regions)showRegions(true);setTimeout(()=>{if(LAST&&!LAST.ok&&!ov.classList.contains('on'))showReport();else backupReminder()},2500);
+render();const countriesReady=loadCountries();checkHash();loadWH();loadSights();const parksReady=loadParks().catch(()=>{});/* erst prüfen, wenn die Parkgrenzen da sind */countriesReady.then(fixIso);countriesReady.then(()=>setTimeout(()=>checkCityTypes(),9000));const bg=()=>parksReady.then(resolvePending).then(()=>setTimeout(checkVisited,3000));countriesReady.then(()=>setTimeout(bg,1500));window.addEventListener('online',()=>setTimeout(bg,1500));if(S.opt.regions)showRegions(true);setTimeout(()=>{if(LAST&&!LAST.ok&&!ov.classList.contains('on'))showReport();else backupReminder()},2500);
 window.addEventListener('hashchange',checkHash);
 if(SY)setTimeout(()=>syncNow(),2000);window.addEventListener('online',()=>setTimeout(()=>syncNow(),1000));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY)syncNow()});
